@@ -12,11 +12,16 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 0, Before Claude Code (in progress)
-* **Next step:** 1, Foundation
-* **Steps done:** none yet
+* **Current step:** 2, Scanner test (waiting on the 30 test card photos and a full answers.csv)
+* **Next step:** 2, Scanner test
+* **Steps done:** 0 (test card photos still to finish), 1 Foundation
 * **Step results and decisions made along the way:**
-  * (none yet; step 2 adds CardSight's hit rate, billing and price findings here)
+  * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
+  * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
+  * Step 1: `scripts/check-setup.sh` checks a Mac's setup (tools, link, every key present) without printing keys. Passed 16/16 on the Mac Mini.
+  * Step 1: one root `.env.example` lists the key names for all three `.env` files (root, `supabase/functions/`, `app/`).
+  * Plan change (Dec 15): the Mac Mini is the main development machine. Step 1 closed on it alone; the MacBook Air check is deferred until the Air is used.
+  * (step 2 adds CardSight's hit rate, billing and price findings here)
 * **Last updated:** December 15, 2026
 
 ---
@@ -32,7 +37,7 @@ I create the GitHub repo and gather my keys; Claude Code does the rest, one step
 * Basketball and football only; track raw and graded cards
 * Scanning: CardSight first, Claude Haiku only when it misses
 * Claude Code does everything after the GitHub repo exists (I do step 0)
-* Stack: Expo (React Native) development build, Supabase backend, GitHub synced between a MacBook Air and a Mac Mini, VS Code with Claude Code
+* Stack: Expo (React Native) development build, Supabase backend, GitHub, VS Code with Claude Code. The Mac Mini is the main development machine; the MacBook Air is optional and gets set up with `scripts/check-setup.sh` when it's first used
 * iPhone is the main device
 * Design: the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP; my own scan screenshots in `design/refs/scan/` give only the scan screens' layout
 
