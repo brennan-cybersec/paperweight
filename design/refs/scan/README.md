@@ -13,8 +13,7 @@ When building the scan screens (step 4 and step 5 in PLAN.md):
 
 ## Files
 
-Add one line per screenshot so it's clear what each shows, for example:
+* `CardScanner.jpg`: camera view before a match. Top bar: close button, sport picker, single/multi card toggle. The card sits in a frame; below it a "Front Only / Front & Back" switch, then a tray with the hint "Scan or upload the front of your card". Bottom row: photo library, shutter, next.
+* `CardScanner With Price.png`: the same camera view after a match. The tray now shows the matched card: thumbnail, year and set, player name and average price. This is the scan result step.
 
-* `scan_01.png`: camera view with the card frame
-* `scan_02.png`: match result
-* `scan_03.png`: confirm card and parallel
+Also from Mobbin (see the comment on the Whatnot "This is Your Wallet" screen): confetti after a successful scan, and a column of camera options (flash and so on) along the right side of the camera view.
