@@ -45,7 +45,7 @@ command -v watchman >/dev/null 2>&1 && pass "Watchman" || note "Watchman (needed
 
 echo
 echo "Supabase project"
-if [[ -f supabase/config.toml ]]; then pass "supabase/config.toml exists"; else miss "supabase/config.toml missing (pull the repo)"; fi
+if [[ -f supabase/config.jsonc || -f supabase/config.toml ]]; then pass "Supabase config exists"; else miss "supabase/config.jsonc missing (pull the repo)"; fi
 if [[ -s supabase/.temp/project-ref ]]; then
   pass "Linked to project $(cat supabase/.temp/project-ref)"
 else
