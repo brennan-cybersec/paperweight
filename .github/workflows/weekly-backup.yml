@@ -1,0 +1,49 @@
+# The free plan has no backups, so this saves the database once a week.
+# The repo is public, so the backup is encrypted before it's stored as a workflow
+# artifact (kept 90 days). Needs the repo secrets SUPABASE_DB_URL (Session pooler
+# connection string) and BACKUP_PASSPHRASE (kept in my password manager too).
+#
+# To restore: download the artifact, then
+#   gpg -d backup-YYYY-MM-DD.tgz.gpg | tar xz     (asks for the passphrase)
+name: Weekly database backup
+
+on:
+  schedule:
+    - cron: '23 9 * * 0' # Sundays, 09:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+
+      - name: Dump and encrypt
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BACKUP_PASSPHRASE" ]; then echo "BACKUP_PASSPHRASE is not set"; exit 1; fi
+          umask 077
+          mkdir dump
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f dump/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only --use-copy -f dump/data.sql
+          tar czf backup.tgz dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSPHRASE" \
+            --symmetric --cipher-algo AES256 -o "backup-$(date -u +%F).tgz.gpg" backup.tgz
+          rm -rf dump backup.tgz
+          ls -l backup-*.tgz.gpg
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: supabase-backup
+          path: backup-*.tgz.gpg
+          retention-days: 90
+          if-no-files-found: error
