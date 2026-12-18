@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_03",
+  "model": "claude-haiku-5-5",
+  "ms": 3643,
+  "savedAt": "2026-12-18T18:02:40.726Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 635
+  },
+  "cost_usd": 0.000674,
+  "read": {
+    "player": "Duncan Robinson",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows a Topps logo and Detroit Pistons branding but no copyright year or card number. Robinson joined Detroit in 2024, so the season could be 2024-25 or 2025-26. Whether this is flagship base or a different Topps product is also unclear.",
+    "alternatives": [
+      {
+        "player": "Duncan Robinson",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Duncan Robinson",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Duncan Robinson",
+        "year": "2024-25",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

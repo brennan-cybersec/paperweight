@@ -1,0 +1,47 @@
+{
+  "label": "opus_front_12",
+  "model": "claude-opus-5-5",
+  "ms": 5446,
+  "savedAt": "2026-12-18T18:04:42.959Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 532
+  },
+  "cost_usd": 0.024916,
+  "read": {
+    "player": "Hugo González",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year and exact product are inferred from the Topps logo and González's Celtics rookie season; no RC logo is visible. The card number is on the back, which isn't shown, and a paper parallel or insert can't be ruled out from the front alone.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps Flagship",
+        "card_number": "",
+        "parallel": "Insert"
+      },
+      {
+        "player": "Hugo González",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

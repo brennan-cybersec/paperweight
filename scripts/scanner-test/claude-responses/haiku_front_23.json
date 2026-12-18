@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_23",
+  "model": "claude-haiku-5-5",
+  "ms": 5094,
+  "savedAt": "2026-12-18T18:07:07.084Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 931
+  },
+  "cost_usd": 0.000822,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "",
+    "parallel": "Rookie of the Year Favorites insert, RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no year or card number, so the 2026 year is inferred from the Bowman Chrome RC design. The insert name is read from the banner, but the photo cannot confirm whether it is a base insert or a refractor-style parallel.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Rookie of the Year Favorites Refractor"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Rookie of the Year Favorites Base"
+      }
+    ]
+  }
+}

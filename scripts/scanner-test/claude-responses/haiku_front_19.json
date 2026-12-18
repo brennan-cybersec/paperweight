@@ -1,0 +1,33 @@
+{
+  "label": "haiku_front_19",
+  "model": "claude-haiku-5-5",
+  "ms": 4486,
+  "savedAt": "2026-12-18T18:06:03.122Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 616
+  },
+  "cost_usd": 0.000665,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2023",
+    "set": "Bowman Chrome University",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no year or card number, so the 2023 season is inferred from the product. The card looks like a base chrome card, but a refractor parallel can be hard to rule out from a photo.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2023",
+        "set": "Bowman Chrome University",
+        "card_number": "",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

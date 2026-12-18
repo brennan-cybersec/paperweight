@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_15",
+  "model": "claude-haiku-5-5",
+  "ms": 4402,
+  "savedAt": "2026-12-18T18:05:10.782Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 700
+  },
+  "cost_usd": 0.000707,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "No Limit insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no copyright line, card number, or season year, so the year and exact Topps product are inferred. The No Limit insert and RC logo are visible, and the Nuggets uniform matches the player.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "No Limit insert RC"
+      },
+      {
+        "player": "Trevon Brazile",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

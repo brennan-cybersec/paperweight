@@ -1,0 +1,33 @@
+{
+  "label": "haiku_front_11",
+  "model": "claude-haiku-5-5",
+  "ms": 3134,
+  "savedAt": "2026-12-18T18:04:20.659Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 457
+  },
+  "cost_usd": 0.000585,
+  "read": {
+    "player": "De'Andre Hunter",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Topps logo and Sacramento Kings design but no year or card number, so the 2025-26 season and the Topps flagship set are inferred from the design. The card number is only on the back, and a parallel or insert variant can't be ruled out from the photo.",
+    "alternatives": [
+      {
+        "player": "De'Andre Hunter",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_13",
+  "model": "claude-haiku-5-5",
+  "ms": 3070,
+  "savedAt": "2026-12-18T18:04:49.584Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 398
+  },
+  "cost_usd": 0.000792,
+  "read": {
+    "player": "Paul George",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "32",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

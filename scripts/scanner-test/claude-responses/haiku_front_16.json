@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_16",
+  "model": "claude-haiku-5-5",
+  "ms": 3781,
+  "savedAt": "2026-12-18T18:05:25.733Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 675
+  },
+  "cost_usd": 0.000694,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Drivers insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card shows a Topps logo, a San Antonio Spurs player, and a 'DRIVERS' insert title, but the exact product (flagship Topps vs. Topps Chrome) is not visible, the card number is not visible, and the season is inferred from Bryant's draft year. No RC logo is visible.",
+    "alternatives": [
+      {
+        "player": "Carter Bryant",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Drivers insert"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

@@ -202,8 +202,9 @@ function score(a, read) {
     parallel: false, serial: false, grade: false, rightCard: false, wrong: false, conf: 'none' };
   const player = norm(read.player) === norm(a.player);
   const year = year4(read.year) === year4(a.year);
-  const setWords = norm(a.set).split(' ');
-  const set = setWords.every((w) => norm(read.set).split(' ').includes(w));
+  // "Panini" is the maker, not the product: "Select" and "Panini Select" are the same set
+  const setWords = (x) => norm(x).split(' ').filter((w) => w && w !== 'panini');
+  const set = setWords(a.set).every((w) => setWords(read.set).includes(w));
   const numberGiven = !!normNum(read.card_number);
   const number = numberGiven && normNum(read.card_number) === normNum(a.card_number);
   const exp = expectedParallel(a.parallel);

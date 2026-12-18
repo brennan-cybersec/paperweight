@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_11",
+  "model": "claude-haiku-5-5",
+  "ms": 2780,
+  "savedAt": "2026-12-18T18:04:23.443Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 314
+  },
+  "cost_usd": 0.00075,
+  "read": {
+    "player": "De'Andre Hunter",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "179",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

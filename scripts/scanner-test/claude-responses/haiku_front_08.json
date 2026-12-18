@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_08",
+  "model": "claude-haiku-5-5",
+  "ms": 3679,
+  "savedAt": "2026-12-18T18:03:45.888Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 574
+  },
+  "cost_usd": 0.000644,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The season year and whether this is the base set or a parallel are not confirmed. The card number is not visible on the front. The Topps logo and LA Clippers design suggest a flagship Topps NBA card, but the exact season and product line could differ.",
+    "alternatives": [
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

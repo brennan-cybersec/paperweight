@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_02",
+  "model": "claude-haiku-5-5",
+  "ms": 4886,
+  "savedAt": "2026-12-18T18:02:25.302Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 811
+  },
+  "cost_usd": 0.000762,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Shimmer or other patterned parallel (exact name not readable)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The player name and Chicago Bulls team are clear, but the exact product, year, and parallel are not readable from the front. The shimmering foil pattern suggests a parallel, and the red strip at the bottom may be a relic swatch. Card number and any RC logo are not visible.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Relic"
+      }
+    ]
+  }
+}

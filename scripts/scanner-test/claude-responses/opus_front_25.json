@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_25",
+  "model": "claude-opus-5-5",
+  "ms": 8076,
+  "savedAt": "2026-12-18T18:07:46.422Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 792
+  },
+  "cost_usd": 0.030116,
+  "read": {
+    "player": "Patrick Mahomes",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "",
+    "parallel": "Mahomes' Magic Cards insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year and exact product are uncertain because the Bowman Chrome logo appears without a visible year. The card number is not visible on the front, and a refractor parallel can't be ruled out from this photo.",
+    "alternatives": [
+      {
+        "player": "Patrick Mahomes",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Mahomes' Magic Cards insert"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "year": "2025",
+        "set": "Bowman Chrome University",
+        "card_number": "",
+        "parallel": "Mahomes' Magic Cards insert"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_06",
+  "model": "claude-haiku-5-5",
+  "ms": 3369,
+  "savedAt": "2026-12-18T18:03:19.786Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 591
+  },
+  "cost_usd": 0.000652,
+  "read": {
+    "player": "Jalen Johnson",
+    "year": "2024-25",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no copyright line or card number, so the season and whether it is a base card or a parallel are inferred from the design. The 2023-24 and 2024-25 Topps designs look similar.",
+    "alternatives": [
+      {
+        "player": "Jalen Johnson",
+        "year": "2023-24",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Jalen Johnson",
+        "year": "2024-25",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Jalen Johnson",
+        "year": "2023-24",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

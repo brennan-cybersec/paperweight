@@ -1,0 +1,33 @@
+{
+  "label": "opus_front_17",
+  "model": "claude-opus-5-5",
+  "ms": 4462,
+  "savedAt": "2026-12-18T18:05:45.700Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 395
+  },
+  "cost_usd": 0.022176,
+  "read": {
+    "player": "Hannes Steinbach",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is not printed on the front; 2026-27 is inferred from his rookie season. The card number is on the back, which is not shown.",
+    "alternatives": [
+      {
+        "player": "Hannes Steinbach",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

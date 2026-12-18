@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_20",
+  "model": "claude-opus-5-5",
+  "ms": 6984,
+  "savedAt": "2026-12-18T18:06:30.807Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 559
+  },
+  "cost_usd": 0.025456,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2025",
+    "set": "Bowman",
+    "card_number": "",
+    "parallel": "Yellow",
+    "serial_number": "131/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is not visible on the front and could be wrong. The parallel name is inferred from the yellow border and the /275 numbering. The serial number is partly obscured.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "",
+        "parallel": "Yellow"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Yellow"
+      }
+    ]
+  }
+}

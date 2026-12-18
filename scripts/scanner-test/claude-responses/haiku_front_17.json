@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_17",
+  "model": "claude-haiku-5-5",
+  "ms": 4292,
+  "savedAt": "2026-12-18T18:05:37.228Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 646
+  },
+  "cost_usd": 0.00068,
+  "read": {
+    "player": "Hannes Steinbach",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the player, Charlotte Hornets team, Topps logo and NBA RC logo, but no copyright line or card number, so the season and exact product (flagship Topps versus another Topps line) are inferred. Parallel is assumed to be base since no parallel markings are visible.",
+    "alternatives": [
+      {
+        "player": "Hannes Steinbach",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Hannes Steinbach",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Hannes Steinbach",
+        "year": "2025-26",
+        "set": "Topps Hoops",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_19",
+  "model": "claude-haiku-5-5",
+  "ms": 5010,
+  "savedAt": "2026-12-18T18:06:08.135Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 714
+  },
+  "cost_usd": 0.00095,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-175",
+    "parallel": "Base 1st Bowman",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Parallel: the photo shows no visible refractor pattern, but glare and the holder make it hard to rule out a chrome parallel. The 1st Bowman logo is printed, and it's unclear whether the rookie card logo should be added to the parallel.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

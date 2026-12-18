@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_24",
+  "model": "claude-haiku-5-5",
+  "ms": 4050,
+  "savedAt": "2026-12-18T18:07:21.503Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 667
+  },
+  "cost_usd": 0.00069,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card back is not visible, so the card number, exact year, and whether this is a standard Bowman or another Bowman product (such as Bowman Draft) cannot be confirmed. The front shows a Bowman logo and an RC shield but no chrome finish or serial number.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Draft",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2025",
+        "set": "Bowman",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_21",
+  "model": "claude-haiku-5-5",
+  "ms": 4444,
+  "savedAt": "2026-12-18T18:06:35.254Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 722
+  },
+  "cost_usd": 0.000718,
+  "read": {
+    "player": "Elijah Brown",
+    "year": "2023",
+    "set": "Bowman Chrome University 1st Bowman",
+    "card_number": "",
+    "parallel": "Gold Refractor",
+    "serial_number": "46/50",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Card number is not visible from the front. The year is inferred from the 1st Bowman design, and the gold parallel name and the serial number (read as 46/50) are hard to confirm from this photo. The card may be a different gold variant such as Gold Wave.",
+    "alternatives": [
+      {
+        "player": "Elijah Brown",
+        "year": "2023",
+        "set": "Bowman Chrome University 1st Bowman",
+        "card_number": "",
+        "parallel": "Gold Wave"
+      },
+      {
+        "player": "Elijah Brown",
+        "year": "2023",
+        "set": "Bowman Chrome University 1st Bowman",
+        "card_number": "",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Elijah Brown",
+        "year": "2023",
+        "set": "Bowman Chrome University 1st Bowman",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

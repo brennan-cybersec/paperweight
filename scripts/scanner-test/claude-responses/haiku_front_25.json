@@ -1,0 +1,25 @@
+{
+  "label": "haiku_front_25",
+  "model": "claude-haiku-5-5",
+  "ms": 3341,
+  "savedAt": "2026-12-18T18:07:33.797Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 533
+  },
+  "cost_usd": 0.000623,
+  "read": {
+    "player": "Patrick Mahomes",
+    "year": "",
+    "set": "Bowman Chrome",
+    "card_number": "",
+    "parallel": "Mahomes' Magic Cards insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The season year is not visible on the front, and the card number is only on the back. The insert name is clear, but I cannot confirm the season or whether it is a base or parallel version of the insert.",
+    "alternatives": []
+  }
+}

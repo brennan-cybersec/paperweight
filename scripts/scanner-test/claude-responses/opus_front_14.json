@@ -1,0 +1,33 @@
+{
+  "label": "opus_front_14",
+  "model": "claude-opus-5-5",
+  "ms": 4808,
+  "savedAt": "2026-12-18T18:05:06.378Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 417
+  },
+  "cost_usd": 0.022616,
+  "read": {
+    "player": "Derrick Jones Jr.",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is inferred from the design, as Topps' NBA flagship returned in 2025-26; it can't be confirmed without the back. The card number isn't visible, and a subtle paper parallel can't be fully ruled out.",
+    "alternatives": [
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

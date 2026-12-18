@@ -1,0 +1,33 @@
+{
+  "label": "opus_front_07",
+  "model": "claude-opus-5-5",
+  "ms": 4811,
+  "savedAt": "2026-12-18T18:03:42.206Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 377
+  },
+  "cost_usd": 0.021816,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Only the front is visible, so the year comes from the design and the card number cannot be read. The year could be a later Topps basketball release.",
+    "alternatives": [
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

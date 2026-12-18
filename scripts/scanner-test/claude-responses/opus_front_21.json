@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_21",
+  "model": "claude-opus-5-5",
+  "ms": 7064,
+  "savedAt": "2026-12-18T18:06:47.655Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 647
+  },
+  "cost_usd": 0.027216,
+  "read": {
+    "player": "Elijah Brown",
+    "year": "2025",
+    "set": "Bowman Chrome University",
+    "card_number": "",
+    "parallel": "Gold Refractor (1st Bowman)",
+    "serial_number": "46/50",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is not printed on the front; 2025 is inferred from the design and the player's freshman season. The card number is on the back. The serial is partly obscured but reads 46/50.",
+    "alternatives": [
+      {
+        "player": "Elijah Brown",
+        "year": "2025",
+        "set": "Bowman University Chrome",
+        "card_number": "",
+        "parallel": "Gold Refractor (1st Bowman)"
+      },
+      {
+        "player": "Elijah Brown",
+        "year": "2025",
+        "set": "Bowman Chrome University",
+        "card_number": "",
+        "parallel": "Gold Lava Refractor (1st Bowman)"
+      }
+    ]
+  }
+}

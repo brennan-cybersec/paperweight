@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_07",
+  "model": "claude-haiku-5-5",
+  "ms": 4608,
+  "savedAt": "2026-12-18T18:03:31.862Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 486
+  },
+  "cost_usd": 0.0006,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no season year or card number, and the Topps logo is too small to confirm the season. The parallel is assumed to be base since there is no visible parallel marking, serial number, or RC logo.",
+    "alternatives": [
+      {
+        "player": "Miles Bridges",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Miles Bridges",
+        "year": "2023-24",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

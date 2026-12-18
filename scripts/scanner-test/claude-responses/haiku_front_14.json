@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_14",
+  "model": "claude-haiku-5-5",
+  "ms": 3574,
+  "savedAt": "2026-12-18T18:04:57.571Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 594
+  },
+  "cost_usd": 0.000654,
+  "read": {
+    "player": "Derrick Jones Jr.",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is not printed on the front, so 2025-26 is inferred from the Clippers team and design. The card number is not visible, and the parallel could be a different Topps design or insert variant.",
+    "alternatives": [
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

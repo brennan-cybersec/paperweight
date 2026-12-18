@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_18",
+  "model": "claude-haiku-5-5",
+  "ms": 4882,
+  "savedAt": "2026-12-18T18:05:50.585Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 560
+  },
+  "cost_usd": 0.000637,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Topps flagship design and NBA RC logo, but the season year is inferred from his 2025 draft class, not printed on the front. The card number is not visible, so I cannot confirm the exact product or whether it is a base card.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Trevon Brazile",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Gold RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "opus_front_02",
+  "model": "claude-opus-5-5",
+  "ms": 6292,
+  "savedAt": "2026-12-18T18:02:37.080Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 600
+  },
+  "cost_usd": 0.026276,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Storm",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The parallel name is uncertain. The diagonal streak foil pattern could be a different foil parallel. The card number is not visible from the front.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Holo Foil"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Rainbow Foil"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

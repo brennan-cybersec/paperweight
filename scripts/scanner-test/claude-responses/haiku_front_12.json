@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_12",
+  "model": "claude-haiku-5-5",
+  "ms": 3928,
+  "savedAt": "2026-12-18T18:04:32.828Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 570
+  },
+  "cost_usd": 0.000642,
+  "read": {
+    "player": "Hugo González",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Topps logo, Boston Celtics branding and the player name, but no card number, copyright line, or rookie logo is visible. The season year and whether this is flagship Topps base are inferred from the design, not printed clearly.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

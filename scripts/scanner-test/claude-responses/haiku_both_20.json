@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_20",
+  "model": "claude-haiku-5-5",
+  "ms": 5247,
+  "savedAt": "2026-12-18T18:06:23.821Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 623
+  },
+  "cost_usd": 0.000905,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "60",
+    "parallel": "Yellow",
+    "serial_number": "151/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The yellow parallel name and the set variant (plain Bowman vs. Bowman Chrome) are inferred from the photo; the front does not show a chrome finish clearly, and the serial number is faint.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "60",
+        "parallel": "Base"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "60",
+        "parallel": "Yellow"
+      }
+    ]
+  }
+}

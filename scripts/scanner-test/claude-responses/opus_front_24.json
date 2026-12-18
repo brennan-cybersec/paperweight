@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_24",
+  "model": "claude-opus-5-5",
+  "ms": 5012,
+  "savedAt": "2026-12-18T18:07:30.454Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 466
+  },
+  "cost_usd": 0.023596,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Only the front is shown, so the year and card number cannot be confirmed from a copyright line. The matte paper finish suggests base Bowman rather than Bowman Chrome, but the photo cannot rule out Chrome.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "",
+        "parallel": "Image Variation RC"
+      }
+    ]
+  }
+}

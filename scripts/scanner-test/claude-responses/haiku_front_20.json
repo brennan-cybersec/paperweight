@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_20",
+  "model": "claude-haiku-5-5",
+  "ms": 4134,
+  "savedAt": "2026-12-18T18:06:18.571Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 575
+  },
+  "cost_usd": 0.000644,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2024",
+    "set": "Bowman",
+    "card_number": "",
+    "parallel": "Yellow",
+    "serial_number": "151/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no year or copyright line, so the season is inferred and could be 2023 or 2024. The card number is not visible on the front. The yellow parallel and /275 serial are read from the front, but the exact Bowman product year is not confirmed.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2023",
+        "set": "Bowman",
+        "card_number": "",
+        "parallel": "Yellow"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2024",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Yellow"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_24",
+  "model": "claude-haiku-5-5",
+  "ms": 3933,
+  "savedAt": "2026-12-18T18:07:25.439Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 609
+  },
+  "cost_usd": 0.000897,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "101",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front looks like a standard non-chrome Bowman base rookie card with no visible parallel marking, but the card could be a parallel or a Bowman Chrome version that the photos don't clearly show. The card number 101 is faint but readable on the back.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "101",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "101",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

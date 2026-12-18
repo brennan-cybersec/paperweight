@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_05",
+  "model": "claude-haiku-5-5",
+  "ms": 3982,
+  "savedAt": "2026-12-18T18:03:06.383Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 605
+  },
+  "cost_usd": 0.000659,
+  "read": {
+    "player": "Rui Hachimura",
+    "year": "",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Topps logo, Rui Hachimura's name, and the Lakers, but no season year or card number is visible, so the exact season and set variant cannot be confirmed from this side. The Base parallel is assumed from the flagship-style design, and the year needs the back of the card.",
+    "alternatives": [
+      {
+        "player": "Rui Hachimura",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Rui Hachimura",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Rui Hachimura",
+        "year": "2024-25",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

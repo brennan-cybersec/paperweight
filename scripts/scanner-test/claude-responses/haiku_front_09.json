@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_09",
+  "model": "claude-haiku-5-5",
+  "ms": 2862,
+  "savedAt": "2026-12-18T18:03:58.693Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 472
+  },
+  "cost_usd": 0.000593,
+  "read": {
+    "player": "Jusuf Nurkić",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Only the front is visible, so the card number and copyright year are not shown. The 2025-26 season is inferred from the Utah Jazz design and the Topps logo. It could also be an insert or parallel, since the front shows no serial number or foil marking.",
+    "alternatives": [
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}
