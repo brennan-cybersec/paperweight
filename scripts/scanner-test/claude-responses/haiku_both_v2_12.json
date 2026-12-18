@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_12",
+  "model": "claude-haiku-5-5",
+  "ms": 3423,
+  "savedAt": "2026-12-18T19:56:08.263Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 505
+  },
+  "cost_usd": 0.000861,
+  "read": {
+    "player": "Hugo González",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "150",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card appears to be a base Topps flagship, but the photos don't show a rookie card logo or a product-specific marking, so the parallel status and exact product line can't be fully confirmed.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "150",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

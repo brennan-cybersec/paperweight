@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_15",
+  "model": "claude-haiku-5-5",
+  "ms": 3305,
+  "savedAt": "2026-12-18T19:56:29.560Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 375
+  },
+  "cost_usd": 0.000797,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "NL-35",
+    "parallel": "No Limit insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The exact Topps basketball product is not printed on the card, so the set name could be wrong. The No Limit insert is clear, but the base product and any parallel finish are not visible in the photos.",
+    "alternatives": []
+  }
+}

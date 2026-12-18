@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_18",
+  "model": "claude-haiku-5-5",
+  "ms": 2621,
+  "savedAt": "2026-12-18T19:56:48.879Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 155
+  },
+  "cost_usd": 0.000687,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "290",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Set name beyond Topps base is not printed clearly; the year follows the back's last stats row (25-26) so 2026-27; parallel assumed base since no parallel markings are visible.",
+    "alternatives": []
+  }
+}

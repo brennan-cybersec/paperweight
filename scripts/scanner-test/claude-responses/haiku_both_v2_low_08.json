@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_low_08",
+  "model": "claude-haiku-5-5",
+  "ms": 2251,
+  "savedAt": "2026-12-18T19:55:48.087Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 232
+  },
+  "cost_usd": 0.000725,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "197",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Stats table's last row is 25-26, so year is 2026-27 per the rule; the set could be a Topps flagship or a Topps Chrome/other Topps parallel-style product, and the base vs. parallel status is not certain from the photo alone.",
+    "alternatives": [
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "197",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_12",
+  "model": "claude-haiku-5-5",
+  "ms": 1205,
+  "savedAt": "2026-12-18T19:56:09.471Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 82
+  },
+  "cost_usd": 0.00065,
+  "read": {
+    "player": "Hugo González",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "150",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

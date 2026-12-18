@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_24",
+  "model": "claude-haiku-5-5",
+  "ms": 4682,
+  "savedAt": "2026-12-18T19:57:35.182Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 682
+  },
+  "cost_usd": 0.00095,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "101",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photo shows a standard-looking base card with an RC logo, but the parallel could not be fully confirmed from the photos, since a refractor or other parallel can look similar. The year is 2026 from the copyright line and the 2025 last stats row.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "101",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "101",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

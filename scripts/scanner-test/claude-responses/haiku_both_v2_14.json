@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_14",
+  "model": "claude-haiku-5-5",
+  "ms": 4536,
+  "savedAt": "2026-12-18T19:56:20.687Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 684
+  },
+  "cost_usd": 0.000951,
+  "read": {
+    "player": "Derrick Jones Jr.",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "55",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back shows card number 55, a 25-26 stats row (so 2026-27), and a 2026 copyright, but the exact Topps product (flagship series versus Chrome or another line) can't be confirmed from the photos. The parallel is assumed to be Base because no foil, refractor, or serial numbering is visible.",
+    "alternatives": [
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "55",
+        "parallel": "Base"
+      },
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "55",
+        "parallel": "Gold"
+      }
+    ]
+  }
+}

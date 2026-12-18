@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_26",
+  "model": "claude-haiku-5-5",
+  "ms": 3947,
+  "savedAt": "2026-12-18T19:57:55.943Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 645
+  },
+  "cost_usd": 0.000932,
+  "read": {
+    "player": "Jaxson Dart",
+    "year": "2026",
+    "set": "Panini Select",
+    "card_number": "93",
+    "parallel": "Pink Shock RC",
+    "serial_number": "",
+    "grade": "PSA 9",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

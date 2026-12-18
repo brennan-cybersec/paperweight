@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_05",
+  "model": "claude-haiku-5-5",
+  "ms": 2044,
+  "savedAt": "2026-12-18T19:55:29.451Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 193
+  },
+  "cost_usd": 0.000705,
+  "read": {
+    "player": "Rui Hachimura",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "61",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card looks like a standard base Topps NBA card from the 2026-27 season. The last stats row is 25-26, so the year is 2026-27, and the copyright reads 2026. Whether it is a base card or a parallel with a different finish is hard to confirm from these photos, and the front shows no visible RC logo or parallel marking.",
+    "alternatives": []
+  }
+}

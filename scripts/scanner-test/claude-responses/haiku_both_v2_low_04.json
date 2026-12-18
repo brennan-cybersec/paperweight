@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_04",
+  "model": "claude-haiku-5-5",
+  "ms": 2045,
+  "savedAt": "2026-12-18T19:55:24.741Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 172
+  },
+  "cost_usd": 0.000695,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "257",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Back shows college stats last row 25-26, so season is 2026-27 per rule; set could be a Topps flagship or a different Topps product, and the parallel could be a non-base variant not visible in the photos. Copyright reads 2026.",
+    "alternatives": []
+  }
+}

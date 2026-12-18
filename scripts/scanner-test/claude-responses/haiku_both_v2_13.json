@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_13",
+  "model": "claude-haiku-5-5",
+  "ms": 3396,
+  "savedAt": "2026-12-18T19:56:12.872Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 519
+  },
+  "cost_usd": 0.000869,
+  "read": {
+    "player": "Paul George",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "32",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Set is read as flagship Topps from the front logo and card design, but the photo doesn't rule out a Topps Chrome or other Topps parallel. Year follows the 25-26 stats row and the © 2026 line.",
+    "alternatives": [
+      {
+        "player": "Paul George",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "32",
+        "parallel": "Base"
+      },
+      {
+        "player": "Paul George",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "32",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

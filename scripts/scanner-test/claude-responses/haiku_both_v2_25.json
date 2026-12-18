@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_25",
+  "model": "claude-haiku-5-5",
+  "ms": 4901,
+  "savedAt": "2026-12-18T19:57:43.382Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 841
+  },
+  "cost_usd": 0.00103,
+  "read": {
+    "player": "Patrick Mahomes II",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "HS-2",
+    "parallel": "Hobby Stars insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back reads HOBBY STARS with number HS-2, and the front carries the title Mahomes' Magic Cards, so the insert name and whether it is a parallel or a separate insert set are unclear. The copyright reads 2026 Topps, so the year is likely 2026. No serial number or parallel color is visible.",
+    "alternatives": [
+      {
+        "player": "Patrick Mahomes II",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "HS-2",
+        "parallel": "Base insert, Mahomes' Magic Cards title"
+      },
+      {
+        "player": "Patrick Mahomes II",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

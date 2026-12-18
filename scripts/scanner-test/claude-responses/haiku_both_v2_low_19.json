@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_low_19",
+  "model": "claude-haiku-5-5",
+  "ms": 4265,
+  "savedAt": "2026-12-18T19:56:57.197Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 526
+  },
+  "cost_usd": 0.000872,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-175",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photo shows no visible serial number or refractor finish, so the parallel is inferred as Base. Chrome products have many parallels that can look similar in photos.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Gold Refractor"
+      }
+    ]
+  }
+}

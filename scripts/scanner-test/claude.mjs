@@ -16,6 +16,8 @@
 //   haiku_both    Haiku reads the front and back
 //   opus_front    Opus reads the front (comparison only)
 //   opus_both     Opus reads front and back, only where Haiku is still highly unsure
+//   haiku_both_v2      round 2 (Dec 18): Haiku, front and back, with the season rule
+//   haiku_both_v2_low  the same at effort "low", to see if it gets faster
 // The app's flow is simulated from these: Haiku front -> if not sure, Haiku front+back
 // -> if still highly unsure (or no player), Opus front+back.
 
@@ -79,6 +81,15 @@ Fields:
 - alternatives: if not sure, up to 3 other cards it could be; otherwise an empty list.
 
 Fill every field; use an empty string for anything you cannot tell.`;
+
+// Round 2 (Dec 18): round 1 read "© 2026" on 2026-27 cards as 2025-26, so the year line gets a rule.
+const YEAR_V1 = SYSTEM.split('\n').find((l) => l.startsWith('- year:'));
+const YEAR_V2 = `- year: the season the card is from, as its maker names it. Basketball spans two years ("2026-27"); football is one year ("2026"). Work it out in this order:
+  1. If the back has a stats table, the card is from the season AFTER the last row. Basketball: a last row of "25-26" or "2025-26" means 2026-27. Football: a last row of "2025" means 2026. College stats count the same way.
+  2. If there are no stats, use the copyright line: "© 2026" means a 2026-27 basketball card or a 2026 football card.
+  3. Never give the last stats season itself as the card's year.
+  New products come out after your training data ends, so a year later than any product you know is normal. Trust what is printed.`;
+const SYSTEM_V2 = SYSTEM.replace(YEAR_V1, YEAR_V2);
 
 // ---------- helpers (same scoring rules as run.mjs) ----------
 
@@ -146,7 +157,7 @@ async function prepImage(file) {
 let client = null;
 let spent = 0;
 
-async function ask(modelKey, label, card, images) {
+async function ask(modelKey, label, card, images, { system = SYSTEM, effort } = {}) {
   const f = path.join(RESP, `${label}.json`);
   if (existsSync(f) && !FORCE) return JSON.parse(await readFile(f, 'utf8'));
   if (!LIVE) return null;
@@ -165,9 +176,9 @@ async function ask(modelKey, label, card, images) {
     res = await client.messages.parse({
       model: m.id,
       max_tokens: 8000,
-      system: SYSTEM,
+      system,
       messages: [{ role: 'user', content }],
-      output_config: { format: zodOutputFormat(CardRead) },
+      output_config: { format: zodOutputFormat(CardRead), ...(effort ? { effort } : {}) },
     });
   } catch (e) {
     error = `${e.constructor?.name ?? 'Error'}: ${e.message ?? e}`;
@@ -200,7 +211,9 @@ async function ask(modelKey, label, card, images) {
 function score(a, read) {
   if (!read) return { read: null, player: false, year: false, set: false, number: false, numberGiven: false,
     parallel: false, serial: false, grade: false, rightCard: false, wrong: false, conf: 'none' };
-  const player = norm(read.player) === norm(a.player);
+  // "Patrick Mahomes II" and "Patrick Mahomes" are the same player
+  const name = (x) => norm(x).replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
+  const player = name(read.player) === name(a.player);
   const year = year4(read.year) === year4(a.year);
   // "Panini" is the maker, not the product: "Select" and "Panini Select" are the same set
   const setWords = (x) => norm(x).split(' ').filter((w) => w && w !== 'panini');
@@ -240,6 +253,9 @@ async function main() {
     const hf = await ask('haiku', `haiku_front_${n}`, n, [['Front', front]]);
     const hb = await ask('haiku', `haiku_both_${n}`, n, [['Front', front], ['Back', back]]);
     const of = await ask('opus', `opus_front_${n}`, n, [['Front', front]]);
+    const both = [['Front', front], ['Back', back]];
+    const h2 = await ask('haiku', `haiku_both_v2_${n}`, n, both, { system: SYSTEM_V2 });
+    const h2low = await ask('haiku', `haiku_both_v2_low_${n}`, n, both, { system: SYSTEM_V2, effort: 'low' });
 
     // the app's flow
     const flipped = !hf?.read || hf.read.confidence !== 'sure';
@@ -250,8 +266,9 @@ async function main() {
     const flowCost = (hf?.cost_usd ?? 0) + (flipped ? hb?.cost_usd ?? 0 : 0) + (needOpus ? ob?.cost_usd ?? 0 : 0);
     const flowMs = (hf?.ms ?? 0) + (flipped ? hb?.ms ?? 0 : 0) + (needOpus ? ob?.ms ?? 0 : 0);
 
-    rows.push({ a, n, hf, hb, of, ob, flipped, needOpus, flowCost, flowMs,
+    rows.push({ a, n, hf, hb, of, ob, h2, h2low, flipped, needOpus, flowCost, flowMs,
       s: { hf: score(a, hf?.read), hb: score(a, hb?.read), of: score(a, of?.read), ob: ob ? score(a, ob.read) : null,
+        h2: h2 ? score(a, h2.read) : null, h2low: h2low ? score(a, h2low.read) : null,
         haikuFinal: score(a, haikuFinal?.read), final: score(a, final?.read) } });
   }
 
@@ -291,10 +308,34 @@ function report(rows) {
   const wrongBy = (c) => hfin.filter((s) => !s.rightCard && s.conf === c).length;
   const rightBy = (c) => hfin.filter((s) => s.rightCard && s.conf === c).length;
 
+  const show = (s) => {
+    if (!s?.read) return '(none)';
+    const r = s.read;
+    const mark = (ok) => (ok ? '' : '✗');
+    return `${r.player}${mark(s.player)}, ${r.year}${mark(s.year)}, ${r.set}${mark(s.set)}, #${r.card_number || '?'}${s.numberGiven ? mark(s.number) : ''}, ${r.parallel}${mark(s.parallel)}${r.serial_number ? `, ${r.serial_number}` : ''}${r.grade && r.grade !== 'Raw' ? `, ${r.grade}` : ''} (${r.confidence.replace('_', ' ')})`;
+  };
+
   const L = [];
   L.push('# Scanner test, part 3: Claude Haiku 5.5 and Opus 5.5', '');
   L.push(`Generated by \`scripts/scanner-test/claude.mjs\` on ${new Date().toISOString().slice(0, 10)}. Scored against \`test-cards/answers.csv\` (26 cards).`, '');
   L.push('Photos were turned upright, shrunk to 1,568 px on the long edge and stripped of metadata before sending. "Right card" means the player, year, set and card number all match. A card number left blank counts as not right, but not as wrong.', '');
+
+  if (rows.some((r) => r.h2)) {
+    L.push('## Round 2: the season rule (Dec 18)', '');
+    L.push('Round 1 read "© 2026" on 2026-27 cards as 2025-26. Round 2 adds a rule to Haiku\'s instructions: the card is from the season after the last stats row; with no stats, from the copyright year. Haiku reads the front and back together in one call.', '');
+    L.push('| | Player | Year | Set | Card # | Parallel | Right card | Right card + parallel | Wrong but "sure" | Median time | Cost per call |');
+    L.push('|---|---|---|---|---|---|---|---|---|---|---|');
+    for (const [k, label] of [['hb', 'Round 1: front + back'], ['h2', 'Round 2: + season rule'], ['h2low', 'Round 2: + season rule, effort low']])
+      if (rows.some((r) => r.s[k])) L.push(`| ${col(k, label).join(' | ')} |`);
+    L.push('');
+    for (const [k, label] of [['h2', 'Round 2'], ['h2low', 'Round 2, effort low']]) {
+      if (!rows.some((r) => r.s[k])) continue;
+      const by = (c, ok) => rows.filter((r) => r.s[k] && r.s[k].conf === c && r.s[k].rightCard === ok).length;
+      L.push(`${label}, by what Haiku said: ${['sure', 'unsure', 'highly_unsure'].map((c) => `${c.replace('_', ' ')} ${by(c, true)} right / ${by(c, false)} not`).join('; ')}.`, '');
+      const miss = rows.filter((r) => r.s[k] && !(r.s[k].rightCard && r.s[k].parallel));
+      if (miss.length) L.push(`${label} misses:`, '', ...miss.map((r) => `* ${r.n} (answer: ${r.a.player}, ${r.a.year}, ${r.a.set}, #${r.a.card_number}, ${r.a.parallel}): ${show(r.s[k])}`), '');
+    }
+  }
 
   L.push('## The app\'s flow', '');
   L.push('Haiku reads the front. If it isn\'t sure, the app asks for the back and Haiku reads both. If it\'s still highly unsure, Opus reads both.', '');
@@ -326,12 +367,6 @@ function report(rows) {
   L.push('## Card by card', '');
   L.push('| # | Answer | Haiku, front | Haiku, front + back | Opus, front | Flow used | Final right? |');
   L.push('|---|---|---|---|---|---|---|');
-  const show = (s) => {
-    if (!s?.read) return '(none)';
-    const r = s.read;
-    const mark = (ok) => (ok ? '' : '✗');
-    return `${r.player}${mark(s.player)}, ${r.year}${mark(s.year)}, ${r.set}${mark(s.set)}, #${r.card_number || '?'}${s.numberGiven ? mark(s.number) : ''}, ${r.parallel}${mark(s.parallel)}${r.serial_number ? `, ${r.serial_number}` : ''}${r.grade && r.grade !== 'Raw' ? `, ${r.grade}` : ''} (${r.confidence.replace('_', ' ')})`;
-  };
   for (const r of rows) {
     const a = r.a;
     const ans = `${a.player}, ${a.year}, ${a.set}, #${a.card_number}, ${a.parallel}${a.serial_number ? `, ${a.serial_number}` : ''}${a.grade && a.grade !== 'Raw' ? `, ${a.grade}` : ''}`;
@@ -344,11 +379,12 @@ function report(rows) {
   const unsureNotes = rows.filter((r) => r.hf?.read?.unsure_about).map((r) => `* ${r.n}, Haiku front: ${r.hf.read.unsure_about}`);
   if (unsureNotes.length) L.push('## What Haiku said it was unsure about', '', ...unsureNotes, '');
 
-  const errs = rows.flatMap((r) => [r.hf, r.hb, r.of, r.ob]).filter((c) => c && (c.error || !c.read));
+  const errs = rows.flatMap((r) => [r.hf, r.hb, r.of, r.ob, r.h2, r.h2low]).filter((c) => c && (c.error || !c.read));
   if (errs.length) L.push('## Errors', '', ...errs.map((c) => `* ${c.label}: ${c.error || c.stop_reason || 'no answer'}`), '');
 
-  const total = ['hf', 'hb', 'of', 'ob'].reduce((t, k) => t + cost(k), 0);
-  L.push('## Billing', '', `This test: ${['hf', 'hb', 'of', 'ob'].reduce((t, k) => t + calls(k).length, 0)} calls, ${money(total)} in total, from each response's token counts at list prices (Haiku 5.5 $0.10 / $0.50 and Opus 5.5 $4 / $20 per million input / output tokens). Every live call is in \`api_calls.jsonl\`.`, '');
+  const K = ['hf', 'hb', 'of', 'ob', 'h2', 'h2low'];
+  const total = K.reduce((t, k) => t + cost(k), 0);
+  L.push('## Billing', '', `This test: ${K.reduce((t, k) => t + calls(k).length, 0)} calls, ${money(total)} in total, from each response's token counts at list prices (Haiku 5.5 $0.10 / $0.50 and Opus 5.5 $4 / $20 per million input / output tokens). Every live call is in \`api_calls.jsonl\`.`, '');
   return L.join('\n');
 }
 

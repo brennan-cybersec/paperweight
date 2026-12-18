@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_16",
+  "model": "claude-haiku-5-5",
+  "ms": 4091,
+  "savedAt": "2026-12-18T19:56:33.657Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 634
+  },
+  "cost_usd": 0.000926,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "DR-39",
+    "parallel": "Drivers insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The exact Topps product line is not printed on the card, so the set could be a different Topps basketball release. It is also unclear whether this is the base Drivers insert or a parallel of it, and no rookie logo or serial number is visible.",
+    "alternatives": [
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "DR-39",
+        "parallel": "Drivers insert"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "DR-39",
+        "parallel": "Drivers Refractor"
+      }
+    ]
+  }
+}

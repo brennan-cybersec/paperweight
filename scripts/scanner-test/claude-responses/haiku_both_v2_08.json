@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v2_08",
+  "model": "claude-haiku-5-5",
+  "ms": 4699,
+  "savedAt": "2026-12-18T19:55:45.833Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 818
+  },
+  "cost_usd": 0.001018,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "197",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back shows card 197 with a 25-26 stats row and a 2026 copyright, so the year is 2026-27. The exact Topps product (flagship series versus another Topps line) is not printed in the photos, and I cannot rule out a parallel or variant from the images alone.",
+    "alternatives": [
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "197",
+        "parallel": "Base"
+      },
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "197",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps Series 2",
+        "card_number": "197",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_17",
+  "model": "claude-haiku-5-5",
+  "ms": 3029,
+  "savedAt": "2026-12-18T19:56:42.435Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 323
+  },
+  "cost_usd": 0.000771,
+  "read": {
+    "player": "Hannes Steinbach",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "269",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

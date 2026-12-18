@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_14",
+  "model": "claude-haiku-5-5",
+  "ms": 1848,
+  "savedAt": "2026-12-18T19:56:22.538Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 88
+  },
+  "cost_usd": 0.000653,
+  "read": {
+    "player": "Derrick Jones Jr.",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "55",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

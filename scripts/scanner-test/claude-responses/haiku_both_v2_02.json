@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v2_02",
+  "model": "claude-haiku-5-5",
+  "ms": 4585,
+  "savedAt": "2026-12-18T19:55:03.756Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 701
+  },
+  "cost_usd": 0.000959,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer (unconfirmed)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year follows the 25-26 stats row and the 2026 copyright. The set is read as flagship Topps from the back layout, but the product name is not printed. The rainbow shimmer foil on the front looks like a parallel, but I can't confirm its name or whether a serial number is stamped.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Silver Foil"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Rainbow Foil"
+      }
+    ]
+  }
+}

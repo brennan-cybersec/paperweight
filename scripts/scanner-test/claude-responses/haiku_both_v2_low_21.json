@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v2_low_21",
+  "model": "claude-haiku-5-5",
+  "ms": 4586,
+  "savedAt": "2026-12-18T19:57:14.135Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 720
+  },
+  "cost_usd": 0.000969,
+  "read": {
+    "player": "Elijah Brown",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-144",
+    "parallel": "Gold Refractor RC",
+    "serial_number": "46/50",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The parallel name is inferred from the gold refractor finish and the /50 numbering; it could be a different gold or refractor variant. Year is taken from the 2025 stats row plus the 2026 copyright, so it should be 2026.",
+    "alternatives": [
+      {
+        "player": "Elijah Brown",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-144",
+        "parallel": "Base"
+      },
+      {
+        "player": "Elijah Brown",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-144",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Elijah Brown",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-144",
+        "parallel": "Gold Refractor"
+      }
+    ]
+  }
+}
