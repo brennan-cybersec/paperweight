@@ -14,7 +14,7 @@ Personal use only. Not on the App Store.
 
 * **App:** Expo (React Native), development build on iPhone (not Expo Go)
 * **Backend:** Supabase (Postgres database, backend functions, storage, scheduled jobs), free plan
-* **Card scanning, catalog and prices:** CardSight AI first, Claude Haiku when CardSight misses
+* **Card scanning, catalog and prices:** CardSight AI (only, for now)
 * **Listings and packs:** eBay Browse API
 * **Design:** Mobbin collection "Sports card app" through the Mobbin MCP, plus layout references in `design/refs/scan/`
 
@@ -26,7 +26,7 @@ Personal use only. Not on the App Store.
 | `supabase/migrations/` | every database change, one file each |
 | `supabase/functions/` | backend functions that hold the paid API keys |
 | `scripts/` | one off tools, like the step 2 scanner test |
-| `test-cards/` | photos of my 30 test cards and `answers.csv` |
+| `test-cards/` | front photos of my test cards, the dry run and `answers.csv` |
 | `design/refs/scan/` | my scan screen layout references (see its README) |
 
 ## Keys
