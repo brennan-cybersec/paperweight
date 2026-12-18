@@ -11,6 +11,16 @@ export default function SearchScreen() {
   const [cards, setCards] = useState<Card[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [check, setCheck] = useState('');
+
+  // dev check: the read-card backend function, replaying a saved step 2 answer (free)
+  async function checkReadCard() {
+    setCheck('Checking…');
+    const { data, error: e } = await supabase.functions.invoke('read-card', { body: { replay: '02' } });
+    if (e) return setCheck(`read-card failed: ${e.message}`);
+    const r = data.read;
+    setCheck(`read-card works: ${r.player}, ${r.year} ${r.set} #${r.card_number} (${r.confidence}, replayed, $0)`);
+  }
 
   useEffect(() => {
     let live = true;
@@ -39,6 +49,12 @@ export default function SearchScreen() {
         onChangeText={setQuery} autoCorrect={false} autoCapitalize="none" clearButtonMode="while-editing" returnKeyType="search" />
       {busy && <ActivityIndicator style={{ marginTop: 12 }} />}
       {!!error && <Text style={s.error}>{error}</Text>}
+      {!query && (
+        <View style={s.dev}>
+          <Pressable onPress={checkReadCard}><Text style={s.devButton}>Dev check: read-card</Text></Pressable>
+          {!!check && <Text style={s.devText}>{check}</Text>}
+        </View>
+      )}
       <FlatList
         data={cards}
         keyExtractor={(c) => c.id}
@@ -69,4 +85,7 @@ const s = StyleSheet.create({
   detail: { fontSize: 15, color: '#555', marginTop: 2 },
   empty: { color: '#888', marginTop: 16, textAlign: 'center' },
   error: { color: '#c00', marginTop: 12 },
+  dev: { marginTop: 24, gap: 8 },
+  devButton: { color: '#06c', fontSize: 15 },
+  devText: { color: '#555', fontSize: 14 },
 });

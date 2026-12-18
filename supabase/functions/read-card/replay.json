@@ -1,0 +1,848 @@
+{
+ "10": {
+  "model": "claude-haiku-5-5",
+  "ms": 3499,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 325
+  },
+  "cost_usd": 0.000776,
+  "read": {
+   "player": "Max Christie",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "67",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "11": {
+  "model": "claude-haiku-5-5",
+  "ms": 2924,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 316
+  },
+  "cost_usd": 0.000772,
+  "read": {
+   "player": "De'Andre Hunter",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "179",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "12": {
+  "model": "claude-haiku-5-5",
+  "ms": 3535,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 482
+  },
+  "cost_usd": 0.000855,
+  "read": {
+   "player": "Hugo González",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "150",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The front shows no product name or year, so the set is inferred from the Topps logo and standard design. The back's last stats row is 25-26 and the copyright reads 2026, which points to 2026-27. I cannot see a rookie card logo, and the parallel is assumed to be base.",
+   "alternatives": [
+    {
+     "player": "Hugo González",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "150",
+     "parallel": "Base"
+    }
+   ]
+  }
+ },
+ "13": {
+  "model": "claude-haiku-5-5",
+  "ms": 4000,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 579
+  },
+  "cost_usd": 0.000903,
+  "read": {
+   "player": "Paul George",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "32",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The product name beyond Topps isn't printed on the card, and no parallel marking is visible, so the set (flagship vs. another Topps line) and Base parallel are inferred from the design. The year comes from the 25-26 stats row and the © 2026 copyright.",
+   "alternatives": [
+    {
+     "player": "Paul George",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "32",
+     "parallel": "Base"
+    },
+    {
+     "player": "Paul George",
+     "year": "2026-27",
+     "set": "Topps Flagship",
+     "card_number": "32",
+     "parallel": "Base RC"
+    }
+   ]
+  }
+ },
+ "14": {
+  "model": "claude-haiku-5-5",
+  "ms": 4356,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 572
+  },
+  "cost_usd": 0.0009,
+  "read": {
+   "player": "Derrick Jones Jr.",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "55",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The card shows no product name, so the specific Topps set is uncertain; the back's copyright is 2026 and the last stats row is 25-26, so the year is 2026-27. The base parallel is also unconfirmed.",
+   "alternatives": [
+    {
+     "player": "Derrick Jones Jr.",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "55",
+     "parallel": "Base"
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "55",
+     "parallel": "Refractor"
+    }
+   ]
+  }
+ },
+ "15": {
+  "model": "claude-haiku-5-5",
+  "ms": 4002,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 675
+  },
+  "cost_usd": 0.000951,
+  "read": {
+   "player": "Trevon Brazile",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "NL-35",
+   "parallel": "No Limit insert RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The product name is not printed on the card, so the specific Topps set is uncertain. The 2026-27 year comes from the copyright line, and the insert name is read from the front. Whether it is a base or parallel version of the No Limit insert is unclear.",
+   "alternatives": [
+    {
+     "player": "Trevon Brazile",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "NL-35",
+     "parallel": "No Limit insert RC"
+    },
+    {
+     "player": "Trevon Brazile",
+     "year": "2026-27",
+     "set": "Topps Finest",
+     "card_number": "NL-35",
+     "parallel": "No Limit insert RC"
+    },
+    {
+     "player": "Trevon Brazile",
+     "year": "2026-27",
+     "set": "Topps Series 1",
+     "card_number": "NL-35",
+     "parallel": "No Limit insert RC"
+    }
+   ]
+  }
+ },
+ "16": {
+  "model": "claude-haiku-5-5",
+  "ms": 4834,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 619
+  },
+  "cost_usd": 0.000923,
+  "read": {
+   "player": "Carter Bryant",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "DR-39",
+   "parallel": "Drivers insert",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The exact Topps product is not printed on the card; the set could be a Topps flagship or Chrome release. The year is from the © 2026 copyright line since there is no stats table. The card is not marked RC, and the Drivers insert name is taken from the front and back text.",
+   "alternatives": [
+    {
+     "player": "Carter Bryant",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "DR-39",
+     "parallel": "Drivers insert"
+    },
+    {
+     "player": "Carter Bryant",
+     "year": "2026-27",
+     "set": "Topps Flagship",
+     "card_number": "DR-39",
+     "parallel": "Drivers insert"
+    }
+   ]
+  }
+ },
+ "17": {
+  "model": "claude-haiku-5-5",
+  "ms": 4906,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 578
+  },
+  "cost_usd": 0.000903,
+  "read": {
+   "player": "Hannes Steinbach",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "269",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The card looks like Topps flagship base with a rookie logo, but I cannot confirm the exact product or rule out a Topps Chrome version from these photos. The year follows from the 25-26 last stats row and the © 2026 copyright.",
+   "alternatives": [
+    {
+     "player": "Hannes Steinbach",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "269",
+     "parallel": "Base RC"
+    },
+    {
+     "player": "Hannes Steinbach",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "269",
+     "parallel": "Gold RC"
+    }
+   ]
+  }
+ },
+ "18": {
+  "model": "claude-haiku-5-5",
+  "ms": 5017,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 577
+  },
+  "cost_usd": 0.000902,
+  "read": {
+   "player": "Trevon Brazile",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "290",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The year comes from the back: the last stats row is 25-26, so the card is from 2026-27, and the copyright reads 2026. The exact product line (flagship Topps vs. another Topps basketball release with a similar design) isn't printed on the card, and the photo doesn't show any parallel markers, so Base is inferred.",
+   "alternatives": [
+    {
+     "player": "Trevon Brazile",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "290",
+     "parallel": "Base RC"
+    },
+    {
+     "player": "Trevon Brazile",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "290",
+     "parallel": "Gold Refractor RC"
+    }
+   ]
+  }
+ },
+ "19": {
+  "model": "claude-haiku-5-5",
+  "ms": 5015,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 623
+  },
+  "cost_usd": 0.000925,
+  "read": {
+   "player": "Tre Richardson",
+   "year": "2026",
+   "set": "Bowman Chrome University",
+   "card_number": "BCP-175",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The photos show no visible serial number or refractor pattern, so I can't rule out a chrome parallel of this card. The year comes from the 2025 stats row and the 2026 copyright line.",
+   "alternatives": [
+    {
+     "player": "Tre Richardson",
+     "year": "2026",
+     "set": "Bowman Chrome University",
+     "card_number": "BCP-175",
+     "parallel": "Refractor"
+    },
+    {
+     "player": "Tre Richardson",
+     "year": "2026",
+     "set": "Bowman Chrome University",
+     "card_number": "BCP-175",
+     "parallel": "Gold Refractor"
+    }
+   ]
+  }
+ },
+ "20": {
+  "model": "claude-haiku-5-5",
+  "ms": 4492,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 565
+  },
+  "cost_usd": 0.000896,
+  "read": {
+   "player": "Justin Herbert",
+   "year": "2026",
+   "set": "Bowman",
+   "card_number": "60",
+   "parallel": "Yellow",
+   "serial_number": "151/275",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "Year is inferred from the back's last stats row (2025), which points to 2026. The yellow parallel name and its /275 print run are read from the card, but I can't confirm the exact parallel name from the photo alone, and the card's RC status isn't visible.",
+   "alternatives": [
+    {
+     "player": "Justin Herbert",
+     "year": "2026",
+     "set": "Bowman",
+     "card_number": "60",
+     "parallel": "Base"
+    },
+    {
+     "player": "Justin Herbert",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "60",
+     "parallel": "Base"
+    }
+   ]
+  }
+ },
+ "21": {
+  "model": "claude-haiku-5-5",
+  "ms": 5238,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 629
+  },
+  "cost_usd": 0.000928,
+  "read": {
+   "player": "Elijah Brown",
+   "year": "2026",
+   "set": "Bowman Chrome University",
+   "card_number": "BCP-144",
+   "parallel": "Gold Refractor 1st Bowman RC",
+   "serial_number": "46/50",
+   "grade": "Raw",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "22": {
+  "model": "claude-haiku-5-5",
+  "ms": 5560,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 893
+  },
+  "cost_usd": 0.00106,
+  "read": {
+   "player": "Sonny Styles",
+   "year": "2026",
+   "set": "Bowman Chrome",
+   "card_number": "BCV-183",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The parallel could be a refractor or other chrome variant rather than base, since the photo doesn't settle the finish. The product could also be Bowman Chrome University or Bowman Draft rather than plain Bowman Chrome, as the back doesn't name it. Year 2026 comes from the copyright line and the 2025 college stats row.",
+   "alternatives": [
+    {
+     "player": "Sonny Styles",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "BCV-183",
+     "parallel": "Refractor RC"
+    },
+    {
+     "player": "Sonny Styles",
+     "year": "2026",
+     "set": "Bowman Chrome University",
+     "card_number": "BCV-183",
+     "parallel": "Base RC"
+    },
+    {
+     "player": "Sonny Styles",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "BCV-183",
+     "parallel": "Gold Refractor RC"
+    }
+   ]
+  }
+ },
+ "23": {
+  "model": "claude-haiku-5-5",
+  "ms": 4035,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 662
+  },
+  "cost_usd": 0.000945,
+  "read": {
+   "player": "Jeremiyah Love",
+   "year": "2025",
+   "set": "Bowman Chrome",
+   "card_number": "ROY-14",
+   "parallel": "Rookie of the Year Favorites insert, RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The parallel could be a refractor or other chrome variant of the Rookie of the Year Favorites insert, which the photos don't settle. The year comes from the © 2025 copyright line since there is no stats table.",
+   "alternatives": [
+    {
+     "player": "Jeremiyah Love",
+     "year": "2025",
+     "set": "Bowman Chrome",
+     "card_number": "ROY-14",
+     "parallel": "Refractor"
+    },
+    {
+     "player": "Jeremiyah Love",
+     "year": "2025",
+     "set": "Bowman Chrome",
+     "card_number": "",
+     "parallel": "Base RC"
+    }
+   ]
+  }
+ },
+ "24": {
+  "model": "claude-haiku-5-5",
+  "ms": 3959,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 558
+  },
+  "cost_usd": 0.000893,
+  "read": {
+   "player": "Fernando Mendoza",
+   "year": "2026",
+   "set": "Bowman",
+   "card_number": "101",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The card looks like a base Bowman RC, but the photo does not show whether the finish is matte or chrome, so the set could be Bowman Chrome or the parallel could differ. The number 101 is faint on the back and should be checked.",
+   "alternatives": [
+    {
+     "player": "Fernando Mendoza",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "101",
+     "parallel": "Base RC"
+    },
+    {
+     "player": "Fernando Mendoza",
+     "year": "2026",
+     "set": "Bowman",
+     "card_number": "101",
+     "parallel": "Refractor RC"
+    }
+   ]
+  }
+ },
+ "25": {
+  "model": "claude-haiku-5-5",
+  "ms": 5014,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 814
+  },
+  "cost_usd": 0.001021,
+  "read": {
+   "player": "Patrick Mahomes II",
+   "year": "2026",
+   "set": "Bowman Chrome",
+   "card_number": "HS-2",
+   "parallel": "Hobby Stars insert",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The back reads HOBBY STARS and HS-2, but the parallel is unclear. The chrome finish could be a refractor or other variant of the insert, and the front title Mahomes' Magic Cards may not match the insert name. The 2026 year comes from the copyright line, since no stats table is visible.",
+   "alternatives": [
+    {
+     "player": "Patrick Mahomes II",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "HS-2",
+     "parallel": "Hobby Stars Refractor"
+    },
+    {
+     "player": "Patrick Mahomes II",
+     "year": "2026",
+     "set": "Bowman Chrome",
+     "card_number": "HS-2",
+     "parallel": "Hobby Stars Gold Refractor"
+    }
+   ]
+  }
+ },
+ "26": {
+  "model": "claude-haiku-5-5",
+  "ms": 3605,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 413
+  },
+  "cost_usd": 0.00082,
+  "read": {
+   "player": "Jaxson Dart",
+   "year": "2025",
+   "set": "Panini Select",
+   "card_number": "93",
+   "parallel": "Pink Shock RC",
+   "serial_number": "",
+   "grade": "PSA 9",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "01": {
+  "model": "claude-haiku-5-5",
+  "ms": 3137,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 327
+  },
+  "cost_usd": 0.000777,
+  "read": {
+   "player": "LeBron James",
+   "year": "2006-07",
+   "set": "Topps",
+   "card_number": "123",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "02": {
+  "model": "claude-haiku-5-5",
+  "ms": 4834,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 800
+  },
+  "cost_usd": 0.001014,
+  "read": {
+   "player": "Matas Buzelis",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "139",
+   "parallel": "Shimmer (foil parallel, unsure)",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The front has a shimmer foil pattern, so this is probably a parallel of the base card, but I can't confirm its name. The set is probably Topps Series 1 basketball, but the front logo is too small to read clearly. Year comes from the 25-26 stats row and the 2026 copyright.",
+   "alternatives": [
+    {
+     "player": "Matas Buzelis",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "139",
+     "parallel": "Base"
+    },
+    {
+     "player": "Matas Buzelis",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "139",
+     "parallel": "Base"
+    },
+    {
+     "player": "Matas Buzelis",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "139",
+     "parallel": "Foil"
+    }
+   ]
+  }
+ },
+ "03": {
+  "model": "claude-haiku-5-5",
+  "ms": 4500,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 665
+  },
+  "cost_usd": 0.000946,
+  "read": {
+   "player": "Duncan Robinson",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "188",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The year comes from the 25-26 stats row and the 2026 copyright, but the card does not print the product year. The exact Topps series (flagship Series 1 or 2) is not visible, so the set name is kept generic.",
+   "alternatives": [
+    {
+     "player": "Duncan Robinson",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "188",
+     "parallel": "Base"
+    },
+    {
+     "player": "Duncan Robinson",
+     "year": "2026-27",
+     "set": "Topps Series 2",
+     "card_number": "188",
+     "parallel": "Base"
+    }
+   ]
+  }
+ },
+ "04": {
+  "model": "claude-haiku-5-5",
+  "ms": 3717,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 630
+  },
+  "cost_usd": 0.000929,
+  "read": {
+   "player": "Darryn Peterson",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "257",
+   "parallel": "Base RC",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The card number 257 is read from the back. The year comes from the last stats row (25-26 at Kansas), which points to 2026-27, and the copyright reads 2026. The set is read as flagship Topps from the front logo, but a Topps Chrome or other variant could not be ruled out from these photos, and the parallel is assumed to be base.",
+   "alternatives": [
+    {
+     "player": "Darryn Peterson",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "257",
+     "parallel": "Base RC"
+    }
+   ]
+  }
+ },
+ "05": {
+  "model": "claude-haiku-5-5",
+  "ms": 3812,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 583
+  },
+  "cost_usd": 0.000905,
+  "read": {
+   "player": "Rui Hachimura",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "61",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The product name is not printed in the photos. The design looks like flagship Topps, but the exact series is unknown. Year comes from the last stats row (25-26) and the 2026 copyright line.",
+   "alternatives": [
+    {
+     "player": "Rui Hachimura",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "61",
+     "parallel": "Base"
+    },
+    {
+     "player": "Rui Hachimura",
+     "year": "2026-27",
+     "set": "Topps Series 2",
+     "card_number": "61",
+     "parallel": "Base"
+    }
+   ]
+  }
+ },
+ "06": {
+  "model": "claude-haiku-5-5",
+  "ms": 3938,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 352
+  },
+  "cost_usd": 0.00079,
+  "read": {
+   "player": "Jalen Johnson",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "53",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "sure",
+   "unsure_about": "",
+   "alternatives": []
+  }
+ },
+ "07": {
+  "model": "claude-haiku-5-5",
+  "ms": 4513,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 655
+  },
+  "cost_usd": 0.000941,
+  "read": {
+   "player": "Miles Bridges",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "45",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The front shows a standard Topps design with no visible parallel marking or serial number, so Base is likely but not certain. The product name is not printed, so Topps flagship is inferred from the design and logo. Year comes from the last stats row 25-26 and the 2026 copyright.",
+   "alternatives": [
+    {
+     "player": "Miles Bridges",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "45",
+     "parallel": "Base"
+    },
+    {
+     "player": "Miles Bridges",
+     "year": "2026-27",
+     "set": "Topps",
+     "card_number": "45",
+     "parallel": "Gold parallel"
+    }
+   ]
+  }
+ },
+ "08": {
+  "model": "claude-haiku-5-5",
+  "ms": 4967,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 702
+  },
+  "cost_usd": 0.000965,
+  "read": {
+   "player": "Bennedict Mathurin",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "197",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The back shows 2025-26 as the last stats row and a © 2026 copyright, so the card is from 2026-27. The exact Topps product line isn't printed on the visible sides, and the base parallel is inferred from the plain front design.",
+   "alternatives": [
+    {
+     "player": "Bennedict Mathurin",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "197",
+     "parallel": "Base"
+    }
+   ]
+  }
+ },
+ "09": {
+  "model": "claude-haiku-5-5",
+  "ms": 3713,
+  "usage": {
+   "input_tokens": 6138,
+   "output_tokens": 465
+  },
+  "cost_usd": 0.000846,
+  "read": {
+   "player": "Jusuf Nurkić",
+   "year": "2026-27",
+   "set": "Topps",
+   "card_number": "194",
+   "parallel": "Base",
+   "serial_number": "",
+   "grade": "Raw",
+   "confidence": "unsure",
+   "unsure_about": "The product name (Topps Series 1 or Series 2 flagship) is not printed on the card, and the parallel is inferred from the standard base design. The year comes from the last stats row (25-26) and the 2026 copyright line.",
+   "alternatives": [
+    {
+     "player": "Jusuf Nurkić",
+     "year": "2026-27",
+     "set": "Topps Chrome",
+     "card_number": "194",
+     "parallel": "Base"
+    },
+    {
+     "player": "Jusuf Nurkić",
+     "year": "2025-26",
+     "set": "Topps",
+     "card_number": "194",
+     "parallel": "Base"
+    }
+   ]
+  }
+ }
+}
