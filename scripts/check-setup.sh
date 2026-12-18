@@ -68,8 +68,8 @@ check_env() {
 
 echo
 echo "Key files (values are never printed)"
-check_env .env CARDSIGHT_API_KEY ANTHROPIC_API_KEY
-check_env supabase/functions/.env CARDSIGHT_API_KEY ANTHROPIC_API_KEY EBAY_APP_ID EBAY_CERT_ID
+check_env .env CARDSIGHT_API_KEY
+check_env supabase/functions/.env CARDSIGHT_API_KEY EBAY_APP_ID EBAY_CERT_ID
 check_env app/.env EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY
 
 echo
