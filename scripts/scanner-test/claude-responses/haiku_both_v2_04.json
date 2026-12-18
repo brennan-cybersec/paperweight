@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_04",
+  "model": "claude-haiku-5-5",
+  "ms": 2891,
+  "savedAt": "2026-12-18T19:55:22.693Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 410
+  },
+  "cost_usd": 0.000814,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "257",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

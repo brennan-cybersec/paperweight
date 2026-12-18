@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_19",
+  "model": "claude-opus-5-5",
+  "ms": 6297,
+  "savedAt": "2026-12-18T18:06:14.433Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 550
+  },
+  "cost_usd": 0.025276,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2024",
+    "set": "Bowman Chrome University",
+    "card_number": "",
+    "parallel": "Base (1st Bowman)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is not printed on the front, so it is a guess from the design and could be 2025. The card number is on the back, which isn't shown. It looks like the base chrome card, but a plain Refractor is hard to rule out from this photo.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2025",
+        "set": "Bowman Chrome University",
+        "card_number": "",
+        "parallel": "Base (1st Bowman)"
+      },
+      {
+        "player": "Tre Richardson",
+        "year": "2024",
+        "set": "Bowman Chrome University",
+        "card_number": "",
+        "parallel": "Refractor (1st Bowman)"
+      }
+    ]
+  }
+}

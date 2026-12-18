@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_04",
+  "model": "claude-haiku-5-5",
+  "ms": 4238,
+  "savedAt": "2026-12-18T18:02:57.767Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 721
+  },
+  "cost_usd": 0.000954,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "257",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is inferred from the 2026 copyright line and the 2026 draft reference; the printed season may differ. The parallel is assumed to be base since no parallel markings are visible.",
+    "alternatives": [
+      {
+        "player": "Darryn Peterson",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "257",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Darryn Peterson",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "257",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

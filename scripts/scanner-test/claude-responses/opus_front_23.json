@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_23",
+  "model": "claude-opus-5-5",
+  "ms": 5525,
+  "savedAt": "2026-12-18T18:07:17.450Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 476
+  },
+  "cost_usd": 0.023796,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "",
+    "parallel": "Rookie of the Year Favorites die-cut insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is inferred from his rookie season with Arizona and the card number is on the back, which isn't shown. It also could be a refractor parallel of the insert rather than the base version; the photo lighting makes the finish hard to judge.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Rookie of the Year Favorites die-cut insert Refractor RC"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Rookie of the Year Favorites die-cut insert Gold Refractor RC"
+      }
+    ]
+  }
+}

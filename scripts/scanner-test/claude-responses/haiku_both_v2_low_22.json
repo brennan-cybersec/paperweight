@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v2_low_22",
+  "model": "claude-haiku-5-5",
+  "ms": 4247,
+  "savedAt": "2026-12-18T19:57:23.126Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 709
+  },
+  "cost_usd": 0.000963,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card shows a Bowman Chrome logo and an RC logo, but the exact product line (Bowman Chrome versus Bowman Chrome University) and whether this is the base or a refractor/parallel are not clear from the photos. The 2026 year comes from the 2025 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCV-183",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

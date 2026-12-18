@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_11",
+  "model": "claude-haiku-5-5",
+  "ms": 3474,
+  "savedAt": "2026-12-18T19:56:02.778Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 508
+  },
+  "cost_usd": 0.000863,
+  "read": {
+    "player": "De'Andre Hunter",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "179",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card has a matte, non-chrome look, so it is probably a base Topps basketball card, but I can't confirm the exact product from the photos. The year follows the 25-26 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "De'Andre Hunter",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "179",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

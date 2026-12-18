@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_25",
+  "model": "claude-haiku-5-5",
+  "ms": 2664,
+  "savedAt": "2026-12-18T19:57:46.055Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 462
+  },
+  "cost_usd": 0.00084,
+  "read": {
+    "player": "Patrick Mahomes",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "HS-2",
+    "parallel": "Hobby Stars insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back header reads Hobby Stars with number HS-2, but the front is titled Mahomes' Magic Cards, so the insert name and whether it is a parallel of a base set are uncertain. The 2026 year comes from the copyright line since there is no stats table.",
+    "alternatives": []
+  }
+}

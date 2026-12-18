@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_07",
+  "model": "claude-haiku-5-5",
+  "ms": 4296,
+  "savedAt": "2026-12-18T19:55:37.848Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 680
+  },
+  "cost_usd": 0.000949,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "45",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back shows Topps and card number 45, but no specific product name is printed, so the exact Topps line is uncertain. The parallel is unverified because the photo doesn't clearly show a finish, serial number, or rookie logo, and other cards are stacked behind it.",
+    "alternatives": [
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "45",
+        "parallel": "Base"
+      },
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "45",
+        "parallel": "Gold"
+      }
+    ]
+  }
+}

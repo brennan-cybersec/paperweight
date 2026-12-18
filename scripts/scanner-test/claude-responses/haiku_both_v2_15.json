@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_15",
+  "model": "claude-haiku-5-5",
+  "ms": 3709,
+  "savedAt": "2026-12-18T19:56:26.253Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 459
+  },
+  "cost_usd": 0.000839,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "NL-35",
+    "parallel": "No Limit insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The exact Topps product is not printed; the card is an insert named No Limit, and I cannot tell whether this is a base insert or a parallel of it. The year is inferred from the 2026 copyright line since there is no stats table.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "NL-35",
+        "parallel": "No Limit insert (non-RC)"
+      }
+    ]
+  }
+}

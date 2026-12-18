@@ -38,3 +38,9 @@ supabase/.branches/
 .vscode/*
 !.vscode/extensions.json
 *.log
+
+# Step 2 scanner test: raw CardSight responses stay local (CardSight terms allow only short-term caching)
+scripts/scanner-test/responses/
+
+# Step 2 part 3: shrunk, upright copies of the test photos (rebuilt by claude.mjs)
+scripts/scanner-test/.img-cache/

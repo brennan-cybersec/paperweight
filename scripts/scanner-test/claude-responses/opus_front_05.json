@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_05",
+  "model": "claude-opus-5-5",
+  "ms": 5877,
+  "savedAt": "2026-12-18T18:03:16.414Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 507
+  },
+  "cost_usd": 0.024416,
+  "read": {
+    "player": "Rui Hachimura",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Only the front is shown, so the year and card number cannot be confirmed from a back copyright line. The design matches 2025-26 Topps flagship basketball. A subtle parallel cannot be fully ruled out from this photo.",
+    "alternatives": [
+      {
+        "player": "Rui Hachimura",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Rainbow Foil"
+      },
+      {
+        "player": "Rui Hachimura",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

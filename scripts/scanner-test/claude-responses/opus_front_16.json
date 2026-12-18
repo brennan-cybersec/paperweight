@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_16",
+  "model": "claude-opus-5-5",
+  "ms": 4356,
+  "savedAt": "2026-12-18T18:05:32.933Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 447
+  },
+  "cost_usd": 0.023216,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Drivers insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Card number is not visible from the front. The year and product are inferred from Bryant's rookie season with the Spurs and the paper Topps design. It may be a non-serialized parallel of the Drivers insert rather than the base version.",
+    "alternatives": [
+      {
+        "player": "Carter Bryant",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Drivers insert"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Drivers insert RC"
+      }
+    ]
+  }
+}

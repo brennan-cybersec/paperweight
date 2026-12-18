@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_18",
+  "model": "claude-haiku-5-5",
+  "ms": 3611,
+  "savedAt": "2026-12-18T18:05:54.199Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 363
+  },
+  "cost_usd": 0.000775,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "290",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

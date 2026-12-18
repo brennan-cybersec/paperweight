@@ -1,0 +1,33 @@
+{
+  "label": "haiku_front_10",
+  "model": "claude-haiku-5-5",
+  "ms": 3856,
+  "savedAt": "2026-12-18T18:04:09.853Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 620
+  },
+  "cost_usd": 0.000667,
+  "read": {
+    "player": "Max Christie",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no season years or card number, so the year is inferred from the Dallas Mavericks team and the Topps design. Base versus a parallel is also not confirmed from the front alone.",
+    "alternatives": [
+      {
+        "player": "Max Christie",
+        "year": "2024-25",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

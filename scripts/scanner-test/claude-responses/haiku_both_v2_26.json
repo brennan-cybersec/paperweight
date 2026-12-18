@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_26",
+  "model": "claude-haiku-5-5",
+  "ms": 5934,
+  "savedAt": "2026-12-18T19:57:51.994Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 1136
+  },
+  "cost_usd": 0.001177,
+  "read": {
+    "player": "Jaxson Dart",
+    "year": "2026",
+    "set": "Panini Select",
+    "card_number": "93",
+    "parallel": "Pink Shock RC",
+    "serial_number": "",
+    "grade": "PSA 9",
+    "confidence": "unsure",
+    "unsure_about": "The year. The slab label and back text say 2025 Select, but the copyright line appears to read 2026, and the year rule uses the copyright line when there are no stats. The player, card number, set and parallel are clear.",
+    "alternatives": [
+      {
+        "player": "Jaxson Dart",
+        "year": "2025",
+        "set": "Panini Select",
+        "card_number": "93",
+        "parallel": "Pink Shock RC"
+      },
+      {
+        "player": "Jaxson Dart",
+        "year": "2025",
+        "set": "Panini Select",
+        "card_number": "93",
+        "parallel": "Concourse Base RC"
+      }
+    ]
+  }
+}

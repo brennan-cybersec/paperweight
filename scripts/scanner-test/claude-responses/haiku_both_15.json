@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_15",
+  "model": "claude-haiku-5-5",
+  "ms": 5439,
+  "savedAt": "2026-12-18T18:05:16.223Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 761
+  },
+  "cost_usd": 0.000973,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "NL-35",
+    "parallel": "No Limit insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back shows only the 2026 copyright, so the season (2025-26) is inferred. It is unclear whether this is the base No Limit insert or a colored parallel of it, since the front has a holographic, multicolor look.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "NL-35",
+        "parallel": "No Limit insert parallel RC"
+      }
+    ]
+  }
+}

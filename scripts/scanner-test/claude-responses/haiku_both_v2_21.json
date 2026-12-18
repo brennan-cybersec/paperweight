@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_21",
+  "model": "claude-haiku-5-5",
+  "ms": 4037,
+  "savedAt": "2026-12-18T19:57:09.547Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 578
+  },
+  "cost_usd": 0.000898,
+  "read": {
+    "player": "Elijah Brown",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-144",
+    "parallel": "Gold Refractor RC",
+    "serial_number": "46/50",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The parallel name is inferred from the gold refractor finish and /50 serial number; the exact parallel name is not printed in the photos. The set name is read from the partly visible Chrome University logo.",
+    "alternatives": []
+  }
+}

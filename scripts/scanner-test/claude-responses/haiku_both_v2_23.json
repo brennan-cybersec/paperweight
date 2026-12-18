@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_23",
+  "model": "claude-haiku-5-5",
+  "ms": 4143,
+  "savedAt": "2026-12-18T19:57:27.274Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 668
+  },
+  "cost_usd": 0.000943,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "ROY-14",
+    "parallel": "Rookie of the Year Favorites insert, RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The insert name and RC logo are clear, but the finish could be a refractor or other parallel, which I can't confirm from these photos. The year is taken from the 2025 copyright line since there is no stats table.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Rookie of the Year Favorites Refractor, RC"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Rookie of the Year Favorites Gold Refractor, RC"
+      }
+    ]
+  }
+}

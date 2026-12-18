@@ -1,2 +1,27 @@
-number,player,year,set,card_number,parallel,grade
-01,Mikel Brown Jr.,2023,Topps Chrome OTE,,Auto,PSA 10
+number,file,player,year,set,card_number,parallel,serial_number,grade
+01,card01.jpg,LeBron James,2006-07,Topps,123,Base,,Raw
+02,card02.jpg,Matas Buzelis,2026-27,Topps,139,Storm,,Raw
+03,card03.jpg,Duncan Robinson,2026-27,Topps,188,Base,,Raw
+04,card04.jpg,Darryn Peterson,2026-27,Topps,257,Base RC,,Raw
+05,card05.jpg,Rui Hachimura,2026-27,Topps,61,Base,,Raw
+06,card06.jpg,Jalen Johnson,2026-27,Topps,53,Base,,Raw
+07,card07.jpg,Miles Bridges,2026-27,Topps,45,Base,,Raw
+08,card08.jpg,Bennedict Mathurin,2026-27,Topps,197,Base,,Raw
+09,card09.jpg,Jusuf Nurkic,2026-27,Topps,194,Base,,Raw
+10,card10.jpg,Max Christie,2026-27,Topps,67,Base,,Raw
+11,card11.jpg,De'Andre Hunter,2026-27,Topps,179,Base,,Raw
+12,card12.jpg,Hugo Gonzalez,2026-27,Topps,150,Base,,Raw
+13,card13.jpg,Paul George,2026-27,Topps,32,Base,,Raw
+14,card14.jpg,Derrick Jones Jr.,2026-27,Topps,55,Base,,Raw
+15,card15.jpg,Trevon Brazile,2026-27,Topps,NL-35,No Limit insert RC,,Raw
+16,card16.jpg,Carter Bryant,2026-27,Topps,DR-39,Drivers insert,,Raw
+17,card17.jpg,Hannes Steinbach,2026-27,Topps,269,Base RC,,Raw
+18,card18.jpg,Trevon Brazile,2026-27,Topps,290,Base RC,,Raw
+19,card19.jpg,Tre Richardson,2026,Bowman Chrome University,BCP-175,Base (1st Bowman),,Raw
+20,card20.jpg,Justin Herbert,2026,Bowman,60,Yellow,151/275,Raw
+21,card21.jpg,Elijah Brown,2026,Bowman Chrome University,BCP-144,Gold Refractor (1st Bowman),46/50,Raw
+22,card22.jpg,Sonny Styles,2026,Bowman Chrome,BCV-183,Base RC,,Raw
+23,card23.jpg,Jeremiyah Love,2026,Bowman Chrome,ROY-14,Rookie of the Year Favorites insert RC (die-cut),,Raw
+24,card24.jpg,Fernando Mendoza,2026,Bowman,101,Base RC,,Raw
+25,card25.jpg,Patrick Mahomes,2026,Bowman Chrome,HS-2,Hobby Stars insert,,Raw
+26,card26.jpg,Jaxson Dart,2025,Panini Select,93,Concourse Pink Shock RC,,PSA 9

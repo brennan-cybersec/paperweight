@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_12",
+  "model": "claude-haiku-5-5",
+  "ms": 4681,
+  "savedAt": "2026-12-18T18:04:37.512Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 806
+  },
+  "cost_usd": 0.000996,
+  "read": {
+    "player": "Hugo González",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "150",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The set name and year are inferred from the 2025-26 stats and the © 2026 Topps copyright line. The front shows no visible parallel, RC logo, or stamped serial, so Base is a best guess. Whether this is the flagship set or another Topps basketball product is not confirmed.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "150",
+        "parallel": "Base"
+      },
+      {
+        "player": "Hugo González",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "150",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

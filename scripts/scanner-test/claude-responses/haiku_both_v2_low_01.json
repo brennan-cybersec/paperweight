@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_01",
+  "model": "claude-haiku-5-5",
+  "ms": 2236,
+  "savedAt": "2026-12-18T19:55:15.321Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 258
+  },
+  "cost_usd": 0.000738,
+  "read": {
+    "player": "LeBron James",
+    "year": "2006-07",
+    "set": "Topps",
+    "card_number": "123",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

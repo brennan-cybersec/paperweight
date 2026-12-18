@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v2_low_16",
+  "model": "claude-haiku-5-5",
+  "ms": 2515,
+  "savedAt": "2026-12-18T19:56:36.174Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 199
+  },
+  "cost_usd": 0.000709,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2026",
+    "set": "Topps",
+    "card_number": "DR-39",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card is a Topps Drivers insert (DR-39), not a base card, so the parallel and set name may be incomplete; the year is taken from the © 2026 copyright line since there are no stats, and the 2026-27 season label is inferred from that rule; the specific Topps product (likely Topps NBA flagship or insert set) is not printed on the card.",
+    "alternatives": []
+  }
+}

@@ -12,8 +12,8 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 2, Scanner test (part 1: dry run to build the answer key)
-* **Next step:** 2, Scanner test
+* **Current step:** 2, Scanner test (part 3: Claude Haiku and Opus)
+* **Next step:** 3, App and database
 * **Steps done:** 0, 1 Foundation
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
@@ -21,22 +21,24 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Step 1: `scripts/check-setup.sh` checks a Mac's setup (tools, link, every key present) without printing keys. Passed 16/16 on the Mac Mini.
   * Step 1: one root `.env.example` lists the key names for all three `.env` files (root, `supabase/functions/`, `app/`).
   * Plan change (Dec 15): the Mac Mini is the main development machine. Step 1 closed on it alone; the MacBook Air check is deferred until the Air is used.
-  * Plan change (Dec 17): scanning is CardSight only, no Claude API calls in the app or scripts (no API billing; a fallback may come back later). Test photos are front only, 26 JPGs, no backs. The answer key comes from a dry run instead of a hand-typed answers.csv. Step 2 uses CardSight's free plan.
-  * (step 2 adds CardSight's hit rate, billing and price findings here)
-* **Last updated:** December 17, 2026
+  * Plan change (Dec 17): scanning is CardSight only, no Claude API calls in the app or scripts (no API billing; a fallback may come back later). Test photos: 26 fronts and 26 backs, JPG. Backs give the answer key its card numbers and serial numbers; CardSight is tested on fronts only. The answer key comes from a dry run instead of a hand-typed answers.csv. Step 2 uses CardSight's free plan.
+  * Step 2 part 2 (Dec 17): CardSight on the 26 fronts: right card on the first try 12/26, right card anywhere in its suggestions 17/26, confidently wrong 4/26, right parallel 8/26, median 2.4 seconds a scan. Prices were included on the free plan. Its terms forbid keeping its data to build my own database.
+  * Plan change (Dec 18): CardSight dropped. Scanning is Claude Haiku 5.5, with Claude Opus 5.5 only when Haiku is highly unsure or can't name the card; I confirm every scan. Every confirmed scan is saved into `cards`, so the card database builds itself as I scan (no bulk import). Card art is my own cleaned-up photo; eBay listing photos are shown live only, in their own area. Value is the median eBay asking price, and eBay's terms on that get checked before prices are built. Raw CardSight responses deleted.
+  * (step 2 part 3 adds Haiku's and Opus's results here)
+* **Last updated:** December 18, 2026
 
 ---
 
 ## Final call (summary)
 
-I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`: the sets and players I shop) plus CardSight image matching (CardSight only for now)**, and real art comes from my own scans first. It all fits about $25 a month. The weakest link is sold prices, so step 2 tests them on my cards before anything is built on them.
+I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits about $25 a month. The weakest link is prices: eBay asking prices for now, checked against eBay's terms before anything is built on them.
 
 ## Decisions (already made)
 
 * Personal app only, no App Store for now
 * Budget: $25 a month to start
 * Basketball and football only; track raw and graded cards
-* Scanning: CardSight only for now. No Claude API calls in the app or scripts (no API billing). A fallback reader may come back later
+* Scanning: Claude Haiku 5.5 reads each card; Claude Opus 5.5 only when Haiku is highly unsure or can't name the card. I confirm every scan before it's saved. CardSight was tested in step 2 and dropped
 * Claude Code does everything after the GitHub repo exists (I do step 0)
 * Stack: Expo (React Native) development build, Supabase backend, GitHub, VS Code with Claude Code. The Mac Mini is the main development machine; the MacBook Air is optional and gets set up with `scripts/check-setup.sh` when it's first used
 * iPhone is the main device
@@ -53,32 +55,33 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 
 ## Still to confirm (step 2 answers these)
 
-* Do CardSight's prices cost extra, or are they in the Pro plan?
-* Is one scan one API call?
-* Does CardSight's catalog include card images?
-* How well does it cover prospects like Mikel Brown Jr. (Bowman, Topps Now)?
+* How often is Haiku 5.5 right on my cards, from the front alone and with the back?
+* When Haiku is wrong, does it say it's unsure? (Opus only steps in when it's highly unsure.)
+* How many of Haiku's misses does Opus fix?
+* What does one scan really cost?
+* Does eBay's API agreement allow the median asking price as my card's value? (It forbids using eBay content to "suggest or model prices"; check before prices are built.)
 
 ---
 
 ## Names to use (one each, for tables and screens)
 
-* `cards`: every card I can search. This is the card database.
-* `followed_players`: players I shop. All their cards get imported into `cards`, and new releases get added as they come out. Example: Mikel Brown Jr.
+* `cards`: every card I can search. This is the card database, and every confirmed scan adds to it.
+* `followed_players`: players I shop. Their cards get added to `cards` as I scan them. Example: Mikel Brown Jr.
 * `my_cards`: cards I own, with grade, price paid and my photo
 * `binders`: groups I make from `my_cards`
 * `price_snapshots`: the weekly price per card and grade
-* `scans`: each scan, which service matched it (CardSight for now) and the result
-* `api_calls`: every paid API call (CardSight), to stay inside the budget
+* `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
+* `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
-* **Value**: CardSight's price for that exact grade (raw, PSA 10 and so on). If there's none, the median of eBay asking prices, always labeled "asking" in the UI.
+* **Value**: the median of eBay asking prices for that card and grade (raw, PSA 10 and so on), always labeled "asking" in the UI. eBay's terms on this get checked before prices are built. Sold prices come later.
 
 Do not create tables with other names for the same things.
 
 ## How it fits together: every feature runs on the card data
 
 **Sources (left side of the diagram):**
-* **My card database (`cards`)**: the sets and players I shop (like Mikel Brown Jr.), plus live search. This is the most important piece.
-* **Card prices**: CardSight AI pricing (beta); eBay asking prices as backup
+* **My card database (`cards`)**: the sets and players I shop (like Mikel Brown Jr.), built as I scan. This is the most important piece.
+* **Card prices**: eBay asking prices (sold prices later)
 * **eBay Browse API**: active listings by UPC, name or photo
 * **Pack checklists and odds**: chase cards from `cards`, odds off the wrapper
 
@@ -90,13 +93,13 @@ Do not create tables with other names for the same things.
 * **Portfolio dashboard**: value, gain, history
 * **Listing and pack check**: eBay link or barcode vs real value
 
-## My card database: three layers
+## My card database: built as I scan
 
-1. **Layer 1, sets and players I shop**: bulk imported into `cards`, for example every Mikel Brown Jr. card. Instant and free to search.
-2. **Layer 2, live CardSight search**: for anything not in layer 1. One API call each.
-3. **Layer 3, save every lookup**: results get saved into `cards`, so the next search for that card is instant.
+1. **Every confirmed scan is saved into `cards`**, with what Haiku read and I confirmed. The next scan of that card matches it straight away.
+2. **Search `cards` first**: searches and the listing check look in `cards`, instant and free.
+3. **Not in `cards` yet?** Scan it, or add it by hand.
 
-**Why layers:** CardSight's 5,000 calls a month are shared with scans and weekly prices (see the call split below), and its terms on keeping a full copy of its catalog aren't clear. Layers keep searches instant and inside $25.
+**Why:** no paid catalog and nothing to bulk import. `cards` only holds cards I've scanned or added, so it's mine to keep.
 
 ## Listing check (for auctions)
 
@@ -111,24 +114,26 @@ Do not create tables with other names for the same things.
 
 ## Where each card's picture comes from (try in order, stop at the first hit)
 
-1. **My own scan photo**: the exact card I own, kept forever
-2. **Catalog image**: from CardSight AI if it has one, cached per its terms (if no photo)
-3. **Live eBay photo**: Browse API, refreshed daily, dropped when the listing ends (if not in catalog)
-4. **Base card + badge**: the base card picture with a "Gold /50" style badge (if no listing)
+1. **My own scan photo**: cropped and straightened, kept forever. Every card in `cards` starts from a scan, so nearly every card has one.
+2. **Base card + badge**: my photo of the base version with a "Gold /50" style badge (for cards added by hand)
 
-**Why eBay photos can't be permanent art:** eBay's API terms say listing info in the app can't be more than 6 hours older than eBay, other eBay content no more than 24 hours, and content that's no longer public must be deleted. So show eBay photos live and refresh them; never store them as the catalog. The top result can also be the wrong card (a lot, a slab, another parallel), so only show it when the listing title matches the card.
+**Live eBay photos** appear only in a separate "On eBay now" area on a card's page, with the price and a link, never as the card's art.
 
-## How a scan works: CardSight only (for now)
+**Why eBay photos can't be my card art:** eBay's API License Agreement lets the app show listing photos only while the listing is public, no more than 6 hours older than eBay (other eBay content 24 hours), kept visually separate from my own content, and deleted when the listing ends. So eBay photos are shown live in their own area and never stored. The top result can also be the wrong card (a lot, a slab, another parallel), so only show it when the listing title matches the card.
+
+## How a scan works: Claude Haiku, Opus when Haiku is highly unsure
 
 1. **Crop on the phone**: Apple Vision finds the card's edges. Needs a native camera module, so a development build, not Expo Go.
-2. **CardSight matches it**: image match against its catalog, in under a second
-3. **Miss? I search for it**: the app opens a search of `cards`, and I pick the card myself.
-4. **I confirm**: pick the card and parallel; type the serial number if it's numbered (like 23/99)
-5. **Save**: my photo becomes the card's art. Record in `scans` which service matched it.
+2. **Haiku reads the front**: player, year, set, card number, parallel, serial number, grade if slabbed, and how sure it is (sure, unsure or highly unsure). The photo is shrunk first to keep it fast and cheap. The Claude key stays in a Supabase backend function.
+3. **Check `cards`**: if the card is already there and Haiku is sure, it's matched.
+4. **Unsure? Flip it**: the app asks for the back, and Haiku reads both sides (the back prints the number, year and set).
+5. **Still highly unsure, or no card named? Opus reads both sides.** This should be rare.
+6. **I confirm**: the card, the parallel (chips) and the serial number if it's numbered (like 23/99). A search of `cards` is one tap away.
+7. **Save**: my photo becomes the card's art, and a new card is added to `cards`. Record in `scans` which model read it, and every call in `api_calls`.
 
-**Why this order:** image matching is how CollX works: fast, and it sees colors, so it's best at telling parallels apart.
-**"Miss" means:** no match, a low confidence match, or an error or timeout. The app opens the search instead.
-**Later, if needed (not now):** a fallback reader (Claude Haiku or Gemini Flash) for cards CardSight misses, Ximilar as a second image matcher after CardSight (check whether its free plan covers sports card ID first), and image embeddings with pgvector built from my own confirmed scans. CardVault was tried and dropped: its signup didn't work and its catalog is small.
+**Why:** in step 2, CardSight got the right card on the first try 12 times out of 26 and was confidently wrong 4 times; Claude Code (Opus) reading the same photos in the dry run got 26/26 players and 24/26 parallels. Haiku costs about $0.0004 a scan and Opus about $0.015, so Haiku first keeps scanning around $1 a month.
+**Parallels:** no model is reliable on foil patterns from a phone photo, so I always confirm the parallel with a chip.
+**Later, if needed (not now):** Ximilar image matching (about $69 a month), free on-device text reading (Apple Vision) to skip the API for cards already in `cards`, and image embeddings with pgvector built from my own confirmed scans. CardSight was tested and dropped (step 2). CardVault was tried and dropped: its signup didn't work and its catalog is small.
 
 ## Design references
 
@@ -143,20 +148,21 @@ Do not create tables with other names for the same things.
 ## Build order: finish each step before the next
 
 0. **Before Claude Code** (me, start here)
-   Create the private GitHub repo and clone it on both Macs. Sign up and save every key in my password manager: CardSight AI, the Claude API (Claude Console), eBay (production keyset), Supabase (one free project), Expo. Install VS Code with Claude Code and the Mobbin MCP. Photograph my test cards, front only, as JPG into `test-cards/` (26 cards). The answer key comes from the dry run in step 2, not by hand. One sealed pack photo before step 10. Write down the sets and players I shop (like Mikel Brown Jr.). Put my scan screenshots in `design/refs/scan/`. Put PLAN.md, CLAUDE.md and README.md at the repo root.
+   Create the private GitHub repo and clone it on both Macs. Sign up and save every key in my password manager: CardSight AI, the Claude API (Claude Console), eBay (production keyset), Supabase (one free project), Expo. Install VS Code with Claude Code and the Mobbin MCP. Photograph my test cards, front and back, into `test-cards/` (26 cards). The answer key comes from the dry run in step 2, not by hand. One sealed pack photo before step 10. Write down the sets and players I shop (like Mikel Brown Jr.). Put my scan screenshots in `design/refs/scan/`. Put PLAN.md, CLAUDE.md and README.md at the repo root.
    *Done when:* the repo exists and every key is in my password manager. (The card photos and answer key can be finished any time before step 2.)
 
 1. **Foundation** (Claude Code from here on)
    Add `.gitignore` (including every `.env` file), `.env.example` with key names only, and the folder layout (`app`, `supabase/migrations`, `supabase/functions`, `scripts`, `test-cards`, `design/refs/scan`). Check that Node (LTS), Git, Xcode and the Supabase CLI are installed, and give me the install commands for anything missing. Link the Supabase project. Tell me exactly which keys to type into which file or Supabase secret; I type them myself.
    *Done when:* the repo is pushed and the same setup works on my other Mac.
 
-2. **Scanner test** (CardSight only, front photos)
-   *Part 1, dry run:* the photos are renamed `card01.jpg` to `card26.jpg`, with location data removed. Claude Code looks at them in batches of 10 and says what it thinks each card is: player, year, set, card number, parallel, serial number if numbered, grade if slabbed. Its guesses are saved as `test-cards/dry_run.csv`. I correct them, and the corrected list becomes the answer key, `test-cards/answers.csv`.
+2. **Scanner test** (CardSight, then Claude Haiku and Opus)
+   *Part 1, dry run:* the photos are renamed `card01.jpg` to `card26.jpg`, with location data removed. The backs become `card01_back.jpg` and so on, matched to their fronts after the dry run (the dry run uses fronts only). Claude Code looks at them in batches of 10 and says what it thinks each card is: player, year, set, card number, parallel, serial number if numbered, grade if slabbed. Its guesses are saved as `test-cards/dry_run.csv`. I correct them, with card numbers and serial numbers from the backs, and the corrected list becomes the answer key, `test-cards/answers.csv`.
    *Part 2, CardSight:* a script in `scripts` runs the same photos through CardSight on the free plan, about 30 calls. Each photo is sent once and its raw response is saved (these become the dev mode data); reruns replay the saved responses and never call again. The script scores CardSight and the dry run against `answers.csv` and writes a report: CardSight vs. the dry run vs. the truth, right card, right parallel, speed, how one scan is billed, whether prices are included or cost extra, whether the catalog has images, and how well it covers my players. It logs every call in a local copy of `api_calls`. The results go into the Status section.
-   *Done when:* I know CardSight's hit rate on my cards and the real monthly cost.
+   *Part 3, Claude:* the same script runs the 26 photos through Claude Haiku 5.5: fronts first, then front and back for every card it isn't sure of. Claude Opus 5.5 reads the cards Haiku is highly unsure of, and all 26 fronts for comparison. Responses are saved (dev mode data), every call is logged with its tokens and cost, and the report adds Haiku and Opus next to CardSight and the dry run. About $0.50. Raw CardSight responses are deleted, per its terms.
+   *Done when:* I know Haiku's hit rate on my cards, whether "highly unsure" catches its mistakes, and the real cost per scan.
 
 3. **App and database**
-   Expo development build on my iPhone. Supabase tables as migration files, with row level security on, `api_calls`, dev mode, and backend functions that hold the paid keys. Bulk import my sets and `followed_players` into `cards`. Decide the Apple Developer account before this step.
+   Expo development build on my iPhone. Supabase tables as migration files, with row level security on, `api_calls`, dev mode, and backend functions that hold the paid keys. Decide the Apple Developer account before this step.
    *Done when:* the app searches `cards` on my iPhone.
 
 4. **Design system**
@@ -164,7 +170,7 @@ Do not create tables with other names for the same things.
    *Done when:* one screen looks finished on my phone.
 
 5. **Scan a card**
-   Crop on the phone, CardSight matches it (a miss opens a search of `cards`), then I confirm the card and parallel. This is the longest step: card cropping needs a native camera module in the development build.
+   Crop on the phone, Claude Haiku reads it (the back when it's unsure, Opus when it's highly unsure), then I confirm the card and parallel. This is the longest step: card cropping needs a native camera module in the development build.
    *Done when:* 24 of my 26 test cards (90%) match on the first try.
 
 6. **Collection with real art**
@@ -192,8 +198,8 @@ Do not create tables with other names for the same things.
 ## Where keys go
 
 * **Never** paste a key into the Claude Code chat. Claude Code tells me the file or command; I type the key myself.
-* **Paid keys** (CardSight, eBay App ID and Cert ID): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
-* **Scanner test script** (step 2): a root `.env` with the CardSight key, read locally. Never committed.
+* **Paid keys** (Claude API, eBay App ID and Cert ID): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
+* **Scanner test script** (step 2): a root `.env` with the Claude API key (`ANTHROPIC_API_KEY`), read locally. Never committed. A monthly spending limit is set in the Claude Console.
 * **The app** gets only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Anything starting with `EXPO_PUBLIC_` is built into the app, so no paid key ever goes there. The anon key is safe because every table has row level security.
 * **Supabase database password**: typed into the terminal when the project is linked, never saved in a file.
 * **Supabase service role key**: stays in my password manager. Supabase's backend functions get it automatically; it never goes in the app.
@@ -203,24 +209,22 @@ Do not create tables with other names for the same things.
 
 | Item | Per month |
 |---|---|
-| CardSight AI Pro | $14.95 |
+| Claude API scans (Haiku, Opus when Haiku is highly unsure) | about $1 |
 | Apple Developer ($99 a year) | about $8.25 |
 | Supabase free plan | $0 |
 | eBay Browse API | $0 |
-| **Total** | **about $23** |
+| **Total** | **about $10** |
 
-SportsCardsPro's API and CSV tier is $49 a month, so it's out for now. If prices turn out to cost extra on CardSight, this total changes, so step 2 checks it.
+SportsCardsPro's API (sold prices) is $49 a month, so it's out for now. A monthly limit in the Claude Console (for example $5) means scanning can never go over.
 
-### CardSight calls a month, shared (Pro: 5,000)
+### Claude API cost per scan
 
-| Use | Calls a month |
-|---|---|
-| Weekly prices | my cards x 4 (300 cards: 1,200) |
-| Scans | about 300 (10 a day), every scan starts here |
-| Bulk import | first month, then new cards of my players |
-| Live searches | the rest, about 110 a day |
+| Model | Per scan | When |
+|---|---|---|
+| Haiku 5.5 | about $0.0004 | every scan |
+| Opus 5.5 | about $0.015 | only when Haiku is highly unsure |
 
-Track usage in `api_calls` so live searches never eat the weekly price job.
+At 300 scans a month (10 a day) with 1 in 10 going to Opus: about $0.60. Step 2 part 3 measures the real numbers. Track every call in `api_calls`.
 
 ---
 
@@ -233,12 +237,12 @@ Track usage in `api_calls` so live searches never eat the weekly price job.
 * **Design:** the look comes from the Mobbin "Sports card app" collection through the Mobbin MCP; `design/refs/scan/` gives only the scan screens' layout.
 * **Keys** follow "Where keys go". Never ask me to paste a key into chat.
 * `.env` files are never committed; `.env.example` lists the names.
-* **Dev mode:** while building, replay saved CardSight responses instead of calling the live APIs. Only call them live when testing for real, and log every live call in `api_calls`.
+* **Dev mode:** while building, replay saved Claude API responses instead of calling the live APIs. Only call them live when testing for real, and log every live call in `api_calls`.
 * Use the names in "Names to use". Don't invent new table names for the same things.
 * Use an Expo development build, not Expo Go: the camera module needs it.
 * Supabase's free plan pauses after a week of no activity and has no backups, so add a daily scheduled job and a weekly export.
 * Compress scan photos; free storage is 1 GB.
-* Respect eBay's API terms (refresh windows, no stored listing photos).
+* Respect eBay's API terms (refresh windows, eBay content kept separate, no stored listing photos).
 
 ## How the plan changes
 

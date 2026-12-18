@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_16",
+  "model": "claude-haiku-5-5",
+  "ms": 4834,
+  "savedAt": "2026-12-18T20:08:59.243Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 619
+  },
+  "cost_usd": 0.000923,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "DR-39",
+    "parallel": "Drivers insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The exact Topps product is not printed on the card; the set could be a Topps flagship or Chrome release. The year is from the © 2026 copyright line since there is no stats table. The card is not marked RC, and the Drivers insert name is taken from the front and back text.",
+    "alternatives": [
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "DR-39",
+        "parallel": "Drivers insert"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps Flagship",
+        "card_number": "DR-39",
+        "parallel": "Drivers insert"
+      }
+    ]
+  }
+}

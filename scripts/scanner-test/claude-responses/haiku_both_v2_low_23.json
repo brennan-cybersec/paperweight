@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_low_23",
+  "model": "claude-haiku-5-5",
+  "ms": 3218,
+  "savedAt": "2026-12-18T19:57:30.494Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 514
+  },
+  "cost_usd": 0.000866,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "ROY-14",
+    "parallel": "Rookie of the Year Favorites insert, RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photo does not show whether this is the base insert or a refractor or other parallel. Year 2025 comes from the © 2025 copyright line, since the back has no stats.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Rookie of the Year Favorites Refractor"
+      }
+    ]
+  }
+}

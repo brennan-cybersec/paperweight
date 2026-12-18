@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_24",
+  "model": "claude-haiku-5-5",
+  "ms": 3959,
+  "savedAt": "2026-12-18T20:09:37.506Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 558
+  },
+  "cost_usd": 0.000893,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "101",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card looks like a base Bowman RC, but the photo does not show whether the finish is matte or chrome, so the set could be Bowman Chrome or the parallel could differ. The number 101 is faint on the back and should be checked.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "101",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "101",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

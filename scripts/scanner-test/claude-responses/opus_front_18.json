@@ -1,0 +1,25 @@
+{
+  "label": "opus_front_18",
+  "model": "claude-opus-5-5",
+  "ms": 4433,
+  "savedAt": "2026-12-18T18:05:58.634Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 319
+  },
+  "cost_usd": 0.020656,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

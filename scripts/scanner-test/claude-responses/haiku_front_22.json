@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_22",
+  "model": "claude-haiku-5-5",
+  "ms": 4644,
+  "savedAt": "2026-12-18T18:06:52.302Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 835
+  },
+  "cost_usd": 0.000774,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Bowman Chrome logo, RC shield, Linebacker, and Washington Commanders, but the year is not printed on the front and the card number is only on the back. The card could be from the 2024 or 2025 release. The parallel looks like base, but a refractor-style finish could be hard to rule out in this glare.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2024",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

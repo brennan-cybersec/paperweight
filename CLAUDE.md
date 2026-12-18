@@ -19,13 +19,13 @@ Read **PLAN.md** first, every session. It's the full plan for this app and mirro
 
 ## Rules (details in PLAN.md)
 
-* **Keys:** never ask me to paste an API key into this chat. Tell me which file or command, and I type it myself. Paid keys (CardSight, eBay) live in Supabase secrets and local `.env` files that are never committed. The app only gets `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+* **Keys:** never ask me to paste an API key into this chat. Tell me which file or command, and I type it myself. Paid keys (Claude API, eBay) live in Supabase secrets and local `.env` files that are never committed. The app only gets `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 * **Database:** every change is a new Supabase migration file, never a dashboard click. Row level security on every table. Regenerate TypeScript types after each migration.
 * **Names:** use the table names in "Names to use". Don't create new tables for the same things.
-* **Dev mode:** replay saved CardSight responses while building; only call them live for real tests, and log every live paid call in `api_calls`.
-* **Scanning:** CardSight only for now. No Claude API calls anywhere in the app or scripts (no API billing). A fallback may come back later; don't add one unless I ask.
-* **Test photos:** front only, JPG, in `test-cards/`. Strip location data before committing.
+* **Dev mode:** replay saved Claude API responses while building; only call them live for real tests, and log every live paid call in `api_calls`.
+* **Scanning:** Claude Haiku 5.5 reads each card. Claude Opus 5.5 is called only when Haiku is highly unsure or can't name the card. I confirm every scan before it's saved. The key stays in Supabase, every call is logged in `api_calls`, and the monthly limit is set in the Claude Console. CardSight was tested and dropped.
+* **Test photos:** fronts (`cardNN.jpg`) and backs (`cardNN_back.jpg`), JPG, in `test-cards/`; the back is read when Haiku is unsure of the front. Strip location data before committing.
 * **Design:** the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP. `design/refs/scan/` is for the scan screens' layout only. Ignore the whiteboard's Archive page.
 * **Expo:** development build, not Expo Go.
 * **Supabase free plan:** add a daily scheduled job so it doesn't pause, and a weekly export, since it has no backups. Compress scan photos (1 GB storage).
-* **eBay:** follow its API terms: listing info no more than 6 hours old, other eBay content no more than 24 hours, delete what's no longer public, never store listing photos as card art.
+* **eBay:** follow its API terms: listing info no more than 6 hours old, other eBay content no more than 24 hours, delete what's no longer public, keep eBay content visually separate from my own, never store listing photos as card art.

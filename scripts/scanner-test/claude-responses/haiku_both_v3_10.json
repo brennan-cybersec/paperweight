@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v3_10",
+  "model": "claude-haiku-5-5",
+  "ms": 3499,
+  "savedAt": "2026-12-18T20:08:35.556Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 325
+  },
+  "cost_usd": 0.000776,
+  "read": {
+    "player": "Max Christie",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "67",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

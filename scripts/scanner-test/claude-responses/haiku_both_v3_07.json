@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_07",
+  "model": "claude-haiku-5-5",
+  "ms": 4513,
+  "savedAt": "2026-12-18T20:08:23.359Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 655
+  },
+  "cost_usd": 0.000941,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "45",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows a standard Topps design with no visible parallel marking or serial number, so Base is likely but not certain. The product name is not printed, so Topps flagship is inferred from the design and logo. Year comes from the last stats row 25-26 and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "45",
+        "parallel": "Base"
+      },
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "45",
+        "parallel": "Gold parallel"
+      }
+    ]
+  }
+}

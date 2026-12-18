@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_01",
+  "model": "claude-haiku-5-5",
+  "ms": 7073,
+  "savedAt": "2026-12-18T18:02:02.582Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 627
+  },
+  "cost_usd": 0.00067,
+  "read": {
+    "player": "LeBron James",
+    "year": "2006-07",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The player is clearly LeBron James in a Cavaliers uniform, but the season year is a guess from the card design. The card number isn't visible from the front, and the parallel and insert status can't be confirmed from this photo. It is in a magnetic holder, so it is Raw.",
+    "alternatives": [
+      {
+        "player": "LeBron James",
+        "year": "2007-08",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "LeBron James",
+        "year": "2005-06",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "LeBron James",
+        "year": "2006-07",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

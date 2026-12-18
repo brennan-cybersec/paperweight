@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_03",
+  "model": "claude-haiku-5-5",
+  "ms": 4500,
+  "savedAt": "2026-12-18T20:08:07.356Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 665
+  },
+  "cost_usd": 0.000946,
+  "read": {
+    "player": "Duncan Robinson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "188",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year comes from the 25-26 stats row and the 2026 copyright, but the card does not print the product year. The exact Topps series (flagship Series 1 or 2) is not visible, so the set name is kept generic.",
+    "alternatives": [
+      {
+        "player": "Duncan Robinson",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "188",
+        "parallel": "Base"
+      },
+      {
+        "player": "Duncan Robinson",
+        "year": "2026-27",
+        "set": "Topps Series 2",
+        "card_number": "188",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

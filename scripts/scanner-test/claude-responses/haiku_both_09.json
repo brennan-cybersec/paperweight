@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_09",
+  "model": "claude-haiku-5-5",
+  "ms": 3272,
+  "savedAt": "2026-12-18T18:04:01.968Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 327
+  },
+  "cost_usd": 0.000757,
+  "read": {
+    "player": "Jusuf Nurkić",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "194",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

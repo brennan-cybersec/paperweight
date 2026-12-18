@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_23",
+  "model": "claude-haiku-5-5",
+  "ms": 4035,
+  "savedAt": "2026-12-18T20:09:33.541Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 662
+  },
+  "cost_usd": 0.000945,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "ROY-14",
+    "parallel": "Rookie of the Year Favorites insert, RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The parallel could be a refractor or other chrome variant of the Rookie of the Year Favorites insert, which the photos don't settle. The year comes from the © 2025 copyright line since there is no stats table.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

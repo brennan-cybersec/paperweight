@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v2_low_07",
+  "model": "claude-haiku-5-5",
+  "ms": 3279,
+  "savedAt": "2026-12-18T19:55:41.128Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 439
+  },
+  "cost_usd": 0.000829,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "45",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Year is inferred from the 25-26 stats row and the 2026 copyright. The set could be a Topps flagship or a related Topps basketball product, and the parallel is assumed to be base from the front design.",
+    "alternatives": [
+      {
+        "player": "Miles Bridges",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "45",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v3_04",
+  "model": "claude-haiku-5-5",
+  "ms": 3717,
+  "savedAt": "2026-12-18T20:08:11.079Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 630
+  },
+  "cost_usd": 0.000929,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "257",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number 257 is read from the back. The year comes from the last stats row (25-26 at Kansas), which points to 2026-27, and the copyright reads 2026. The set is read as flagship Topps from the front logo, but a Topps Chrome or other variant could not be ruled out from these photos, and the parallel is assumed to be base.",
+    "alternatives": [
+      {
+        "player": "Darryn Peterson",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "257",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

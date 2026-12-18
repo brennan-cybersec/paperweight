@@ -1,0 +1,40 @@
+{
+  "label": "haiku_front_13",
+  "model": "claude-haiku-5-5",
+  "ms": 3547,
+  "savedAt": "2026-12-18T18:04:46.510Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 572
+  },
+  "cost_usd": 0.000643,
+  "read": {
+    "player": "Paul George",
+    "year": "2025-26",
+    "set": "Topps Hoops",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number is not visible from the front, and the set name is hard to read from the small logo. The 76ers team and the season suggest 2025-26, but the brand and product line could be wrong.",
+    "alternatives": [
+      {
+        "player": "Paul George",
+        "year": "2024-25",
+        "set": "Topps Hoops",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Paul George",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

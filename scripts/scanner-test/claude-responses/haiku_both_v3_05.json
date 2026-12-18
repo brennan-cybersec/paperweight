@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_05",
+  "model": "claude-haiku-5-5",
+  "ms": 3812,
+  "savedAt": "2026-12-18T20:08:14.897Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 583
+  },
+  "cost_usd": 0.000905,
+  "read": {
+    "player": "Rui Hachimura",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "61",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The product name is not printed in the photos. The design looks like flagship Topps, but the exact series is unknown. Year comes from the last stats row (25-26) and the 2026 copyright line.",
+    "alternatives": [
+      {
+        "player": "Rui Hachimura",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "61",
+        "parallel": "Base"
+      },
+      {
+        "player": "Rui Hachimura",
+        "year": "2026-27",
+        "set": "Topps Series 2",
+        "card_number": "61",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

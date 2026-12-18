@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_23",
+  "model": "claude-haiku-5-5",
+  "ms": 4836,
+  "savedAt": "2026-12-18T18:07:11.923Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 690
+  },
+  "cost_usd": 0.000938,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "ROY-14",
+    "parallel": "Rookie of the Year Favorites insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card is clearly a 2025 Bowman Chrome Rookie of the Year Favorites insert, but the chrome finish could mean a refractor parallel, and no serial number is visible to rule that out.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v2_low_02",
+  "model": "claude-haiku-5-5",
+  "ms": 4086,
+  "savedAt": "2026-12-18T19:55:07.845Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 637
+  },
+  "cost_usd": 0.000928,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer-style foil parallel (name not printed; base or insert unverified)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number 139 and the 2026-27 year are read from the back stats (last row 25-26) and the 2026 copyright. The parallel is a rainbow shimmer foil with no printed name or serial visible, so it could be a base card or a specific parallel. The exact product line (flagship Topps vs. another Topps basketball set) is not confirmed from the photos.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Silver Foil"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

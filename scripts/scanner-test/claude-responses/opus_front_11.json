@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_11",
+  "model": "claude-opus-5-5",
+  "ms": 5453,
+  "savedAt": "2026-12-18T18:04:28.899Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 538
+  },
+  "cost_usd": 0.025036,
+  "read": {
+    "player": "De'Andre Hunter",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year and exact product are uncertain. Hunter is pictured with the Kings, so this may be a later 2025-26 Topps release or a 2026-27 Topps card. The card number is on the back, which isn't shown.",
+    "alternatives": [
+      {
+        "player": "De'Andre Hunter",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "De'Andre Hunter",
+        "year": "2025-26",
+        "set": "Topps Series 2",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

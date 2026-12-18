@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_08",
+  "model": "claude-opus-5-5",
+  "ms": 6146,
+  "savedAt": "2026-12-18T18:03:55.829Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 544
+  },
+  "cost_usd": 0.025156,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year and exact product are uncertain because the back is not visible. The photo shows him in a Clippers uniform after a trade, so this could be a later 2025-26 release or 2026-27 Topps. The card number is not visible.",
+    "alternatives": [
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2025-26",
+        "set": "Topps Update",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

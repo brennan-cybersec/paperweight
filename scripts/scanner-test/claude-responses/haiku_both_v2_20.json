@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_20",
+  "model": "claude-haiku-5-5",
+  "ms": 3899,
+  "savedAt": "2026-12-18T19:57:01.101Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 554
+  },
+  "cost_usd": 0.000886,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "60",
+    "parallel": "Yellow",
+    "serial_number": "151/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The yellow parallel name and whether this is Bowman or Bowman Chrome are not confirmed by any printed parallel name. The stats table ends at 2025, so the year is 2026, and the card number 60 is read from the back.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "60",
+        "parallel": "Yellow"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "60",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

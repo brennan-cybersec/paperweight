@@ -1,0 +1,47 @@
+{
+  "label": "haiku_front_04",
+  "model": "claude-haiku-5-5",
+  "ms": 3746,
+  "savedAt": "2026-12-18T18:02:53.526Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 616
+  },
+  "cost_usd": 0.000665,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no year or card number, so the season and flagship Topps set are inferred from the design, the Topps logo, and the NBA RC logo. The card could be a different Topps basketball product from the same season.",
+    "alternatives": [
+      {
+        "player": "Darryn Peterson",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Darryn Peterson",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Darryn Peterson",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

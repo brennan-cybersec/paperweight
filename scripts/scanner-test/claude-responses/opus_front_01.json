@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_01",
+  "model": "claude-opus-5-5",
+  "ms": 7370,
+  "savedAt": "2026-12-18T18:02:14.756Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 644
+  },
+  "cost_usd": 0.027156,
+  "read": {
+    "player": "LeBron James",
+    "year": "2006-07",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The design matches 2006-07 Topps, but only the front is shown. The card number is printed on the back. A parallel cannot be fully ruled out from this photo.",
+    "alternatives": [
+      {
+        "player": "LeBron James",
+        "year": "2006-07",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Rainbow"
+      },
+      {
+        "player": "LeBron James",
+        "year": "2006-07",
+        "set": "Topps",
+        "card_number": "",
+        "parallel": "Gold"
+      }
+    ]
+  }
+}

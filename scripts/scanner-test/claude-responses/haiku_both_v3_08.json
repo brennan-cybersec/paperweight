@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v3_08",
+  "model": "claude-haiku-5-5",
+  "ms": 4967,
+  "savedAt": "2026-12-18T20:08:28.333Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 702
+  },
+  "cost_usd": 0.000965,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "197",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back shows 2025-26 as the last stats row and a © 2026 copyright, so the card is from 2026-27. The exact Topps product line isn't printed on the visible sides, and the base parallel is inferred from the plain front design.",
+    "alternatives": [
+      {
+        "player": "Bennedict Mathurin",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "197",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

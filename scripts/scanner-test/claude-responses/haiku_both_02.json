@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_02",
+  "model": "claude-haiku-5-5",
+  "ms": 5480,
+  "savedAt": "2026-12-18T18:02:30.786Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 1039
+  },
+  "cost_usd": 0.001112,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Unknown shimmer/foil parallel",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front has a rainbow shimmer foil pattern that suggests a parallel, but I can't confirm which one from the photo. The back confirms Topps, card number 139 and the 2025-26 season, but not the exact product or parallel name. A red strip at the bottom left may be a relic swatch, which I can't verify. No RC logo is visible.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Shimmer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v2_low_20",
+  "model": "claude-haiku-5-5",
+  "ms": 4401,
+  "savedAt": "2026-12-18T19:57:05.504Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6090,
+    "output_tokens": 593
+  },
+  "cost_usd": 0.000905,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "60",
+    "parallel": "Yellow",
+    "serial_number": "151/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The yellow parallel's exact name is not confirmed, and the product could be Bowman or a Bowman Chrome variant since the finish looks like a standard Bowman parallel. The year is inferred from the 2025 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "60",
+        "parallel": "Base"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "60",
+        "parallel": "Yellow"
+      }
+    ]
+  }
+}

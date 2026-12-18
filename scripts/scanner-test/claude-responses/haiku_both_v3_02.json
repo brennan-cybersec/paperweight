@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_02",
+  "model": "claude-haiku-5-5",
+  "ms": 4834,
+  "savedAt": "2026-12-18T20:08:02.850Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 800
+  },
+  "cost_usd": 0.001014,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer (foil parallel, unsure)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front has a shimmer foil pattern, so this is probably a parallel of the base card, but I can't confirm its name. The set is probably Topps Series 1 basketball, but the front logo is too small to read clearly. Year comes from the 25-26 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Foil"
+      }
+    ]
+  }
+}

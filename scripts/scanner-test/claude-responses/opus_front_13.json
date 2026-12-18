@@ -1,0 +1,40 @@
+{
+  "label": "opus_front_13",
+  "model": "claude-opus-5-5",
+  "ms": 4410,
+  "savedAt": "2026-12-18T18:04:53.995Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3569,
+    "output_tokens": 407
+  },
+  "cost_usd": 0.022416,
+  "read": {
+    "player": "Paul George",
+    "year": "2025-26",
+    "set": "Topps",
+    "card_number": "",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Year and set inferred from the Topps logo and design; card number is not visible without the back, and the exact product could differ.",
+    "alternatives": [
+      {
+        "player": "Paul George",
+        "year": "2025-26",
+        "set": "Topps Chrome",
+        "card_number": "",
+        "parallel": "Base"
+      },
+      {
+        "player": "Paul George",
+        "year": "2025-26",
+        "set": "Topps Holiday",
+        "card_number": "",
+        "parallel": "Base"
+      }
+    ]
+  }
+}
