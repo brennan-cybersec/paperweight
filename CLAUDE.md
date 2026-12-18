@@ -24,7 +24,7 @@ Read **PLAN.md** first, every session. It's the full plan for this app and mirro
 * **Names:** use the table names in "Names to use". Don't create new tables for the same things.
 * **Dev mode:** replay saved CardSight responses while building; only call them live for real tests, and log every live paid call in `api_calls`.
 * **Scanning:** CardSight only for now. No Claude API calls anywhere in the app or scripts (no API billing). A fallback may come back later; don't add one unless I ask.
-* **Test photos:** front only, JPG, in `test-cards/`. Strip location data before committing.
+* **Test photos:** fronts (`cardNN.jpg`) and backs (`cardNN_back.jpg`), JPG, in `test-cards/`; CardSight is tested on fronts only. Strip location data before committing.
 * **Design:** the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP. `design/refs/scan/` is for the scan screens' layout only. Ignore the whiteboard's Archive page.
 * **Expo:** development build, not Expo Go.
 * **Supabase free plan:** add a daily scheduled job so it doesn't pause, and a weekly export, since it has no backups. Compress scan photos (1 GB storage).

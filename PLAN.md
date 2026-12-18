@@ -21,7 +21,7 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Step 1: `scripts/check-setup.sh` checks a Mac's setup (tools, link, every key present) without printing keys. Passed 16/16 on the Mac Mini.
   * Step 1: one root `.env.example` lists the key names for all three `.env` files (root, `supabase/functions/`, `app/`).
   * Plan change (Dec 15): the Mac Mini is the main development machine. Step 1 closed on it alone; the MacBook Air check is deferred until the Air is used.
-  * Plan change (Dec 17): scanning is CardSight only, no Claude API calls in the app or scripts (no API billing; a fallback may come back later). Test photos are front only, 26 JPGs, no backs. The answer key comes from a dry run instead of a hand-typed answers.csv. Step 2 uses CardSight's free plan.
+  * Plan change (Dec 17): scanning is CardSight only, no Claude API calls in the app or scripts (no API billing; a fallback may come back later). Test photos: 26 fronts and 26 backs, JPG. Backs give the answer key its card numbers and serial numbers; CardSight is tested on fronts only. The answer key comes from a dry run instead of a hand-typed answers.csv. Step 2 uses CardSight's free plan.
   * (step 2 adds CardSight's hit rate, billing and price findings here)
 * **Last updated:** December 17, 2026
 
@@ -143,7 +143,7 @@ Do not create tables with other names for the same things.
 ## Build order: finish each step before the next
 
 0. **Before Claude Code** (me, start here)
-   Create the private GitHub repo and clone it on both Macs. Sign up and save every key in my password manager: CardSight AI, the Claude API (Claude Console), eBay (production keyset), Supabase (one free project), Expo. Install VS Code with Claude Code and the Mobbin MCP. Photograph my test cards, front only, as JPG into `test-cards/` (26 cards). The answer key comes from the dry run in step 2, not by hand. One sealed pack photo before step 10. Write down the sets and players I shop (like Mikel Brown Jr.). Put my scan screenshots in `design/refs/scan/`. Put PLAN.md, CLAUDE.md and README.md at the repo root.
+   Create the private GitHub repo and clone it on both Macs. Sign up and save every key in my password manager: CardSight AI, the Claude API (Claude Console), eBay (production keyset), Supabase (one free project), Expo. Install VS Code with Claude Code and the Mobbin MCP. Photograph my test cards, front and back, into `test-cards/` (26 cards). The answer key comes from the dry run in step 2, not by hand. One sealed pack photo before step 10. Write down the sets and players I shop (like Mikel Brown Jr.). Put my scan screenshots in `design/refs/scan/`. Put PLAN.md, CLAUDE.md and README.md at the repo root.
    *Done when:* the repo exists and every key is in my password manager. (The card photos and answer key can be finished any time before step 2.)
 
 1. **Foundation** (Claude Code from here on)
@@ -151,7 +151,7 @@ Do not create tables with other names for the same things.
    *Done when:* the repo is pushed and the same setup works on my other Mac.
 
 2. **Scanner test** (CardSight only, front photos)
-   *Part 1, dry run:* the photos are renamed `card01.jpg` to `card26.jpg`, with location data removed. Claude Code looks at them in batches of 10 and says what it thinks each card is: player, year, set, card number, parallel, serial number if numbered, grade if slabbed. Its guesses are saved as `test-cards/dry_run.csv`. I correct them, and the corrected list becomes the answer key, `test-cards/answers.csv`.
+   *Part 1, dry run:* the photos are renamed `card01.jpg` to `card26.jpg`, with location data removed. The backs become `card01_back.jpg` and so on, matched to their fronts after the dry run (the dry run uses fronts only). Claude Code looks at them in batches of 10 and says what it thinks each card is: player, year, set, card number, parallel, serial number if numbered, grade if slabbed. Its guesses are saved as `test-cards/dry_run.csv`. I correct them, with card numbers and serial numbers from the backs, and the corrected list becomes the answer key, `test-cards/answers.csv`.
    *Part 2, CardSight:* a script in `scripts` runs the same photos through CardSight on the free plan, about 30 calls. Each photo is sent once and its raw response is saved (these become the dev mode data); reruns replay the saved responses and never call again. The script scores CardSight and the dry run against `answers.csv` and writes a report: CardSight vs. the dry run vs. the truth, right card, right parallel, speed, how one scan is billed, whether prices are included or cost extra, whether the catalog has images, and how well it covers my players. It logs every call in a local copy of `api_calls`. The results go into the Status section.
    *Done when:* I know CardSight's hit rate on my cards and the real monthly cost.
 
