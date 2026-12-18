@@ -19,7 +19,8 @@ export default function SearchScreen() {
     const { data, error: e } = await supabase.functions.invoke('read-card', { body: { replay: '02' } });
     if (e) return setCheck(`read-card failed: ${e.message}`);
     const r = data.read;
-    setCheck(`read-card works: ${r.player}, ${r.year} ${r.set} #${r.card_number} (${r.confidence}, replayed, $0)`);
+    const logged = data.logged ? 'logged in api_calls' : `NOT logged: ${(data.log_errors ?? []).join('; ')}`;
+    setCheck(`read-card works: ${r.player}, ${r.year} ${r.set} #${r.card_number} (${r.confidence}, replayed, $0, ${logged})`);
   }
 
   useEffect(() => {
@@ -45,8 +46,16 @@ export default function SearchScreen() {
         <Text style={s.title}>Search cards</Text>
         <Pressable onPress={() => supabase.auth.signOut()}><Text style={s.signOut}>Sign out</Text></Pressable>
       </View>
-      <TextInput style={s.input} placeholder="Player, set, year or card number" value={query}
-        onChangeText={setQuery} autoCorrect={false} autoCapitalize="none" clearButtonMode="while-editing" returnKeyType="search" />
+      <View style={s.searchRow}>
+        <TextInput style={s.input} placeholder="Player, set, year or card number" value={query}
+          onChangeText={setQuery} autoCorrect={false} autoCapitalize="none" returnKeyType="search" />
+        {!!query && (
+          // clear button: empties the search and its results
+          <Pressable style={s.clear} onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10}>
+            <Text style={s.clearText}>✕</Text>
+          </Pressable>
+        )}
+      </View>
       {busy && <ActivityIndicator style={{ marginTop: 12 }} />}
       {!!error && <Text style={s.error}>{error}</Text>}
       {!query && (
@@ -79,7 +88,10 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12 },
   title: { fontSize: 28, fontWeight: '700' },
   signOut: { color: '#888' },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 10, padding: 12, fontSize: 17, marginBottom: 8 },
+  searchRow: { justifyContent: 'center', marginBottom: 8 },
+  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 10, padding: 12, paddingRight: 44, fontSize: 17 },
+  clear: { position: 'absolute', right: 10, width: 28, height: 28, borderRadius: 14, backgroundColor: '#bbb', alignItems: 'center', justifyContent: 'center' },
+  clearText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   row: { paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ddd' },
   player: { fontSize: 17, fontWeight: '600' },
   detail: { fontSize: 15, color: '#555', marginTop: 2 },

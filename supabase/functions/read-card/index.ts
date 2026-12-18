@@ -136,18 +136,24 @@ Deno.serve(async (req) => {
   }
 
   // save the read as an unconfirmed scan, then log every call against it
+  // a failed write is reported back (logged: false), never hidden
+  const problems: string[] = [];
   let scanId: string | null = null;
   if (read) {
-    const { data: scan } = await admin.from('scans')
+    const { data: scan, error: scanError } = await admin.from('scans')
       .insert({ user_id: userId, model, confidence: read.confidence, result: read })
       .select('id').single();
+    if (scanError) problems.push(`scans: ${scanError.message}`);
     scanId = scan?.id ?? null;
   }
   const { error: logError } = await admin.from('api_calls').insert(logs.map((l) => ({ ...l, user_id: userId, scan_id: scanId })));
-  if (logError) console.error('api_calls insert failed:', logError.message);
+  if (logError) problems.push(`api_calls: ${logError.message}`);
+  if (problems.length) console.error('read-card logging failed:', problems.join('; '));
 
-  if (!read) return json({ error: logs.at(-1)?.error ?? 'Claude gave no answer.', calls: logs.length }, 502);
+  if (!read) return json({ error: logs.at(-1)?.error ?? 'Claude gave no answer.', calls: logs.length, logged: !problems.length }, 502);
   return json({
+    logged: !problems.length,
+    ...(problems.length ? { log_errors: problems } : {}),
     scan_id: scanId,
     model,
     replay: !!body.replay,
