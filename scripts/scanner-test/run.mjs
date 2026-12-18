@@ -9,6 +9,7 @@
 // Reads CARDSIGHT_API_KEY from the root .env. CardSight only: no Claude API calls.
 // Raw responses are saved in responses/ (gitignored, CardSight allows only
 // short-term caching). Every live call is logged in api_calls.jsonl.
+// Dec 18: CardSight was dropped and its saved responses deleted; report.md keeps the results.
 
 import { readFile, writeFile, mkdir, appendFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

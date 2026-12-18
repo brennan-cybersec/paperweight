@@ -1,0 +1,10 @@
+{
+  "name": "scanner-test",
+  "private": true,
+  "type": "module",
+  "description": "Step 2 scanner test scripts (run from the repo root)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "zod": "^4.6.7"
+  }
+}
