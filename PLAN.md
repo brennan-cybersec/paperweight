@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 2, Scanner test (part 3: Claude Haiku and Opus)
-* **Next step:** 3, App and database
-* **Steps done:** 0, 1 Foundation
+* **Current step:** 3, App and database
+* **Next step:** 4, Design system
+* **Steps done:** 0, 1 Foundation, 2 Scanner test
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -24,14 +24,16 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Plan change (Dec 17): scanning is CardSight only, no Claude API calls in the app or scripts (no API billing; a fallback may come back later). Test photos: 26 fronts and 26 backs, JPG. Backs give the answer key its card numbers and serial numbers; CardSight is tested on fronts only. The answer key comes from a dry run instead of a hand-typed answers.csv. Step 2 uses CardSight's free plan.
   * Step 2 part 2 (Dec 17): CardSight on the 26 fronts: right card on the first try 12/26, right card anywhere in its suggestions 17/26, confidently wrong 4/26, right parallel 8/26, median 2.4 seconds a scan. Prices were included on the free plan. Its terms forbid keeping its data to build my own database.
   * Plan change (Dec 18): CardSight dropped. Scanning is Claude Haiku 5.5, with Claude Opus 5.5 only when Haiku is highly unsure or can't name the card; I confirm every scan. Every confirmed scan is saved into `cards`, so the card database builds itself as I scan (no bulk import). Card art is my own cleaned-up photo; eBay listing photos are shown live only, in their own area. Value is the median eBay asking price, and eBay's terms on that get checked before prices are built. Raw CardSight responses deleted.
-  * (step 2 part 3 adds Haiku's and Opus's results here)
+  * Step 2 part 3 (Dec 18): Claude on the 26 cards. Haiku, front alone: right card 1/26 (the number and year are on the back). Haiku, front and back in one call with a year rule: right card 25/26, right card and parallel 24/26, never "sure" on a wrong card, about 4 seconds and $0.0009 a scan. Opus, front alone: year 7/26 at $0.024 a call; Opus was never needed. The test cost $0.72.
+  * Plan change (Dec 18): every scan takes the front and the back, and Haiku reads both in one call. Year rule: a product year printed on the card or slab label wins; otherwise the season after the last stats row; otherwise the copyright year. The first time a set shows up, its year is confirmed once with a quick online check and saved in `cards`, so later cards from that set get it right.
+  * Plan change (Dec 18): no paid Apple Developer account for now. The app goes on my iPhone with my free Apple ID and expires every 7 days, so I reinstall it from the Mac. The $99 a year comes later.
 * **Last updated:** December 18, 2026
 
 ---
 
 ## Final call (summary)
 
-I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits about $25 a month. The weakest link is prices: eBay asking prices for now, checked against eBay's terms before anything is built on them.
+I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits well under $25 a month. The weakest link is prices: eBay asking prices for now, checked against eBay's terms before anything is built on them.
 
 ## Decisions (already made)
 
@@ -48,17 +50,13 @@ I create the GitHub repo and gather my keys; Claude Code does the rest, one step
 
 Answer these before the step that needs them. Suggested answers are in brackets.
 
-* Paid Apple Developer account ($99 a year)? Without it, the app on my iPhone expires every 7 days. **Needed by step 3.** [Yes]
+* Paid Apple Developer account ($99 a year)? Without it, the app on my iPhone expires every 7 days. **Needed by step 3.** [Not yet: free Apple ID, reinstall every 7 days]
 * Light or dark look? **Needed by step 4.** [Light, like my Mobbin references]
 * One accent color? **Needed by step 4.** [Red]
 * Tab names? **Needed by step 4.** [Home, Collection, Scan, Watchlist, Profile]
 
-## Still to confirm (step 2 answers these)
+## Still to confirm
 
-* How often is Haiku 5.5 right on my cards, from the front alone and with the back?
-* When Haiku is wrong, does it say it's unsure? (Opus only steps in when it's highly unsure.)
-* How many of Haiku's misses does Opus fix?
-* What does one scan really cost?
 * Does eBay's API agreement allow the median asking price as my card's value? (It forbids using eBay content to "suggest or model prices"; check before prices are built.)
 
 ---
@@ -124,14 +122,14 @@ Do not create tables with other names for the same things.
 ## How a scan works: Claude Haiku, Opus when Haiku is highly unsure
 
 1. **Crop on the phone**: Apple Vision finds the card's edges. Needs a native camera module, so a development build, not Expo Go.
-2. **Haiku reads the front**: player, year, set, card number, parallel, serial number, grade if slabbed, and how sure it is (sure, unsure or highly unsure). The photo is shrunk first to keep it fast and cheap. The Claude key stays in a Supabase backend function.
-3. **Check `cards`**: if the card is already there and Haiku is sure, it's matched.
-4. **Unsure? Flip it**: the app asks for the back, and Haiku reads both sides (the back prints the number, year and set).
+2. **Snap the front, then the back; Haiku reads both in one call**: player, year, set, card number, parallel, serial number, grade if slabbed, and how sure it is (sure, unsure or highly unsure). The back prints the number and year, so the front alone isn't enough. Photos are shrunk first to keep it fast and cheap. The Claude key stays in a Supabase backend function.
+3. **Check `cards`**: if the card is already there, it's matched.
+4. **New set? Confirm its year once**: the first time a set shows up, its year is checked online and saved with the card, so later cards from that set get it right. Haiku's year rule: a product year printed on the card or slab label wins; otherwise the season after the last stats row; otherwise the copyright year.
 5. **Still highly unsure, or no card named? Opus reads both sides.** This should be rare.
 6. **I confirm**: the card, the parallel (chips) and the serial number if it's numbered (like 23/99). A search of `cards` is one tap away.
 7. **Save**: my photo becomes the card's art, and a new card is added to `cards`. Record in `scans` which model read it, and every call in `api_calls`.
 
-**Why:** in step 2, CardSight got the right card on the first try 12 times out of 26 and was confidently wrong 4 times; Claude Code (Opus) reading the same photos in the dry run got 26/26 players and 24/26 parallels. Haiku costs about $0.0004 a scan and Opus about $0.015, so Haiku first keeps scanning around $1 a month.
+**Why:** in step 2, CardSight got the right card on the first try 12 times out of 26 and was confidently wrong 4 times. Haiku with the front and back got 25/26, was never "sure" when wrong, and costs about $0.0009 a scan; Opus wasn't needed on any of my cards.
 **Parallels:** no model is reliable on foil patterns from a phone photo, so I always confirm the parallel with a chip.
 **Later, if needed (not now):** Ximilar image matching (about $69 a month), free on-device text reading (Apple Vision) to skip the API for cards already in `cards`, and image embeddings with pgvector built from my own confirmed scans. CardSight was tested and dropped (step 2). CardVault was tried and dropped: its signup didn't work and its catalog is small.
 
@@ -162,7 +160,7 @@ Do not create tables with other names for the same things.
    *Done when:* I know Haiku's hit rate on my cards, whether "highly unsure" catches its mistakes, and the real cost per scan.
 
 3. **App and database**
-   Expo development build on my iPhone. Supabase tables as migration files, with row level security on, `api_calls`, dev mode, and backend functions that hold the paid keys. Decide the Apple Developer account before this step.
+   Expo development build on my iPhone, signed with my free Apple ID for now (it expires every 7 days; reinstall from the Mac). Supabase tables as migration files, with row level security on, `api_calls`, dev mode, and backend functions that hold the paid keys.
    *Done when:* the app searches `cards` on my iPhone.
 
 4. **Design system**
@@ -170,7 +168,7 @@ Do not create tables with other names for the same things.
    *Done when:* one screen looks finished on my phone.
 
 5. **Scan a card**
-   Crop on the phone, Claude Haiku reads it (the back when it's unsure, Opus when it's highly unsure), then I confirm the card and parallel. This is the longest step: card cropping needs a native camera module in the development build.
+   Crop the front and back on the phone, Claude Haiku reads both (Opus when it's highly unsure), then I confirm the card and parallel. This is the longest step: card cropping needs a native camera module in the development build.
    *Done when:* 24 of my 26 test cards (90%) match on the first try.
 
 6. **Collection with real art**
@@ -209,11 +207,11 @@ Do not create tables with other names for the same things.
 
 | Item | Per month |
 |---|---|
-| Claude API scans (Haiku, Opus when Haiku is highly unsure) | about $1 |
-| Apple Developer ($99 a year) | about $8.25 |
+| Claude API scans (Haiku, Opus when Haiku is highly unsure) | under $1 |
+| Apple Developer ($99 a year) | $0 for now (free Apple ID); about $8.25 later |
 | Supabase free plan | $0 |
 | eBay Browse API | $0 |
-| **Total** | **about $10** |
+| **Total** | **about $1 now, about $10 with Apple Developer** |
 
 SportsCardsPro's API (sold prices) is $49 a month, so it's out for now. A monthly limit in the Claude Console (for example $5) means scanning can never go over.
 
@@ -221,10 +219,10 @@ SportsCardsPro's API (sold prices) is $49 a month, so it's out for now. A monthl
 
 | Model | Per scan | When |
 |---|---|---|
-| Haiku 5.5 | about $0.0004 | every scan |
-| Opus 5.5 | about $0.015 | only when Haiku is highly unsure |
+| Haiku 5.5 (front and back) | about $0.0009 (measured) | every scan |
+| Opus 5.5 | about $0.03 | only when Haiku is highly unsure (never, in step 2) |
 
-At 300 scans a month (10 a day) with 1 in 10 going to Opus: about $0.60. Step 2 part 3 measures the real numbers. Track every call in `api_calls`.
+At 300 scans a month (10 a day): about $0.30, measured in step 2. Track every call in `api_calls`.
 
 ---
 

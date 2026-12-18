@@ -14,7 +14,7 @@ Personal use only. Not on the App Store.
 
 * **App:** Expo (React Native), development build on iPhone (not Expo Go)
 * **Backend:** Supabase (Postgres database, backend functions, storage, scheduled jobs), free plan
-* **Card scanning:** Claude Haiku 5.5, with Claude Opus 5.5 only when Haiku is highly unsure
+* **Card scanning:** Claude Haiku 5.5 reads the front and back, with Claude Opus 5.5 only when Haiku is highly unsure
 * **Prices, listings and packs:** eBay Browse API
 * **Design:** Mobbin collection "Sports card app" through the Mobbin MCP, plus layout references in `design/refs/scan/`
 
