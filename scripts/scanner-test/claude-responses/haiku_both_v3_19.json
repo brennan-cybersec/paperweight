@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_19",
+  "model": "claude-haiku-5-5",
+  "ms": 5015,
+  "savedAt": "2026-12-18T20:09:14.195Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 623
+  },
+  "cost_usd": 0.000925,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-175",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photos show no visible serial number or refractor pattern, so I can't rule out a chrome parallel of this card. The year comes from the 2025 stats row and the 2026 copyright line.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Refractor"
+      },
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Gold Refractor"
+      }
+    ]
+  }
+}

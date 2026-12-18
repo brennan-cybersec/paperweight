@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v3_12",
+  "model": "claude-haiku-5-5",
+  "ms": 3535,
+  "savedAt": "2026-12-18T20:08:42.026Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 482
+  },
+  "cost_usd": 0.000855,
+  "read": {
+    "player": "Hugo González",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "150",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no product name or year, so the set is inferred from the Topps logo and standard design. The back's last stats row is 25-26 and the copyright reads 2026, which points to 2026-27. I cannot see a rookie card logo, and the parallel is assumed to be base.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "150",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_09",
+  "model": "claude-haiku-5-5",
+  "ms": 3713,
+  "savedAt": "2026-12-18T20:08:32.051Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 465
+  },
+  "cost_usd": 0.000846,
+  "read": {
+    "player": "Jusuf Nurkić",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "194",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The product name (Topps Series 1 or Series 2 flagship) is not printed on the card, and the parallel is inferred from the standard base design. The year comes from the last stats row (25-26) and the 2026 copyright line.",
+    "alternatives": [
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "194",
+        "parallel": "Base"
+      },
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2025-26",
+        "set": "Topps",
+        "card_number": "194",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

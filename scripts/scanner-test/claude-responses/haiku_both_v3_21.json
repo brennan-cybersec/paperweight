@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v3_21",
+  "model": "claude-haiku-5-5",
+  "ms": 5238,
+  "savedAt": "2026-12-18T20:09:23.936Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 629
+  },
+  "cost_usd": 0.000928,
+  "read": {
+    "player": "Elijah Brown",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-144",
+    "parallel": "Gold Refractor 1st Bowman RC",
+    "serial_number": "46/50",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

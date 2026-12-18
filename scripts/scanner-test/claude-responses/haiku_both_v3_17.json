@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_17",
+  "model": "claude-haiku-5-5",
+  "ms": 4906,
+  "savedAt": "2026-12-18T20:09:04.154Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 578
+  },
+  "cost_usd": 0.000903,
+  "read": {
+    "player": "Hannes Steinbach",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "269",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card looks like Topps flagship base with a rookie logo, but I cannot confirm the exact product or rule out a Topps Chrome version from these photos. The year follows from the 25-26 last stats row and the © 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Hannes Steinbach",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "269",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Hannes Steinbach",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "269",
+        "parallel": "Gold RC"
+      }
+    ]
+  }
+}

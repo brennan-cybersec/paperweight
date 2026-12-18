@@ -18,6 +18,7 @@
 //   opus_both     Opus reads front and back, only where Haiku is still highly unsure
 //   haiku_both_v2      round 2 (Dec 18): Haiku, front and back, with the season rule
 //   haiku_both_v2_low  the same at effort "low", to see if it gets faster
+//   haiku_both_v3      round 3: the season rule, with a year printed on the card or slab label winning
 // The app's flow is simulated from these: Haiku front -> if not sure, Haiku front+back
 // -> if still highly unsure (or no player), Opus front+back.
 
@@ -90,6 +91,10 @@ const YEAR_V2 = `- year: the season the card is from, as its maker names it. Bas
   3. Never give the last stats season itself as the card's year.
   New products come out after your training data ends, so a year later than any product you know is normal. Trust what is printed.`;
 const SYSTEM_V2 = SYSTEM.replace(YEAR_V1, YEAR_V2);
+// Round 3: on card 26 the rule beat "2025 Select" printed on the slab label, so a printed product year comes first.
+const SYSTEM_V3 = SYSTEM_V2.replace('Work it out in this order:\n  1.',
+  'Work it out in this order:\n  0. If the product\'s year is printed on the card or a grading slab\'s label ("2025 Select", "2026 Bowman Chrome"), use it.\n  1.');
+if (SYSTEM_V3 === SYSTEM_V2) throw new Error('round 3 rule not added');
 
 // ---------- helpers (same scoring rules as run.mjs) ----------
 
@@ -256,6 +261,7 @@ async function main() {
     const both = [['Front', front], ['Back', back]];
     const h2 = await ask('haiku', `haiku_both_v2_${n}`, n, both, { system: SYSTEM_V2 });
     const h2low = await ask('haiku', `haiku_both_v2_low_${n}`, n, both, { system: SYSTEM_V2, effort: 'low' });
+    const h3 = await ask('haiku', `haiku_both_v3_${n}`, n, both, { system: SYSTEM_V3 });
 
     // the app's flow
     const flipped = !hf?.read || hf.read.confidence !== 'sure';
@@ -266,9 +272,9 @@ async function main() {
     const flowCost = (hf?.cost_usd ?? 0) + (flipped ? hb?.cost_usd ?? 0 : 0) + (needOpus ? ob?.cost_usd ?? 0 : 0);
     const flowMs = (hf?.ms ?? 0) + (flipped ? hb?.ms ?? 0 : 0) + (needOpus ? ob?.ms ?? 0 : 0);
 
-    rows.push({ a, n, hf, hb, of, ob, h2, h2low, flipped, needOpus, flowCost, flowMs,
+    rows.push({ a, n, hf, hb, of, ob, h2, h2low, h3, flipped, needOpus, flowCost, flowMs,
       s: { hf: score(a, hf?.read), hb: score(a, hb?.read), of: score(a, of?.read), ob: ob ? score(a, ob.read) : null,
-        h2: h2 ? score(a, h2.read) : null, h2low: h2low ? score(a, h2low.read) : null,
+        h2: h2 ? score(a, h2.read) : null, h2low: h2low ? score(a, h2low.read) : null, h3: h3 ? score(a, h3.read) : null,
         haikuFinal: score(a, haikuFinal?.read), final: score(a, final?.read) } });
   }
 
@@ -321,14 +327,14 @@ function report(rows) {
   L.push('Photos were turned upright, shrunk to 1,568 px on the long edge and stripped of metadata before sending. "Right card" means the player, year, set and card number all match. A card number left blank counts as not right, but not as wrong.', '');
 
   if (rows.some((r) => r.h2)) {
-    L.push('## Round 2: the season rule (Dec 18)', '');
-    L.push('Round 1 read "© 2026" on 2026-27 cards as 2025-26. Round 2 adds a rule to Haiku\'s instructions: the card is from the season after the last stats row; with no stats, from the copyright year. Haiku reads the front and back together in one call.', '');
+    L.push('## Rounds 2 and 3: the season rule (Dec 18)', '');
+    L.push('Round 1 read "© 2026" on 2026-27 cards as 2025-26. Round 2 adds a rule to Haiku\'s instructions: the card is from the season after the last stats row; with no stats, from the copyright year. Haiku reads the front and back together in one call. Round 3 adds one line: a product year printed on the card or a slab label wins.', '');
     L.push('| | Player | Year | Set | Card # | Parallel | Right card | Right card + parallel | Wrong but "sure" | Median time | Cost per call |');
     L.push('|---|---|---|---|---|---|---|---|---|---|---|');
-    for (const [k, label] of [['hb', 'Round 1: front + back'], ['h2', 'Round 2: + season rule'], ['h2low', 'Round 2: + season rule, effort low']])
+    for (const [k, label] of [['hb', 'Round 1: front + back'], ['h2', 'Round 2: + season rule'], ['h2low', 'Round 2: + season rule, effort low'], ['h3', 'Round 3: + printed year wins']])
       if (rows.some((r) => r.s[k])) L.push(`| ${col(k, label).join(' | ')} |`);
     L.push('');
-    for (const [k, label] of [['h2', 'Round 2'], ['h2low', 'Round 2, effort low']]) {
+    for (const [k, label] of [['h2', 'Round 2'], ['h2low', 'Round 2, effort low'], ['h3', 'Round 3']]) {
       if (!rows.some((r) => r.s[k])) continue;
       const by = (c, ok) => rows.filter((r) => r.s[k] && r.s[k].conf === c && r.s[k].rightCard === ok).length;
       L.push(`${label}, by what Haiku said: ${['sure', 'unsure', 'highly_unsure'].map((c) => `${c.replace('_', ' ')} ${by(c, true)} right / ${by(c, false)} not`).join('; ')}.`, '');
@@ -379,10 +385,10 @@ function report(rows) {
   const unsureNotes = rows.filter((r) => r.hf?.read?.unsure_about).map((r) => `* ${r.n}, Haiku front: ${r.hf.read.unsure_about}`);
   if (unsureNotes.length) L.push('## What Haiku said it was unsure about', '', ...unsureNotes, '');
 
-  const errs = rows.flatMap((r) => [r.hf, r.hb, r.of, r.ob, r.h2, r.h2low]).filter((c) => c && (c.error || !c.read));
+  const errs = rows.flatMap((r) => [r.hf, r.hb, r.of, r.ob, r.h2, r.h2low, r.h3]).filter((c) => c && (c.error || !c.read));
   if (errs.length) L.push('## Errors', '', ...errs.map((c) => `* ${c.label}: ${c.error || c.stop_reason || 'no answer'}`), '');
 
-  const K = ['hf', 'hb', 'of', 'ob', 'h2', 'h2low'];
+  const K = ['hf', 'hb', 'of', 'ob', 'h2', 'h2low', 'h3'];
   const total = K.reduce((t, k) => t + cost(k), 0);
   L.push('## Billing', '', `This test: ${K.reduce((t, k) => t + calls(k).length, 0)} calls, ${money(total)} in total, from each response's token counts at list prices (Haiku 5.5 $0.10 / $0.50 and Opus 5.5 $4 / $20 per million input / output tokens). Every live call is in \`api_calls.jsonl\`.`, '');
   return L.join('\n');

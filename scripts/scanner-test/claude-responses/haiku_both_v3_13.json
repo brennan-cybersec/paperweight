@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_13",
+  "model": "claude-haiku-5-5",
+  "ms": 4000,
+  "savedAt": "2026-12-18T20:08:46.031Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 579
+  },
+  "cost_usd": 0.000903,
+  "read": {
+    "player": "Paul George",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "32",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The product name beyond Topps isn't printed on the card, and no parallel marking is visible, so the set (flagship vs. another Topps line) and Base parallel are inferred from the design. The year comes from the 25-26 stats row and the © 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Paul George",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "32",
+        "parallel": "Base"
+      },
+      {
+        "player": "Paul George",
+        "year": "2026-27",
+        "set": "Topps Flagship",
+        "card_number": "32",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}
