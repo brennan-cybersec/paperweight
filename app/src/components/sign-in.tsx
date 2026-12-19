@@ -1,48 +1,45 @@
-// Email and password sign-in. "Create account" is for the first time only.
+// Email and password sign-in. New sign-ups are turned off in Supabase (step 3), so there is no
+// "Create account" here any more: this app has one account, mine.
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import { supabase } from '@/lib/supabase';
+import { color, radius, space, type } from '@/theme';
 
 export function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function run(kind: 'in' | 'up') {
+  async function signIn() {
     if (!email || !password) return Alert.alert('Enter your email and a password.');
     setBusy(true);
-    const res = kind === 'in'
-      ? await supabase.auth.signInWithPassword({ email: email.trim(), password })
-      : await supabase.auth.signUp({ email: email.trim(), password });
+    const res = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
-    if (res.error) return Alert.alert(res.error.message);
-    if (kind === 'up' && !res.data.session) Alert.alert('Check your email', 'Tap the link Supabase sent you, then come back and sign in.');
+    if (res.error) Alert.alert("Couldn't sign in", res.error.message);
   }
 
   return (
     <SafeAreaView style={s.wrap}>
-      <Text style={s.title}>Paperweight</Text>
-      <TextInput style={s.input} placeholder="Email" autoCapitalize="none" autoComplete="email"
-        keyboardType="email-address" value={email} onChangeText={setEmail} />
-      <TextInput style={s.input} placeholder="Password" secureTextEntry autoComplete="password"
-        value={password} onChangeText={setPassword} />
-      {busy ? <ActivityIndicator style={{ marginTop: 16 }} /> : (
-        <View style={{ gap: 10, marginTop: 8 }}>
-          <Pressable style={s.button} onPress={() => run('in')}><Text style={s.buttonText}>Sign in</Text></Pressable>
-          <Pressable onPress={() => run('up')}><Text style={s.link}>First time? Create account</Text></Pressable>
-        </View>
-      )}
+      <View style={s.mark}><Icon name="viewfinder" size={30} tint={color.onAccent} weight="semibold" /></View>
+      <Text style={type.largeTitle}>Paperweight</Text>
+      <Text style={[type.callout, s.tagline]}>Your basketball and football cards.</Text>
+      <TextInput style={s.input} placeholder="Email" placeholderTextColor={color.textMuted} autoCapitalize="none"
+        autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} />
+      <TextInput style={s.input} placeholder="Password" placeholderTextColor={color.textMuted} secureTextEntry
+        autoComplete="password" value={password} onChangeText={setPassword} onSubmitEditing={signIn} returnKeyType="go" />
+      <View style={s.button}><Button title="Sign in" onPress={signIn} busy={busy} /></View>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
-  wrap: { flex: 1, padding: 24, justifyContent: 'center', gap: 12, backgroundColor: '#fff' },
-  title: { fontSize: 32, fontWeight: '700', marginBottom: 16 },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 10, padding: 14, fontSize: 17 },
-  button: { backgroundColor: '#111', borderRadius: 10, padding: 15, alignItems: 'center' },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '600' },
-  link: { textAlign: 'center', color: '#555', padding: 8 },
+  wrap: { flex: 1, paddingHorizontal: space.xl, justifyContent: 'center', gap: space.md, backgroundColor: color.bg },
+  mark: { width: 60, height: 60, borderRadius: 30, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center', marginBottom: space.sm },
+  tagline: { marginTop: -space.xs, marginBottom: space.lg },
+  input: { backgroundColor: color.tile, borderRadius: radius.md, paddingHorizontal: space.lg, height: 52, fontSize: 17, color: color.text },
+  button: { marginTop: space.sm },
 });
