@@ -61,7 +61,7 @@ for name in files {
   func area(_ r: VNRectangleObservation) -> CGFloat { r.boundingBox.width * r.boundingBox.height }
   let usable = candidates.filter { r in
     let c = CGPoint(x: r.boundingBox.midX, y: r.boundingBox.midY)
-    return shape(r) > 0.62 && shape(r) < 0.8 && abs(c.x - 0.5) < 0.2 && abs(c.y - 0.5) < 0.2
+    return shape(r) > 0.62 && shape(r) < 0.8 && abs(c.x - 0.5) < 0.2 && abs(c.y - 0.5) < 0.2 && area(r) < 0.85
   }
   let biggest = usable.map(area).max() ?? 0
   let found = usable.filter { area($0) >= biggest * 0.6 }

@@ -1,0 +1,171 @@
+// Step 5: scanning a card. Read both sides with read-card, match the read against `cards`,
+// then save: my photo becomes the card's art, a new card is added if needed, and the scan
+// is marked confirmed. Photos go to card-art/scans/<my user id>/.
+import { FunctionsHttpError } from '@supabase/supabase-js';
+
+import { type Card, supabase } from './supabase';
+
+export type Sport = 'basketball' | 'football';
+
+export type CardRead = {
+  player: string;
+  year: string;
+  set: string;
+  card_number: string;
+  parallel: string;
+  serial_number: string;
+  grade: string;
+  confidence: 'sure' | 'unsure' | 'highly_unsure';
+  unsure_about: string;
+  alternatives: { player: string; year: string; set: string; card_number: string; parallel: string }[];
+};
+
+export type ReadResult = { read: CardRead; scanId: string | null; model: string; replay: boolean; costUsd: number };
+
+/** One side of the card after cropping on the phone. */
+export type Side = { artUri: string; artBase64: string; readBase64: string; found: boolean; replayNumber?: string };
+
+async function functionError(e: unknown) {
+  if (e instanceof FunctionsHttpError) {
+    try { return (await e.context.json()).error ?? e.message; } catch { return e.message; }
+  }
+  return e instanceof Error ? e.message : String(e);
+}
+
+/** Send both sides to read-card. A test photo picked from the library (cardNN.jpg) replays its saved answer for free. */
+export async function readCard(front: Side, back: Side): Promise<ReadResult> {
+  const body = front.replayNumber
+    ? { replay: front.replayNumber }
+    : { front: front.readBase64, back: back.readBase64 };
+  const { data, error } = await supabase.functions.invoke('read-card', { body });
+  if (error) throw new Error(await functionError(error));
+  return { read: data.read, scanId: data.scan_id, model: data.model, replay: data.replay, costUsd: data.cost_usd };
+}
+
+/** "RC" in a read parallel means a rookie card; `cards` keeps that in is_rookie instead. */
+export function splitRookie(parallel: string) {
+  const rookie = /\bRC\b/i.test(parallel);
+  const clean = parallel.replace(/\bRC\b/gi, '').replace(/\s*,\s*$|^\s*,\s*/g, '').replace(/\s{2,}/g, ' ').replace(/[,\s]+$/, '').trim();
+  return { parallel: clean || 'Base', rookie };
+}
+
+/** "46/50" -> 50 */
+export function printRun(serial: string) {
+  const m = serial.match(/\/\s*(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
+export type Fields = { sport: Sport; player: string; year: string; set: string; cardNumber: string };
+
+const simple = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** "Jusuf Nurkić" = "Jusuf Nurkic", "Patrick Mahomes II" = "Patrick Mahomes", "Derrick Jones Jr." = "Derrick Jones" */
+export const sameName = (a: string, b: string) => {
+  const n = (x: string) => simple(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
+  return n(a) === n(b);
+};
+/** "#045" = "45", "BCP 175" = "BCP-175" */
+export const sameNumber = (a: string, b: string) => {
+  const n = (x: string) => x.toLowerCase().replace(/^#/, '').replace(/[\s-]/g, '').replace(/^0+(?=\d)/, '');
+  return n(a) === n(b);
+};
+
+/**
+ * Look the card up in `cards`: same sport, year and set, then the same player and card number
+ * (any parallel), ignoring accents, "Jr." and how the number is written.
+ * Also says whether this set (sport + set + year) is new, so the year gets checked once.
+ */
+export async function matchCard(f: Fields) {
+  const esc = (s: string) => s.trim().replace(/[\\%_]/g, (c) => `\\${c}`);
+  const { data, error } = await supabase.from('cards').select('*')
+    .eq('sport', f.sport).eq('year', f.year.trim()).ilike('set_name', esc(f.set)).limit(2000);
+  if (error) throw error;
+  const cards = data.filter((c) => sameName(c.player, f.player) && sameNumber(c.card_number, f.cardNumber));
+  return { cards, newSet: data.length === 0 };
+}
+
+/** Of the parallels already in `cards`, the one that best fits what was read (or none). */
+export function bestParallel(read: string, existing: Card[]) {
+  if (existing.length === 1) return existing[0];
+  const want = simple(splitRookie(read).parallel).replace(/\b1st bowman\b/, '').trim();
+  return existing.find((c) => simple(c.parallel).replace(/\b1st bowman\b/, '').trim() === want)
+    ?? existing.find((c) => { const p = simple(c.parallel); return want && (p.includes(want) || want.includes(p)); })
+    ?? null;
+}
+
+function bytes(base64: string) {
+  const bin = atob(base64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+export type SaveInput = {
+  scanId: string | null;
+  fields: Fields;
+  parallel: string;
+  rookie: boolean;
+  serial: string;
+  existing: Card | null; // the card in `cards` I picked, if any
+  front: Side;
+  back: Side;
+};
+
+/** Save a confirmed scan. Returns the card it was saved as. */
+export async function saveScan(s: SaveInput): Promise<Card> {
+  const { data: auth } = await supabase.auth.getUser();
+  const uid = auth.user?.id;
+  if (!uid) throw new Error('Sign in again to save.');
+
+  // 1. photos, in my folder
+  const name = s.scanId ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const frontPath = `scans/${uid}/${name}_front.jpg`;
+  const backPath = `scans/${uid}/${name}_back.jpg`;
+  for (const [path, side] of [[frontPath, s.front], [backPath, s.back]] as const) {
+    const { error } = await supabase.storage.from('card-art').upload(path, bytes(side.artBase64), { contentType: 'image/jpeg' });
+    if (error) throw new Error(`Couldn't save the photo: ${error.message}`);
+  }
+
+  // 2. the card: picked from `cards`, or added now with my photo as its art
+  let card: Card;
+  if (s.existing) {
+    card = s.existing;
+    if (!card.art_path && card.created_by === uid) {
+      const { data, error } = await supabase.from('cards').update({ art_path: frontPath }).eq('id', card.id).select().single();
+      if (error) throw error;
+      card = data;
+    }
+  } else {
+    const row = {
+      sport: s.fields.sport,
+      player: s.fields.player.trim(),
+      year: s.fields.year.trim(),
+      set_name: s.fields.set.trim(),
+      card_number: s.fields.cardNumber.trim(),
+      parallel: s.parallel.trim() || 'Base',
+      print_run: printRun(s.serial),
+      is_rookie: s.rookie,
+      art_path: frontPath,
+    };
+    const { data, error } = await supabase.from('cards').insert(row).select().single();
+    if (error?.code === '23505') {
+      // already there (same card, same parallel): use that one
+      const again = await matchCard(s.fields);
+      const hit = again.cards.find((c) => simple(c.parallel) === simple(row.parallel));
+      if (!hit) throw error;
+      card = hit;
+    } else if (error) {
+      throw error;
+    } else {
+      card = data;
+    }
+  }
+
+  // 3. the scan: confirmed, linked to the card and its photos
+  if (s.scanId) {
+    const { error } = await supabase.from('scans')
+      .update({ card_id: card.id, confirmed: true, photo_front_path: frontPath, photo_back_path: backPath })
+      .eq('id', s.scanId);
+    if (error) throw new Error(`Saved the card, but not the scan record: ${error.message}`);
+  }
+  return card;
+}

@@ -1,4 +1,5 @@
 // Step 4: the bottom tab bar. Home, Collection, Scan, Watchlist, Profile; Scan is the red circle in the middle.
+import { router } from 'expo-router';
 import { Tabs, type BottomTabBarButtonProps } from 'expo-router/js-tabs';
 import type { SymbolViewProps } from 'expo-symbols';
 import { type ColorValue, Pressable, StyleSheet, View } from 'react-native';
@@ -14,12 +15,12 @@ function tabIcon(name: SymbolViewProps['name'], filled: SymbolViewProps['name'])
   return TabIcon;
 }
 
-// the Scan tab's button: a raised red circle
-function ScanButton({ onPress, accessibilityState }: BottomTabBarButtonProps) {
+// the Scan tab's button: a raised red circle that opens the full-screen scanner
+function ScanButton({ accessibilityState }: BottomTabBarButtonProps) {
   return (
     <View style={s.scanSlot}>
       <Pressable
-        onPress={onPress}
+        onPress={() => router.push('/scan-card')}
         accessibilityRole="button"
         accessibilityLabel="Scan"
         accessibilityState={accessibilityState}
