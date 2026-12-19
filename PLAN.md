@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 4, Design system
-* **Next step:** 5, Scan a card
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database
+* **Current step:** 5, Scan a card
+* **Next step:** 6, Collection with real art
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -36,7 +36,17 @@ Updated by Claude Code at the end of every step, after I OK it.
     * A daily GitHub job keeps Supabase awake, and a weekly backup is encrypted, because the repo is public.
     * The simulator check found and fixed two bugs: the backend had no permission to write the logs, and Expo's dev-only Tools gear blocked taps near it.
     * Build files live on the Micron SSD.
-* **Last updated:** December 18, 2026
+  * Step 4 (Dec 19):
+    * The look comes from my Mobbin references: white background, gray rounded tiles, black selected chips, bold Apple font, and classic card red (#C8102E) as the one accent.
+    * The tab bar is Home, Collection, Scan, Watchlist and Profile, with Scan as a red circle in the middle.
+    * Shared building blocks are in `app/src/components/ui/` and the colors and type are in `app/src/theme.ts`.
+    * Home is the finished screen: search, sport chips, a tile per set with its cards fanned out, and recently added cards. It looks finished on my phone.
+    * My 26 test photos are each test card's art for now. `scripts/crop-card-art.swift` crops each photo to the card, and the pictures sit in a private `card-art` storage bucket that only a signed-in account can read. Step 5's scans replace this with my own cleaned-up scan photos.
+    * Profile holds sign-out and the read-card check.
+    * "Create account" was removed from sign-in because new sign-ups are off.
+    * The other tabs are placeholders until their steps.
+  * Plan change (Dec 19): step 8 also builds the Watchlist tab (`followed_players`), which no step covered.
+* **Last updated:** December 19, 2026
 
 ---
 
@@ -190,6 +200,7 @@ Do not create tables with other names for the same things.
 
 8. **Listing check**
    First version: paste an eBay listing link; the Browse API reads it, its title is matched to `cards`, and the value shows next to the current bid. Sharing straight from the eBay app needs an iOS share extension, so it comes after.
+   Watchlist: follow players in `followed_players`, and their cards in `cards` show on the Watchlist tab.
    *Done when:* it works on a live auction.
 
 9. **Binders**
