@@ -46,6 +46,7 @@ Updated by Claude Code at the end of every step, after I OK it.
     * "Create account" was removed from sign-in because new sign-ups are off.
     * The other tabs are placeholders until their steps.
   * Plan change (Dec 19): step 8 also builds the Watchlist tab (`followed_players`), which no step covered.
+  * Plan change (Dec 19): the once-per-set year check is done by me on the confirm screen, not online.
 * **Last updated:** December 19, 2026
 
 ---
@@ -143,7 +144,7 @@ Do not create tables with other names for the same things.
 1. **Crop on the phone**: Apple Vision finds the card's edges. Needs a native camera module, so a development build, not Expo Go.
 2. **Snap the front, then the back; Haiku reads both in one call**: player, year, set, card number, parallel, serial number, grade if slabbed, and how sure it is (sure, unsure or highly unsure). The back prints the number and year, so the front alone isn't enough. Photos are shrunk first to keep it fast and cheap. The Claude key stays in a Supabase backend function.
 3. **Check `cards`**: if the card is already there, it's matched.
-4. **New set? Confirm its year once**: the first time a set shows up, its year is checked online and saved with the card, so later cards from that set get it right. Haiku's year rule: a product year printed on the card or slab label wins; otherwise the season after the last stats row; otherwise the copyright year.
+4. **New set? Confirm its year once**: the first time a set shows up (sport, set and year not yet in `cards`), the confirm screen flags the year and I check it against the card. It's saved with the card, so later cards from that set match it. No online lookup and no extra cost. Haiku's year rule: a product year printed on the card or slab label wins; otherwise the season after the last stats row; otherwise the copyright year.
 5. **Still highly unsure, or no card named? Opus reads both sides.** This should be rare.
 6. **I confirm**: the card, the parallel (chips) and the serial number if it's numbered (like 23/99). A search of `cards` is one tap away.
 7. **Save**: my photo becomes the card's art, and a new card is added to `cards`. Record in `scans` which model read it, and every call in `api_calls`.
