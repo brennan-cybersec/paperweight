@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 3, App and database
-* **Next step:** 4, Design system
-* **Steps done:** 0, 1 Foundation, 2 Scanner test
+* **Current step:** 4, Design system
+* **Next step:** 5, Scan a card
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -27,6 +27,15 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Step 2 part 3 (Dec 18): Claude on the 26 cards. Haiku, front alone: right card 1/26 (the number and year are on the back). Haiku, front and back in one call with a year rule: right card 25/26, right card and parallel 24/26, never "sure" on a wrong card, about 4 seconds and $0.0009 a scan. Opus, front alone: year 7/26 at $0.024 a call; Opus was never needed. The test cost $0.72.
   * Plan change (Dec 18): every scan takes the front and the back, and Haiku reads both in one call. Year rule: a product year printed on the card or slab label wins; otherwise the season after the last stats row; otherwise the copyright year. The first time a set shows up, its year is confirmed once with a quick online check and saved in `cards`, so later cards from that set get it right.
   * Plan change (Dec 18): no paid Apple Developer account for now. The app goes on my iPhone with my free Apple ID and expires every 7 days, so I reinstall it from the Mac. The $99 a year comes later.
+  * Step 3 (Dec 18):
+    * Tables live in Supabase as migrations, with row level security.
+    * The 26 test cards are loaded.
+    * The app has sign-in and search on my iPhone, signed with my free Apple ID; I reinstall it every 7 days.
+    * `read-card` holds the Claude key and replays saved answers in dev mode. Every call is logged in `api_calls`, and live reads stop at a $5 monthly limit.
+    * New sign-ups are off.
+    * A daily GitHub job keeps Supabase awake, and a weekly backup is encrypted, because the repo is public.
+    * The simulator check found and fixed two bugs: the backend had no permission to write the logs, and Expo's dev-only Tools gear blocked taps near it.
+    * Build files live on the Micron SSD.
 * **Last updated:** December 18, 2026
 
 ---
