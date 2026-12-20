@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 5, Scan a card
-* **Next step:** 6, Collection with real art
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system
+* **Current step:** 6, Collection with real art
+* **Next step:** 7
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -47,7 +47,15 @@ Updated by Claude Code at the end of every step, after I OK it.
     * The other tabs are placeholders until their steps.
   * Plan change (Dec 19): step 8 also builds the Watchlist tab (`followed_players`), which no step covered.
   * Plan change (Dec 19): the once-per-set year check is done by me on the confirm screen, not online.
-* **Last updated:** December 19, 2026
+  * Step 5 (Dec 20):
+    * The scan screen takes the front and back with the camera, Haiku reads both, I confirm, and the scan saves to `cards` and `scans` with both photos and confetti.
+    * The card crop runs on the phone and found the card in all 15 camera photos.
+    * Matching ignores accents, Jr./II and how the card number is written.
+    * A set's first card shows a red year warning, and Save asks me to confirm the year.
+    * `scripts/scan-report.mjs` scores a live test against `answers.csv`.
+    * Live test on my phone: 10 reads, $0.04, Opus once (a Pokémon card). Nurkić was right. Jeremiyah Love was saved as 2025 past the warning; the card was fixed and the confirm step added.
+  * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
+* **Last updated:** December 20, 2026
 
 ---
 

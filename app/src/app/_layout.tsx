@@ -27,7 +27,12 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="dark" />
-      {session ? <Stack screenOptions={{ headerShown: false }} /> : <SignIn />}
+      {session ? (
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="scan-card" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        </Stack>
+      ) : <SignIn />}
     </>
   );
 }

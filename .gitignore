@@ -18,8 +18,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # Native folders the development build generates (npx expo prebuild)
-ios/
-android/
+# (not app/modules/*/ios: that's my own Swift code)
+/app/ios/
+/app/android/
 
 # Apple signing files
 *.p8
