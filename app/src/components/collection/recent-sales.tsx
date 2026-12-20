@@ -61,7 +61,7 @@ export function RecentSales({ cardId, grade }: { cardId: string; grade: string }
           <Pressable key={sale.id} disabled={!sale.listing_url}
             onPress={() => sale.listing_url && WebBrowser.openBrowserAsync(sale.listing_url)}
             style={({ pressed }) => [s.row, i < sales.length - 1 && s.line, pressed && { opacity: 0.6 }]}
-            accessibilityLabel={`${sale.price == null ? 'Price hidden' : money(sale.price)}, ${shortDate(sale.sale_date)}, ${sale.platform}: ${sale.title}`}>
+            accessibilityLabel={`${sale.price == null ? 'Best offer accepted, price not shown' : money(sale.price)}, ${shortDate(sale.sale_date)}, ${sale.platform}: ${sale.title}`}>
             <View style={s.thumb}>
               {!!sale.thumbnail_url && <Image source={{ uri: sale.thumbnail_url }} style={StyleSheet.absoluteFill} contentFit="cover" />}
             </View>
@@ -72,8 +72,9 @@ export function RecentSales({ cardId, grade }: { cardId: string; grade: string }
               </Text>
             </View>
             <View style={{ alignItems: 'flex-end' }}>
-              <Text style={s.price}>{sale.price == null ? 'Hidden' : money(sale.price)}</Text>
-              {sale.price != null && !sale.price_confirmed && <Text style={type.tiny}>unconfirmed</Text>}
+              <Text style={sale.price == null ? s.offer : s.price}>{sale.price == null ? 'Best offer' : money(sale.price)}</Text>
+              {sale.price == null ? <Text style={type.tiny}>price not shown</Text>
+                : !sale.price_confirmed && <Text style={type.tiny}>unconfirmed</Text>}
             </View>
           </Pressable>
         ))
@@ -92,6 +93,7 @@ const s = StyleSheet.create({
   thumb: { width: 40, height: 52, borderRadius: 4, backgroundColor: color.tile, overflow: 'hidden' },
   title: { fontSize: 13, color: color.text },
   price: { fontSize: 16, fontWeight: '700', color: color.text },
+  offer: { fontSize: 14, fontWeight: '600', color: color.textSecondary },
   message: { ...type.callout, paddingVertical: space.md },
   source: { ...type.caption, color: color.textMuted, marginTop: space.sm },
 });

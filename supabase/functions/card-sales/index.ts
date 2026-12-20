@@ -8,6 +8,8 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2.120.1';
 
+import { keepSale, searchParams } from './query.ts';
+
 const BASE = 'https://www.thecardapi.com/api/v1/market/sales';
 
 const json = (body: unknown, status = 200) =>
@@ -23,35 +25,6 @@ type Sale = {
   price: number | null; price_confirmed: boolean; currency: string; grade: string | null;
   grader: string | null; listing_url: string | null; thumbnail_url: string | null; print_run: number | null;
 };
-
-// words that mean a listing is something other than one copy of the card
-const NOT_ONE_CARD = ['lot', 'lots', 'break', 'pick', 'choose', 'reprint', 'custom', 'digital'];
-// parallel words: excluded when the card is the base version
-const PARALLEL_WORDS = ['refractor', 'prizm', 'shimmer', 'holo', 'gold', 'silver', 'auto', 'autograph', 'patch', 'mojo', 'wave'];
-
-const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/[^a-z0-9]+/g, ' ').trim();
-
-/** The title search for one card: player, year and card number, minus lots (and parallels for a base card). */
-function query(c: Card) {
-  const name = simple(c.player).replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
-  const parts = [`"${name}"`, c.year.slice(0, 4)];
-  const num = c.card_number.replace(/^#/, '').trim();
-  if (num) parts.push(num.toLowerCase());
-  const setWords = new Set(simple(c.set_name).split(' '));
-  const exclude = [...NOT_ONE_CARD];
-  if (/^base\b/i.test(c.parallel.trim())) exclude.push(...PARALLEL_WORDS.filter((w) => !setWords.has(w)));
-  parts.push(`-(${exclude.join(',')})`);
-  return parts.join(' ');
-}
-
-/** "Raw" → ungraded; "PSA 10" → grader PSA, grade 10. */
-function gradeFilter(grade: string): Record<string, string> {
-  const g = grade.trim();
-  if (!g || /^raw$/i.test(g)) return { graded: 'false' };
-  const m = g.match(/^([A-Za-z]+)\s*([\d.]+)/);
-  return m ? { grader: m[1].toUpperCase(), grade: m[2] } : { graded: 'true' };
-}
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST.' }, 405);
@@ -75,9 +48,8 @@ Deno.serve(async (req) => {
   if (cardError || !card) return json({ error: 'Card not found.' }, 404);
 
   const grade = body.grade?.trim() || 'Raw';
-  const q = query(card as Card);
-  const params = new URLSearchParams({ q, category: 'sports', limit: '25', sort: 'date_desc', ...gradeFilter(grade) });
-  if (card.print_run) { params.set('print_run_min', String(card.print_run)); params.set('print_run_max', String(card.print_run)); }
+  const params = searchParams(card as Card, grade, 50); // up to 50, then keepSale trims to 25
+  const q = params.get('q');
 
   const t0 = performance.now();
   let status = 0;
@@ -96,7 +68,7 @@ Deno.serve(async (req) => {
         id: s.id, platform: s.platform, listing_type: s.listing_type, title: s.title, sale_date: s.sale_date,
         price: s.price, price_confirmed: s.price_confirmed, currency: s.currency, grade: s.grade, grader: s.grader,
         listing_url: s.listing_url, thumbnail_url: s.thumbnail_url, print_run: s.print_run,
-      }));
+      })).filter((s: Sale) => keepSale(card as Card, s)).slice(0, 25);
     }
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
