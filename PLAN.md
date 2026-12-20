@@ -55,13 +55,14 @@ Updated by Claude Code at the end of every step, after I OK it.
     * `scripts/scan-report.mjs` scores a live test against `answers.csv`.
     * Live test on my phone: 10 reads, $0.04, Opus once (a Pokémon card). Nurkić was right. Jeremiyah Love was saved as 2025 past the warning; the card was fixed and the confirm step added.
   * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
+  * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 7 and a source that allows storing (The Card API Plus is $19 a month).
 * **Last updated:** December 20, 2026
 
 ---
 
 ## Final call (summary)
 
-I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits well under $25 a month. The weakest link is prices: eBay asking prices for now, checked against eBay's terms before anything is built on them.
+I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits well under $25 a month. The weakest link is prices: recent completed sales from The Card API's free plan, shown live and not stored, so there's no price history until a source that allows storing is chosen.
 
 ## Decisions (already made)
 
@@ -85,7 +86,7 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 
 ## Still to confirm
 
-* Does eBay's API agreement allow the median asking price as my card's value? (It forbids using eBay content to "suggest or model prices"; check before prices are built.)
+* Answered (Dec 20): eBay's API agreement rules out a median asking price as my card's value (it forbids using eBay content to "suggest or model prices", and shown eBay content can't be more than 24 hours old). eBay's sold data (Marketplace Insights) isn't open to new developers, and `findCompletedItems` was shut down in February 2025. Completed sales come from The Card API instead.
 
 ---
 
@@ -95,11 +96,11 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * `followed_players`: players I shop. Their cards get added to `cards` as I scan them. Example: Mikel Brown Jr.
 * `my_cards`: cards I own, with grade, price paid and my photo
 * `binders`: groups I make from `my_cards`
-* `price_snapshots`: the weekly price per card and grade
+* `price_snapshots`: the weekly price per card and grade (waits for a price source that allows storing; see step 7)
 * `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
 * `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
-* **Value**: the median of eBay asking prices for that card and grade (raw, PSA 10 and so on), always labeled "asking" in the UI. eBay's terms on this get checked before prices are built. Sold prices come later.
+* **Value**: the card's recent completed sales for its grade (raw, PSA 10 and so on), shown live from The Card API, newest first. No median or estimate. The free plan allows no storing, so nothing is saved.
 
 Do not create tables with other names for the same things.
 
@@ -107,11 +108,11 @@ Do not create tables with other names for the same things.
 
 **Sources (left side of the diagram):**
 * **My card database (`cards`)**: the sets and players I shop (like Mikel Brown Jr.), built as I scan. This is the most important piece.
-* **Card prices**: eBay asking prices (sold prices later)
+* **Card prices**: recent completed sales from The Card API (free plan: shown live, not stored)
 * **eBay Browse API**: active listings by UPC, name or photo
 * **Pack checklists and odds**: chase cards from `cards`, odds off the wrapper
 
-**Backend (middle):** Supabase. It holds my API keys, makes every paid call, caches every lookup, and saves each card's price once a week so the portfolio chart has history.
+**Backend (middle):** Supabase. It holds my API keys, makes every paid call, caches every lookup, and, once a price source that allows storing is chosen, saves each card's price once a week so the portfolio chart has history.
 
 **Features (right side):**
 * **Scan a card**: photo in, exact card out
@@ -200,11 +201,11 @@ Do not create tables with other names for the same things.
    *Done when:* 24 of my 26 test cards (90%) match on the first try.
 
 6. **Collection with real art**
-   Save each scan to `my_cards` with my photo, grade and price paid. Turn on the weekly price job now (it writes `price_snapshots`) so history starts building before the dashboard exists. Price history can't be filled in later.
-   *Done when:* every card I own is in and the first `price_snapshots` exist.
+   Save each scan to `my_cards` with my photo, grade and price paid. Each card's page shows its recent completed sales for its grade, live from The Card API (free plan): date, price, grade and where it sold, newest first, no median, nothing stored, kept visually separate from my own info.
+   *Done when:* every card I own is in and its recent sales show.
 
 7. **Portfolio dashboard**
-   Total value, gain and top movers from `my_cards`, charted from the `price_snapshots` the weekly job has saved since step 6.
+   Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Price history needs a source that allows storing: The Card API Plus ($19 a month) or another; decide at the start of this step.
    *Done when:* the chart shows real price history.
 
 8. **Listing check**
@@ -225,7 +226,7 @@ Do not create tables with other names for the same things.
 ## Where keys go
 
 * **Never** paste a key into the Claude Code chat. Claude Code tells me the file or command; I type the key myself.
-* **Paid keys** (Claude API, eBay App ID and Cert ID): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
+* **Paid keys** (Claude API, eBay App ID and Cert ID) and The Card API key (`CARD_API_KEY`, free plan): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
 * **Scanner test script** (step 2): a root `.env` with the Claude API key (`ANTHROPIC_API_KEY`), read locally. Never committed. A monthly spending limit is set in the Claude Console.
 * **The app** gets only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Anything starting with `EXPO_PUBLIC_` is built into the app, so no paid key ever goes there. The anon key is safe because every table has row level security.
 * **Supabase database password**: typed into the terminal when the project is linked, never saved in a file.
@@ -239,6 +240,7 @@ Do not create tables with other names for the same things.
 | Claude API scans (Haiku, Opus when Haiku is highly unsure) | under $1 |
 | Apple Developer ($99 a year) | $0 for now (free Apple ID); about $8.25 later |
 | Supabase free plan | $0 |
+| The Card API (completed sales, free plan) | $0 (Plus is $19 if price history is wanted) |
 | eBay Browse API | $0 |
 | **Total** | **about $1 now, about $10 with Apple Developer** |
 

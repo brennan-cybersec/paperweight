@@ -31,6 +31,9 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="scan-card" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="card/[id]" />
+          <Stack.Screen name="my-card/[id]" />
+          <Stack.Screen name="add-card" options={{ presentation: 'modal' }} />
         </Stack>
       ) : <SignIn />}
     </>

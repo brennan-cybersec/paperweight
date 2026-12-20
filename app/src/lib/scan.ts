@@ -110,8 +110,10 @@ export type SaveInput = {
   back: Side;
 };
 
-/** Save a confirmed scan. Returns the card it was saved as. */
-export async function saveScan(s: SaveInput): Promise<Card> {
+export type Saved = { card: Card; frontPath: string; backPath: string };
+
+/** Save a confirmed scan. Returns the card it was saved as and where my photos went. */
+export async function saveScan(s: SaveInput): Promise<Saved> {
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
   if (!uid) throw new Error('Sign in again to save.');
@@ -167,5 +169,5 @@ export async function saveScan(s: SaveInput): Promise<Card> {
       .eq('id', s.scanId);
     if (error) throw new Error(`Saved the card, but not the scan record: ${error.message}`);
   }
-  return card;
+  return { card, frontPath, backPath };
 }

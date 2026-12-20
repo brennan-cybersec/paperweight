@@ -12,7 +12,7 @@ import { Icon } from '@/components/ui/icon';
 import { SearchBar } from '@/components/ui/search-bar';
 import { useArtUrls } from '@/lib/card-art';
 import {
-  bestParallel, type CardRead, type Fields, matchCard, saveScan, type Side, splitRookie, type Sport,
+  bestParallel, type CardRead, type Fields, matchCard, type Saved, saveScan, type Side, splitRookie, type Sport,
 } from '@/lib/scan';
 import { searchCards } from '@/lib/search';
 import type { Card } from '@/lib/supabase';
@@ -26,7 +26,7 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
   scanId: string | null;
   front: Side;
   back: Side;
-  onSaved: (card: Card) => void;
+  onSaved: (saved: Saved & { serial: string }) => void;
   onRetake: () => void;
 }) {
   const insets = useSafeAreaInsets();
@@ -122,8 +122,8 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
     setSaving(true);
     setSaveError('');
     try {
-      const card = await saveScan({ scanId, fields, parallel: parallelText, rookie: isRookie, serial, existing, front, back });
-      onSaved(card);
+      const saved = await saveScan({ scanId, fields, parallel: parallelText, rookie: isRookie, serial, existing, front, back });
+      onSaved({ ...saved, serial });
     } catch (e) {
       setSaveError(e instanceof Error ? e.message : String(e));
       setSaving(false);
