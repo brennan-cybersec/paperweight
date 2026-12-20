@@ -2,7 +2,7 @@
 // A card already in `cards` is matched; a new set flags its year so I check it once.
 import { Image } from 'expo-image';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
@@ -105,8 +105,20 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
 
   const set = (k: keyof Fields) => (v: string) => setFields((f) => ({ ...f, [k]: v }));
 
-  async function save() {
+  function save() {
     if (missing) return setSaveError('Fill in the player, year and set first.');
+    // a set's first card: the year becomes that set's year, so I confirm it before it's saved
+    if (match?.newSet) {
+      return Alert.alert(
+        `Is ${fields.year.trim()} the year on the card?`,
+        'This is the first card from this set, so every later card from it will use this year.',
+        [{ text: 'Fix the year', style: 'cancel' }, { text: `Yes, ${fields.year.trim()}`, onPress: store }],
+      );
+    }
+    store();
+  }
+
+  async function store() {
     setSaving(true);
     setSaveError('');
     try {
