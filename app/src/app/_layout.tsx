@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { SignIn } from '@/components/sign-in';
 import { supabase } from '@/lib/supabase';
@@ -25,7 +26,7 @@ export default function RootLayout() {
 
   if (session === undefined) return null;
   return (
-    <>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style="dark" />
       {session ? (
         <Stack screenOptions={{ headerShown: false }}>
@@ -34,9 +35,8 @@ export default function RootLayout() {
           <Stack.Screen name="card/[id]" />
           <Stack.Screen name="my-card/[id]" />
           <Stack.Screen name="add-card" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="card-3d" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         </Stack>
       ) : <SignIn />}
-    </>
+    </GestureHandlerRootView>
   );
 }
