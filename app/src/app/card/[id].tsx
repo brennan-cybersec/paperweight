@@ -47,9 +47,23 @@ export default function CardScreen() {
         error ? <Text style={[s.error, { padding: space.lg }]}>{error}</Text> : <ActivityIndicator style={{ marginTop: space.xl }} />
       ) : (
         <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + space.xl }]}>
-          <View style={{ alignItems: 'center' }}>
+          <Pressable style={{ alignItems: 'center' }} disabled={!card.art_path} accessibilityRole="button" accessibilityLabel="Turn the card in 3D"
+            onPress={() => {
+              // my own copy's photos when I have one (a slab if it's graded), else the card's art
+              const mine = copies.find((m) => m.photo_front_path);
+              const front = mine?.photo_front_path ?? card.art_path;
+              if (!front) return;
+              router.push({ pathname: '/card-3d', params: {
+                front, ...(mine?.photo_back_path ? { back: mine.photo_back_path } : {}),
+                slab: mine && mine.grade !== 'Raw' ? '1' : '0', title: card.player,
+              } });
+            }}>
             <CardArt uri={art(card.art_path)} path={card.art_path} width={width * 0.5} />
-          </View>
+            <View style={s.badge3d} pointerEvents="none">
+              <Icon name="rotate.3d" size={14} tint={color.text} weight="semibold" />
+              <Text style={s.badge3dText}>3D</Text>
+            </View>
+          </Pressable>
           <View style={{ gap: 2 }}>
             <View style={s.nameRow}>
               <Text style={type.title}>{card.player}</Text>
@@ -87,6 +101,11 @@ export default function CardScreen() {
 }
 
 const s = StyleSheet.create({
+  badge3d: {
+    position: 'absolute', bottom: space.sm, right: '27%', flexDirection: 'row', alignItems: 'center', gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 999, paddingHorizontal: 10, height: 28,
+  },
+  badge3dText: { fontSize: 13, fontWeight: '800', color: color.text },
   screen: { flex: 1, backgroundColor: color.bg },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.sm },
   round: { width: 36, height: 36, borderRadius: 18, backgroundColor: color.tile, alignItems: 'center', justifyContent: 'center' },

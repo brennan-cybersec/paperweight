@@ -49,6 +49,13 @@ export default function MyCardScreen() {
       ]);
   }
 
+  function open3d() {
+    if (!mine || !front) return;
+    router.push({ pathname: '/card-3d', params: {
+      front, ...(back ? { back } : {}), slab: mine.grade !== 'Raw' ? '1' : '0', title: mine.card.player,
+    } });
+  }
+
   const photoW = (width - space.lg * 2 - space.md) / 2;
   const facts = mine ? [
     { label: 'Grade', value: mine.grade },
@@ -74,14 +81,18 @@ export default function MyCardScreen() {
         error ? <Text style={[s.error, { padding: space.lg }]}>{error}</Text> : <ActivityIndicator style={{ marginTop: space.xl }} />
       ) : (
         <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + space.xl }]}>
-          <View style={s.photos}>
+          <Pressable style={s.photos} disabled={!front} onPress={open3d} accessibilityRole="button" accessibilityLabel="Turn the card in 3D">
             <CardArt uri={art(front)} path={front} width={photoW} />
             {back ? <CardArt uri={art(back)} path={back} width={photoW} /> : (
               <View style={[s.noBack, { width: photoW, height: photoW / CARD_RATIO }]}>
                 <Text style={type.caption}>No back photo</Text>
               </View>
             )}
-          </View>
+            <View style={s.badge3d} pointerEvents="none">
+              <Icon name="rotate.3d" size={14} tint={color.text} weight="semibold" />
+              <Text style={s.badge3dText}>3D</Text>
+            </View>
+          </Pressable>
 
           <View style={{ gap: 2 }}>
             <View style={s.nameRow}>
@@ -111,6 +122,11 @@ export default function MyCardScreen() {
 }
 
 const s = StyleSheet.create({
+  badge3d: {
+    position: 'absolute', right: space.sm, bottom: space.sm, flexDirection: 'row', alignItems: 'center', gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 999, paddingHorizontal: 10, height: 28,
+  },
+  badge3dText: { fontSize: 13, fontWeight: '800', color: color.text },
   screen: { flex: 1, backgroundColor: color.bg },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.sm },
   round: { width: 36, height: 36, borderRadius: 18, backgroundColor: color.tile, alignItems: 'center', justifyContent: 'center' },

@@ -34,6 +34,7 @@ export default function RootLayout() {
           <Stack.Screen name="card/[id]" />
           <Stack.Screen name="my-card/[id]" />
           <Stack.Screen name="add-card" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="card-3d" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         </Stack>
       ) : <SignIn />}
     </>
