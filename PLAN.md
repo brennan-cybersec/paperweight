@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 6, Collection with real art
+* **Current step:** 7, Card photos and 3D view
 * **Next step:** 8
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -57,6 +57,14 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
   * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 8 and a source that allows storing (The Card API Plus is $19 a month).
   * Plan change (Dec 20): step 6 adds price by grade on each card's page (the middle sale price of its recent sales per grade, with the number of sales), worked out live from The Card API's sales; eBay's terms don't cover that data. PSA slabs were considered and set aside until near the end of the beta build (see Open questions): PSA's API terms forbid storing its data.
+  * Step 6 (Dec 21):
+    * Collection tab: a grid three cards across, sorted by Recent, A-Z or Price paid, with the total paid. I can add, edit and remove a copy (grade, price paid, date bought, serial, notes). "Add to my collection" shows right after a scan.
+    * Each card's page shows price by grade and recent sales, live from The Card API's free plan. A card takes two lookups (raw and graded, up to 50 sales each). Results stay in memory for an hour and are never stored, and every call is logged in `api_calls`.
+    * Sales are matched by listing title, leaving out lots and other parallels, and leaving out numbered copies for base cards. `scripts/sales-match-check.mjs` checks the matching: 20 of 26 cards had raw sales.
+    * The Card API returns sales older than 30 days (Dart's go back to Jun 29), so the page shows the real "since" date.
+    * Parallels now match in any word order, and the duplicate Dart card was fixed by a migration.
+    * Phone check passed on a small sample, my Dart PSA 9. I test card capture with a few cards each time; the rest of my cards go in as I scan them.
+    * `read-card` is back on replay mode. The live window had 7 reads for $0.007.
   * Plan change (Dec 21): new step 7, Card photos and 3D view (crop raw cards and slabs, glare fixed from a second real photo, 3D card view). Steps 7 to 10 move to 8 to 11.
 * **Last updated:** December 21, 2026
 
