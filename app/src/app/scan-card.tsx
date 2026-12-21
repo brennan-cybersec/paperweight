@@ -18,8 +18,7 @@ import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
 import { Icon } from '@/components/ui/icon';
 import { useArtUrls } from '@/lib/card-art';
-import { type ReadResult, readCard, type Side, type Sport } from '@/lib/scan';
-import type { Card } from '@/lib/supabase';
+import { type ReadResult, readCard, type Saved, type Side, type Sport } from '@/lib/scan';
 import { CARD_RATIO, color, radius, space, type } from '@/theme';
 
 type Stage = 'front' | 'back' | 'reading' | 'result' | 'confirm' | 'saved';
@@ -38,11 +37,12 @@ export default function ScanCardScreen() {
   const [busy, setBusy] = useState(false); // cropping a photo
   const [result, setResult] = useState<ReadResult | null>(null);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState<Card | null>(null);
+  const [savedScan, setSavedScan] = useState<(Saved & { serial: string }) | null>(null);
+  const saved = savedScan?.card ?? null;
   const savedArt = useArtUrls([saved?.art_path]);
 
   function restart() {
-    setFront(null); setBack(null); setResult(null); setError(''); setSaved(null); setStage('front');
+    setFront(null); setBack(null); setResult(null); setError(''); setSavedScan(null); setStage('front');
   }
 
   // a photo of the current side: crop it to the card, then move on
@@ -103,7 +103,7 @@ export default function ScanCardScreen() {
     return (
       <ConfirmCard read={result.read} sport={sport} scanId={result.scanId} front={front} back={back}
         onRetake={restart}
-        onSaved={(card) => { setSaved(card); setStage('saved'); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); }} />
+        onSaved={(done) => { setSavedScan(done); setStage('saved'); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); }} />
     );
   }
 
@@ -120,7 +120,11 @@ export default function ScanCardScreen() {
           </Text>
         </View>
         <View style={{ gap: space.sm }}>
-          <Button title="Scan another" onPress={restart} />
+          <Button title="Add to my collection" onPress={() => savedScan && router.push({ pathname: '/add-card', params: {
+            cardId: saved.id, front: savedScan.frontPath, back: savedScan.backPath,
+            grade: result?.read.grade || 'Raw', serial: savedScan.serial,
+          } })} />
+          <Button title="Scan another" kind="secondary" onPress={restart} />
           <Button title="Done" kind="secondary" onPress={() => router.back()} />
         </View>
         <Confetti />

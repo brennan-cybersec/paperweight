@@ -1,6 +1,7 @@
 // Step 4: Home, the finished screen for "Done when".
 // Search at the top; below it, a sport filter, a tile per set and the cards added most recently.
-// Shows the card database (`cards`); my own cards (`my_cards`) arrive with Collection in step 6.
+// Shows the card database (`cards`); tapping a card opens its page. My own cards are on Collection.
+import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -85,6 +86,7 @@ export default function HomeScreen() {
 
   const art = useArtUrls([...shown, ...results].map((c) => c.art_path));
 
+  const open = (c: Card) => router.push({ pathname: '/card/[id]', params: { id: c.id } });
   const tileWidth = (width - space.lg * 2 - space.md) / 2;
   const searchingNow = !!query.trim();
 
@@ -111,7 +113,7 @@ export default function HomeScreen() {
             {found.length > 0 && (
               <>
                 <Text style={[type.caption, s.count]}>{found.length === 1 ? '1 card' : `${found.length} cards`}</Text>
-                {found.map((c, i) => <CardRow key={c.id} card={c} artUri={art(c.art_path)} last={i === found.length - 1} />)}
+                {found.map((c, i) => <CardRow key={c.id} card={c} artUri={art(c.art_path)} onPress={() => open(c)} last={i === found.length - 1} />)}
               </>
             )}
           </>
@@ -137,7 +139,7 @@ export default function HomeScreen() {
             </View>
 
             <Text style={[type.section, s.heading]}>Recently added</Text>
-            {recent.map((c, i) => <CardRow key={c.id} card={c} artUri={art(c.art_path)} last={i === recent.length - 1} />)}
+            {recent.map((c, i) => <CardRow key={c.id} card={c} artUri={art(c.art_path)} onPress={() => open(c)} last={i === recent.length - 1} />)}
           </>
         )}
       </ScrollView>

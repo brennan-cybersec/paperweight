@@ -13,7 +13,7 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 Updated by Claude Code at the end of every step, after I OK it.
 
 * **Current step:** 6, Collection with real art
-* **Next step:** 7
+* **Next step:** 8
 * **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
@@ -45,7 +45,7 @@ Updated by Claude Code at the end of every step, after I OK it.
     * Profile holds sign-out and the read-card check.
     * "Create account" was removed from sign-in because new sign-ups are off.
     * The other tabs are placeholders until their steps.
-  * Plan change (Dec 19): step 8 also builds the Watchlist tab (`followed_players`), which no step covered.
+  * Plan change (Dec 19): step 9 (was 8) also builds the Watchlist tab (`followed_players`), which no step covered.
   * Plan change (Dec 19): the once-per-set year check is done by me on the confirm screen, not online.
   * Step 5 (Dec 20):
     * The scan screen takes the front and back with the camera, Haiku reads both, I confirm, and the scan saves to `cards` and `scans` with both photos and confetti.
@@ -55,13 +55,16 @@ Updated by Claude Code at the end of every step, after I OK it.
     * `scripts/scan-report.mjs` scores a live test against `answers.csv`.
     * Live test on my phone: 10 reads, $0.04, Opus once (a Pokémon card). Nurkić was right. Jeremiyah Love was saved as 2025 past the warning; the card was fixed and the confirm step added.
   * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
-* **Last updated:** December 20, 2026
+  * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 8 and a source that allows storing (The Card API Plus is $19 a month).
+  * Plan change (Dec 20): step 6 adds price by grade on each card's page (the middle sale price of its recent sales per grade, with the number of sales), worked out live from The Card API's sales; eBay's terms don't cover that data. PSA slabs were considered and set aside until near the end of the beta build (see Open questions): PSA's API terms forbid storing its data.
+  * Plan change (Dec 21): new step 7, Card photos and 3D view (crop raw cards and slabs, glare fixed from a second real photo, 3D card view). Steps 7 to 10 move to 8 to 11.
+* **Last updated:** December 21, 2026
 
 ---
 
 ## Final call (summary)
 
-I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits well under $25 a month. The weakest link is prices: eBay asking prices for now, checked against eBay's terms before anything is built on them.
+I create the GitHub repo and gather my keys; Claude Code does the rest, one step at a time: foundation, scanner test, app and database, design system, scan, collection, portfolio, listing check, binders, pack check. The foundation is **my own card database (`cards`), built as I scan, plus Claude Haiku reading each card (Claude Opus only when Haiku is highly unsure)**, and real art comes from my own scans. It all fits well under $25 a month. The weakest link is prices: recent completed sales from The Card API's free plan, shown live and not stored, so there's no price history until a source that allows storing is chosen.
 
 ## Decisions (already made)
 
@@ -72,7 +75,7 @@ I create the GitHub repo and gather my keys; Claude Code does the rest, one step
 * Claude Code does everything after the GitHub repo exists (I do step 0)
 * Stack: Expo (React Native) development build, Supabase backend, GitHub, VS Code with Claude Code. The Mac Mini is the main development machine; the MacBook Air is optional and gets set up with `scripts/check-setup.sh` when it's first used
 * iPhone is the main device
-* Design: the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP; my own scan screenshots in `design/refs/scan/` give only the scan screens' layout
+* Design: the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP; my own scan screenshots in `design/refs/scan/` give only the scan screens' layout; `design/refs/card-view/` gives only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin
 
 ## Open questions
 
@@ -82,10 +85,11 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * Light or dark look? **Needed by step 4.** [Light, like my Mobbin references]
 * One accent color? **Needed by step 4.** [Red]
 * Tab names? **Needed by step 4.** [Home, Collection, Scan, Watchlist, Profile]
+* PSA slabs (cert lookup on slab scans, population)? **Decide near the end of the beta build.** PSA's developer portal terms (developer.collectors.com) allow only "Permitted Displays" (card sales, PSA order status, or item display as an Order Form allows), forbid storing PSA data or IDs and using it as AI input, and may carry fees. The older Public API (psacard.com/publicapi: cert lookup only, about 100 calls a day) has its own agreement, not read yet. [Pass for now]
 
 ## Still to confirm
 
-* Does eBay's API agreement allow the median asking price as my card's value? (It forbids using eBay content to "suggest or model prices"; check before prices are built.)
+* Answered (Dec 20): eBay's API agreement rules out a median asking price as my card's value (it forbids using eBay content to "suggest or model prices", and shown eBay content can't be more than 24 hours old). eBay's sold data (Marketplace Insights) isn't open to new developers, and `findCompletedItems` was shut down in February 2025. Completed sales come from The Card API instead.
 
 ---
 
@@ -95,11 +99,11 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * `followed_players`: players I shop. Their cards get added to `cards` as I scan them. Example: Mikel Brown Jr.
 * `my_cards`: cards I own, with grade, price paid and my photo
 * `binders`: groups I make from `my_cards`
-* `price_snapshots`: the weekly price per card and grade
+* `price_snapshots`: the weekly price per card and grade (waits for a price source that allows storing; see step 8)
 * `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
 * `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
-* **Value**: the median of eBay asking prices for that card and grade (raw, PSA 10 and so on), always labeled "asking" in the UI. eBay's terms on this get checked before prices are built. Sold prices come later.
+* **Value**: price by grade, the typical price (the middle sale price of its recent sales) for each grade (raw, PSA 10 and so on), with how many sales it's based on, plus the recent completed sales themselves. All live from The Card API; the free plan allows no storing, so nothing is saved.
 
 Do not create tables with other names for the same things.
 
@@ -107,11 +111,11 @@ Do not create tables with other names for the same things.
 
 **Sources (left side of the diagram):**
 * **My card database (`cards`)**: the sets and players I shop (like Mikel Brown Jr.), built as I scan. This is the most important piece.
-* **Card prices**: eBay asking prices (sold prices later)
+* **Card prices**: recent completed sales from The Card API (free plan: shown live, not stored)
 * **eBay Browse API**: active listings by UPC, name or photo
 * **Pack checklists and odds**: chase cards from `cards`, odds off the wrapper
 
-**Backend (middle):** Supabase. It holds my API keys, makes every paid call, caches every lookup, and saves each card's price once a week so the portfolio chart has history.
+**Backend (middle):** Supabase. It holds my API keys, makes every paid call, caches every lookup, and, once a price source that allows storing is chosen, saves each card's price once a week so the portfolio chart has history.
 
 **Features (right side):**
 * **Scan a card**: photo in, exact card out
@@ -165,6 +169,7 @@ Do not create tables with other names for the same things.
 
 * **Mobbin:** my "Sports card app" collection, read through the Mobbin MCP (`list_collections`, then `get_collection_contents` for iOS screens). It holds Whatnot and eBay screens. The overall look comes from these: light background, gray rounded tiles, black selected chips, bold type, bottom tab bar. Read each item's comments; they say what I saved it for.
 * **My own scan screenshots:** `design/refs/scan/`. They're not from Mobbin and don't match the look. Use them only for the scan screens' layout and flow, then restyle to match Mobbin. See the README in that folder.
+* **3D card view references:** `design/refs/card-view/`. They give only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin. See the README in that folder.
 * **My three design calls** (light or dark, accent color, tab names) are in "Open questions".
 * If a screen has no reference yet, search Mobbin through the MCP and show me options before designing it.
 * The old mockups on the Archive page of the whiteboard are out of date. Don't use them.
@@ -200,23 +205,31 @@ Do not create tables with other names for the same things.
    *Done when:* 24 of my 26 test cards (90%) match on the first try.
 
 6. **Collection with real art**
-   Save each scan to `my_cards` with my photo, grade and price paid. Turn on the weekly price job now (it writes `price_snapshots`) so history starts building before the dashboard exists. Price history can't be filled in later.
-   *Done when:* every card I own is in and the first `price_snapshots` exist.
+   Save each scan to `my_cards` with my photo, grade and price paid. Each card's page shows, live from The Card API (free plan), kept visually separate from my own info and never stored:
+   * **Price by grade** (like SportsCardsPro): Raw, PSA 9, PSA 10 and so on, each with a typical price (the middle sale price of its recent sales) and how many sales it's based on. A grade with one or two sales shows those sales instead. Tapping a grade shows its sales.
+   * **Recent sales** for my card's grade: date, price, grade and where it sold, newest first.
+   *Done when:* every card I own is in and its price by grade and recent sales show.
 
-7. **Portfolio dashboard**
-   Total value, gain and top movers from `my_cards`, charted from the `price_snapshots` the weekly job has saved since step 6.
+7. **Card photos and 3D view**
+   * **Crop:** find raw cards and slabs by their own shape (a raw card is 2.5 × 3.5 in, a slab is taller), so no fingers or background stay in. If the corners are off, I drag them into place on the confirm screen. Photos are saved at 1200 px on the long side instead of 600, to keep detail for zooming and 3D. That's about 0.5 MB per card for front and back, or about 2,000 cards in the 1 GB free storage.
+   * **Glare:** the camera spots glare (blown-out white areas) and asks me to tilt and take a second photo. The two photos are lined up by the card's corners, and each glare spot is filled from the other photo, so every pixel comes from a real photo of my card. No AI painting. With no glare, one photo is enough.
+   * **3D view:** tapping the card photo opens it full screen as a 3D object made from my front and back photos. I drag to turn it from front to edge to back, it keeps spinning a little after I let go, and a soft shine moves as it turns. A raw card is thin and a slab has a clear plastic edge (see `design/refs/card-view/`). It's built with three.js on expo-gl, a new native module, so it needs a new development build. A card with no back photo shows a plain back.
+   *Done when:* on my phone, a glossy slab shot under a lamp saves with no glare spots and nothing changed on the card; my slab and raw test cards crop to their edges; and I can turn my Dart slab front to edge to back.
+
+8. **Portfolio dashboard**
+   Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Price history needs a source that allows storing: The Card API Plus ($19 a month) or another; decide at the start of this step.
    *Done when:* the chart shows real price history.
 
-8. **Listing check**
+9. **Listing check**
    First version: paste an eBay listing link; the Browse API reads it, its title is matched to `cards`, and the value shows next to the current bid. Sharing straight from the eBay app needs an iOS share extension, so it comes after.
    Watchlist: follow players in `followed_players`, and their cards in `cards` show on the Watchlist tab.
    *Done when:* it works on a live auction.
 
-9. **Binders**
+10. **Binders**
    Make binders and sort `my_cards` into them; show set progress where `cards` has the full set.
    *Done when:* my cards are sorted my way.
 
-10. **Pack check**
+11. **Pack check**
     Scan a pack's barcode, compare the store price to eBay asking prices, then see the set's chase cards.
     *Done when:* it works on a real pack in a store.
 
@@ -225,7 +238,7 @@ Do not create tables with other names for the same things.
 ## Where keys go
 
 * **Never** paste a key into the Claude Code chat. Claude Code tells me the file or command; I type the key myself.
-* **Paid keys** (Claude API, eBay App ID and Cert ID): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
+* **Paid keys** (Claude API, eBay App ID and Cert ID) and The Card API key (`CARD_API_KEY`, free plan): Supabase secrets (`supabase secrets set NAME=value`) for the live backend, and `supabase/functions/.env` for local testing. Backend functions read them by name.
 * **Scanner test script** (step 2): a root `.env` with the Claude API key (`ANTHROPIC_API_KEY`), read locally. Never committed. A monthly spending limit is set in the Claude Console.
 * **The app** gets only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Anything starting with `EXPO_PUBLIC_` is built into the app, so no paid key ever goes there. The anon key is safe because every table has row level security.
 * **Supabase database password**: typed into the terminal when the project is linked, never saved in a file.
@@ -239,6 +252,7 @@ Do not create tables with other names for the same things.
 | Claude API scans (Haiku, Opus when Haiku is highly unsure) | under $1 |
 | Apple Developer ($99 a year) | $0 for now (free Apple ID); about $8.25 later |
 | Supabase free plan | $0 |
+| The Card API (completed sales, free plan) | $0 (Plus is $19 if price history is wanted) |
 | eBay Browse API | $0 |
 | **Total** | **about $1 now, about $10 with Apple Developer** |
 
@@ -261,7 +275,7 @@ At 300 scans a month (10 a day): about $0.30, measured in step 2. Track every ca
 * **Status:** at the end of every step, update the Status section (step done, results, decisions) after I OK it, so any new session on either Mac knows exactly where things stand.
 * One build step per session, in order. One git branch per step (`step1_foundation`, `step2_scanner_test` and so on), merged to main only when its "Done when" is true. If a step goes sideways, throw the branch away.
 * Every database change is a new Supabase migration file in `supabase/migrations`, applied with the Supabase CLI. Never change tables by clicking in the Supabase dashboard. Regenerate the TypeScript types after each migration.
-* **Design:** the look comes from the Mobbin "Sports card app" collection through the Mobbin MCP; `design/refs/scan/` gives only the scan screens' layout.
+* **Design:** the look comes from the Mobbin "Sports card app" collection through the Mobbin MCP; `design/refs/scan/` gives only the scan screens' layout; `design/refs/card-view/` gives only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin.
 * **Keys** follow "Where keys go". Never ask me to paste a key into chat.
 * `.env` files are never committed; `.env.example` lists the names.
 * **Dev mode:** while building, replay saved Claude API responses instead of calling the live APIs. Only call them live when testing for real, and log every live call in `api_calls`.
