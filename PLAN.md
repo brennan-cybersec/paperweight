@@ -74,7 +74,7 @@ I create the GitHub repo and gather my keys; Claude Code does the rest, one step
 * Claude Code does everything after the GitHub repo exists (I do step 0)
 * Stack: Expo (React Native) development build, Supabase backend, GitHub, VS Code with Claude Code. The Mac Mini is the main development machine; the MacBook Air is optional and gets set up with `scripts/check-setup.sh` when it's first used
 * iPhone is the main device
-* Design: the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP; my own scan screenshots in `design/refs/scan/` give only the scan screens' layout
+* Design: the look comes from my Mobbin "Sports card app" collection through the Mobbin MCP; my own scan screenshots in `design/refs/scan/` give only the scan screens' layout; `design/refs/card-view/` gives only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin
 
 ## Open questions
 
@@ -168,6 +168,7 @@ Do not create tables with other names for the same things.
 
 * **Mobbin:** my "Sports card app" collection, read through the Mobbin MCP (`list_collections`, then `get_collection_contents` for iOS screens). It holds Whatnot and eBay screens. The overall look comes from these: light background, gray rounded tiles, black selected chips, bold type, bottom tab bar. Read each item's comments; they say what I saved it for.
 * **My own scan screenshots:** `design/refs/scan/`. They're not from Mobbin and don't match the look. Use them only for the scan screens' layout and flow, then restyle to match Mobbin. See the README in that folder.
+* **3D card view references:** `design/refs/card-view/`. They give only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin. See the README in that folder.
 * **My three design calls** (light or dark, accent color, tab names) are in "Open questions".
 * If a screen has no reference yet, search Mobbin through the MCP and show me options before designing it.
 * The old mockups on the Archive page of the whiteboard are out of date. Don't use them.
@@ -267,7 +268,7 @@ At 300 scans a month (10 a day): about $0.30, measured in step 2. Track every ca
 * **Status:** at the end of every step, update the Status section (step done, results, decisions) after I OK it, so any new session on either Mac knows exactly where things stand.
 * One build step per session, in order. One git branch per step (`step1_foundation`, `step2_scanner_test` and so on), merged to main only when its "Done when" is true. If a step goes sideways, throw the branch away.
 * Every database change is a new Supabase migration file in `supabase/migrations`, applied with the Supabase CLI. Never change tables by clicking in the Supabase dashboard. Regenerate the TypeScript types after each migration.
-* **Design:** the look comes from the Mobbin "Sports card app" collection through the Mobbin MCP; `design/refs/scan/` gives only the scan screens' layout.
+* **Design:** the look comes from the Mobbin "Sports card app" collection through the Mobbin MCP; `design/refs/scan/` gives only the scan screens' layout; `design/refs/card-view/` gives only how the 3D card view moves (turning front to edge to back); the look still comes from Mobbin.
 * **Keys** follow "Where keys go". Never ask me to paste a key into chat.
 * `.env` files are never committed; `.env.example` lists the names.
 * **Dev mode:** while building, replay saved Claude API responses instead of calling the live APIs. Only call them live when testing for real, and log every live call in `api_calls`.

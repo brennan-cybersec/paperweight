@@ -12,7 +12,7 @@ import { Icon } from '@/components/ui/icon';
 import { SearchBar } from '@/components/ui/search-bar';
 import { useArtUrls } from '@/lib/card-art';
 import {
-  bestParallel, type CardRead, type Fields, matchCard, type Saved, saveScan, type Side, splitRookie, type Sport,
+  bestParallel, type CardRead, type Fields, matchCard, type Saved, sameParallel, saveScan, type Side, splitRookie, type Sport,
 } from '@/lib/scan';
 import { searchCards } from '@/lib/search';
 import type { Card } from '@/lib/supabase';
@@ -67,7 +67,7 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
   const options = useMemo(() => {
     const cards = match?.cards ?? [];
     const list: Choice[] = cards.map((card) => ({ kind: 'card', card }));
-    const known = cards.some((c) => c.parallel.toLowerCase() === readParallel.parallel.toLowerCase());
+    const known = cards.some((c) => sameParallel(c.parallel, readParallel.parallel)); // same words in any order
     if (!known) list.push({ kind: 'text', value: readParallel.parallel });
     if (!cards.some((c) => c.parallel === 'Base') && readParallel.parallel !== 'Base') list.push({ kind: 'text', value: 'Base' });
     return list;
@@ -75,7 +75,7 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
 
   const parallelText = picked.kind === 'card' ? picked.card.parallel : picked.value;
   const existing = picked.kind === 'card' ? picked.card
-    : match?.cards.find((c) => c.parallel.toLowerCase() === picked.value.trim().toLowerCase()) ?? null;
+    : match?.cards.find((c) => sameParallel(c.parallel, picked.value)) ?? null;
   const isRookie = existing ? existing.is_rookie : rookie;
   const matched = (match?.cards.length ?? 0) > 0;
   const missing = !fields.player.trim() || !fields.year.trim() || !fields.set.trim();

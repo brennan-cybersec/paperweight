@@ -58,6 +58,12 @@ export function printRun(serial: string) {
 export type Fields = { sport: Sport; player: string; year: string; set: string; cardNumber: string };
 
 const simple = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Same parallel, whatever the word order: "Pink Shock Concourse" is "Concourse Pink Shock". */
+export function sameParallel(a: string, b: string) {
+  const words = (x: string) => simple(x).split(' ').filter(Boolean).sort().join(' ');
+  return words(a) === words(b);
+}
 /** "Jusuf Nurkić" = "Jusuf Nurkic", "Patrick Mahomes II" = "Patrick Mahomes", "Derrick Jones Jr." = "Derrick Jones" */
 export const sameName = (a: string, b: string) => {
   const n = (x: string) => simple(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -87,7 +93,7 @@ export async function matchCard(f: Fields) {
 export function bestParallel(read: string, existing: Card[]) {
   if (existing.length === 1) return existing[0];
   const want = simple(splitRookie(read).parallel).replace(/\b1st bowman\b/, '').trim();
-  return existing.find((c) => simple(c.parallel).replace(/\b1st bowman\b/, '').trim() === want)
+  return existing.find((c) => sameParallel(c.parallel.replace(/\b1st bowman\b/i, ''), want))
     ?? existing.find((c) => { const p = simple(c.parallel); return want && (p.includes(want) || want.includes(p)); })
     ?? null;
 }
@@ -152,7 +158,7 @@ export async function saveScan(s: SaveInput): Promise<Saved> {
     if (error?.code === '23505') {
       // already there (same card, same parallel): use that one
       const again = await matchCard(s.fields);
-      const hit = again.cards.find((c) => simple(c.parallel) === simple(row.parallel));
+      const hit = again.cards.find((c) => sameParallel(c.parallel, row.parallel));
       if (!hit) throw error;
       card = hit;
     } else if (error) {
