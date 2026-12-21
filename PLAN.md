@@ -13,7 +13,7 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 Updated by Claude Code at the end of every step, after I OK it.
 
 * **Current step:** 6, Collection with real art
-* **Next step:** 7
+* **Next step:** 8
 * **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
@@ -45,7 +45,7 @@ Updated by Claude Code at the end of every step, after I OK it.
     * Profile holds sign-out and the read-card check.
     * "Create account" was removed from sign-in because new sign-ups are off.
     * The other tabs are placeholders until their steps.
-  * Plan change (Dec 19): step 8 also builds the Watchlist tab (`followed_players`), which no step covered.
+  * Plan change (Dec 19): step 9 (was 8) also builds the Watchlist tab (`followed_players`), which no step covered.
   * Plan change (Dec 19): the once-per-set year check is done by me on the confirm screen, not online.
   * Step 5 (Dec 20):
     * The scan screen takes the front and back with the camera, Haiku reads both, I confirm, and the scan saves to `cards` and `scans` with both photos and confetti.
@@ -55,9 +55,10 @@ Updated by Claude Code at the end of every step, after I OK it.
     * `scripts/scan-report.mjs` scores a live test against `answers.csv`.
     * Live test on my phone: 10 reads, $0.04, Opus once (a Pokémon card). Nurkić was right. Jeremiyah Love was saved as 2025 past the warning; the card was fixed and the confirm step added.
   * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
-  * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 7 and a source that allows storing (The Card API Plus is $19 a month).
+  * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 8 and a source that allows storing (The Card API Plus is $19 a month).
   * Plan change (Dec 20): step 6 adds price by grade on each card's page (the middle sale price of its recent sales per grade, with the number of sales), worked out live from The Card API's sales; eBay's terms don't cover that data. PSA slabs were considered and set aside until near the end of the beta build (see Open questions): PSA's API terms forbid storing its data.
-* **Last updated:** December 20, 2026
+  * Plan change (Dec 21): new step 7, Card photos and 3D view (crop raw cards and slabs, glare fixed from a second real photo, 3D card view). Steps 7 to 10 move to 8 to 11.
+* **Last updated:** December 21, 2026
 
 ---
 
@@ -98,7 +99,7 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * `followed_players`: players I shop. Their cards get added to `cards` as I scan them. Example: Mikel Brown Jr.
 * `my_cards`: cards I own, with grade, price paid and my photo
 * `binders`: groups I make from `my_cards`
-* `price_snapshots`: the weekly price per card and grade (waits for a price source that allows storing; see step 7)
+* `price_snapshots`: the weekly price per card and grade (waits for a price source that allows storing; see step 8)
 * `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
 * `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
@@ -209,20 +210,26 @@ Do not create tables with other names for the same things.
    * **Recent sales** for my card's grade: date, price, grade and where it sold, newest first.
    *Done when:* every card I own is in and its price by grade and recent sales show.
 
-7. **Portfolio dashboard**
+7. **Card photos and 3D view**
+   * **Crop:** find raw cards and slabs by their own shape (a raw card is 2.5 × 3.5 in, a slab is taller), so no fingers or background stay in. If the corners are off, I drag them into place on the confirm screen. Photos are saved at 1200 px on the long side instead of 600, to keep detail for zooming and 3D. That's about 0.5 MB per card for front and back, or about 2,000 cards in the 1 GB free storage.
+   * **Glare:** the camera spots glare (blown-out white areas) and asks me to tilt and take a second photo. The two photos are lined up by the card's corners, and each glare spot is filled from the other photo, so every pixel comes from a real photo of my card. No AI painting. With no glare, one photo is enough.
+   * **3D view:** tapping the card photo opens it full screen as a 3D object made from my front and back photos. I drag to turn it from front to edge to back, it keeps spinning a little after I let go, and a soft shine moves as it turns. A raw card is thin and a slab has a clear plastic edge (see `design/refs/card-view/`). It's built with three.js on expo-gl, a new native module, so it needs a new development build. A card with no back photo shows a plain back.
+   *Done when:* on my phone, a glossy slab shot under a lamp saves with no glare spots and nothing changed on the card; my slab and raw test cards crop to their edges; and I can turn my Dart slab front to edge to back.
+
+8. **Portfolio dashboard**
    Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Price history needs a source that allows storing: The Card API Plus ($19 a month) or another; decide at the start of this step.
    *Done when:* the chart shows real price history.
 
-8. **Listing check**
+9. **Listing check**
    First version: paste an eBay listing link; the Browse API reads it, its title is matched to `cards`, and the value shows next to the current bid. Sharing straight from the eBay app needs an iOS share extension, so it comes after.
    Watchlist: follow players in `followed_players`, and their cards in `cards` show on the Watchlist tab.
    *Done when:* it works on a live auction.
 
-9. **Binders**
+10. **Binders**
    Make binders and sort `my_cards` into them; show set progress where `cards` has the full set.
    *Done when:* my cards are sorted my way.
 
-10. **Pack check**
+11. **Pack check**
     Scan a pack's barcode, compare the store price to eBay asking prices, then see the set's chase cards.
     *Done when:* it works on a real pack in a store.
 
