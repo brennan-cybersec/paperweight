@@ -70,7 +70,7 @@ export function tidyGrade(g: string) {
 export const money = (n: number | null | undefined) =>
   n == null ? '' : `$${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
-// ---------- recent sales (The Card API, live) ----------
+// ---------- sales and price by grade (The Card API, live) ----------
 
 export type Sale = {
   id: string;
@@ -83,25 +83,55 @@ export type Sale = {
   currency: string;
   grade: string | null;
   grader: string | null;
+  grade_label: string; // "Raw", "PSA 10"
   listing_url: string | null;
   thumbnail_url: string | null;
 };
-export type SalesResult = { sales: Sale[]; query: string; grade: string; source: string };
+export type SalesResult = { sales: Sale[]; query: string; source: string };
 
 const sessionSales = new Map<string, { at: number; result: SalesResult }>(); // memory only, this session
-const KEEP_MS = 15 * 60 * 1000;
+const KEEP_MS = 60 * 60 * 1000; // the free plan allows about 20 card lookups a day, so reuse them
 
-export async function recentSales(cardId: string, grade: string, refresh = false): Promise<SalesResult> {
-  const key = `${cardId}|${grade}`;
-  const hit = sessionSales.get(key);
+/** Every grade's recent completed sales for one card, in one lookup. */
+export async function cardSales(cardId: string, refresh = false): Promise<SalesResult> {
+  const hit = sessionSales.get(cardId);
   if (!refresh && hit && Date.now() - hit.at < KEEP_MS) return hit.result;
-  const { data, error } = await supabase.functions.invoke('card-sales', { body: { card_id: cardId, grade } });
+  const { data, error } = await supabase.functions.invoke('card-sales', { body: { card_id: cardId } });
   if (error) {
     // the function's own message ("Recent sales are off ...") is in the response body
     const body = await (error as { context?: Response }).context?.json?.().catch(() => null);
     throw new Error(body?.error ?? error.message);
   }
   const result = data as SalesResult;
-  sessionSales.set(key, { at: Date.now(), result });
+  sessionSales.set(cardId, { at: Date.now(), result });
   return result;
+}
+
+export type GradePrice = {
+  grade: string;
+  sales: Sale[];          // newest first
+  priced: number[];       // prices shown on the sale, sorted low to high
+  typical: number | null; // middle sale price; null when only one or two sales have a price
+};
+
+const GRADER_ORDER = ['PSA', 'BGS', 'SGC', 'CGC'];
+const gradeSort = (a: string, b: string) => {
+  if (a === 'Raw' || b === 'Raw') return a === 'Raw' ? -1 : 1;
+  const [ga, na] = a.split(' '); const [gb, nb] = b.split(' ');
+  const oa = GRADER_ORDER.indexOf(ga); const ob = GRADER_ORDER.indexOf(gb);
+  if (oa !== ob) return (oa < 0 ? 99 : oa) - (ob < 0 ? 99 : ob);
+  return Number(nb) - Number(na);
+};
+
+/** Price by grade, like SportsCardsPro: for each grade, the middle price of its recent sales. */
+export function priceByGrade(sales: Sale[]): GradePrice[] {
+  const by = new Map<string, Sale[]>();
+  for (const s of sales) by.set(s.grade_label, [...(by.get(s.grade_label) ?? []), s]);
+  return [...by.entries()].sort(([a], [b]) => gradeSort(a, b)).map(([grade, list]) => {
+    const priced = list.map((s) => s.price).filter((p): p is number => p != null).sort((x, y) => x - y);
+    const mid = Math.floor(priced.length / 2);
+    const typical = priced.length < 3 ? null
+      : priced.length % 2 ? priced[mid] : Math.round(((priced[mid - 1] + priced[mid]) / 2) * 100) / 100;
+    return { grade, sales: list, priced, typical };
+  });
 }

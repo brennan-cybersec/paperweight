@@ -13,7 +13,7 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 Updated by Claude Code at the end of every step, after I OK it.
 
 * **Current step:** 6, Collection with real art
-* **Next step:** 7
+* **Next step:** 6.5, PSA slabs
 * **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
@@ -56,6 +56,7 @@ Updated by Claude Code at the end of every step, after I OK it.
     * Live test on my phone: 10 reads, $0.04, Opus once (a Pokémon card). Nurkić was right. Jeremiyah Love was saved as 2025 past the warning; the card was fixed and the confirm step added.
   * Plan change (Dec 20): I closed step 5 after a partial phone test (2 of 26 test cards saved) instead of 24 of 26, because the reads looked right to me.
   * Plan change (Dec 20): no median asking price. eBay's API agreement forbids using eBay content to model prices, and eBay's sold data isn't open to new developers. Each card's page shows its recent completed sales live from The Card API's free plan (no storing allowed on free). Step 6 drops the weekly price job; its Done-when is now "every card I own is in and its recent sales show". Price history waits for step 7 and a source that allows storing (The Card API Plus is $19 a month).
+  * Plan change (Dec 20): step 6 adds price by grade on each card's page (typical price of the last 30 days per grade, with the number of sales), worked out live from The Card API's sales; eBay's terms don't cover that data. New step 6.5, PSA slabs: cert lookup on slab scans and PSA population, after step 6 because PSA's API access takes up to 48 hours to approve.
 * **Last updated:** December 20, 2026
 
 ---
@@ -100,7 +101,7 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
 * `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
-* **Value**: the card's recent completed sales for its grade (raw, PSA 10 and so on), shown live from The Card API, newest first. No median or estimate. The free plan allows no storing, so nothing is saved.
+* **Value**: price by grade, the typical price (middle sale of the last 30 days) for each grade (raw, PSA 10 and so on), with how many sales it's based on, plus the recent completed sales themselves. All live from The Card API; the free plan allows no storing, so nothing is saved.
 
 Do not create tables with other names for the same things.
 
@@ -201,8 +202,14 @@ Do not create tables with other names for the same things.
    *Done when:* 24 of my 26 test cards (90%) match on the first try.
 
 6. **Collection with real art**
-   Save each scan to `my_cards` with my photo, grade and price paid. Each card's page shows its recent completed sales for its grade, live from The Card API (free plan): date, price, grade and where it sold, newest first, no median, nothing stored, kept visually separate from my own info.
-   *Done when:* every card I own is in and its recent sales show.
+   Save each scan to `my_cards` with my photo, grade and price paid. Each card's page shows, live from The Card API (free plan), kept visually separate from my own info and never stored:
+   * **Price by grade** (like SportsCardsPro): Raw, PSA 9, PSA 10 and so on, each with a typical price (the middle sale of the last 30 days) and how many sales it's based on. A grade with one or two sales shows those sales instead. Tapping a grade shows its sales.
+   * **Recent sales** for my card's grade: date, price, grade and where it sold, newest first.
+   *Done when:* every card I own is in and its price by grade and recent sales show.
+
+6.5. **PSA slabs**
+   PSA's API (developer.collectors.com, free, about 100 calls a day; access reviewed within 48 hours). Haiku reads the cert number off a slab's label, PSA confirms the card and grade, and the grade fills in. Each card's page shows PSA population by grade; PSA's card ID (`psa_spec_id`) is saved on `cards`, so every copy of that card gets it. Its End User Agreement is checked first.
+   *Done when:* scanning one of my slabs fills in the card and grade from PSA, and its population shows.
 
 7. **Portfolio dashboard**
    Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Price history needs a source that allows storing: The Card API Plus ($19 a month) or another; decide at the start of this step.

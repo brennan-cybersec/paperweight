@@ -1,22 +1,19 @@
 // Step 6: a card from the card database (opened from Home or search). Shows the copies I own,
-// recent completed sales for a grade I pick, and "Add to collection".
+// its price by grade and recent completed sales, and "Add to collection".
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { RecentSales } from '@/components/collection/recent-sales';
+import { CardMarket } from '@/components/collection/card-market';
 import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
 import { cardLine } from '@/components/ui/card-row';
-import { ChipRow } from '@/components/ui/chip';
 import { Icon } from '@/components/ui/icon';
 import { useArtUrls } from '@/lib/card-art';
 import { getCard, money, type MyCard, myCopies } from '@/lib/collection';
 import type { Card } from '@/lib/supabase';
 import { color, radius, space, type } from '@/theme';
-
-const SALE_GRADES = ['Raw', 'PSA 10', 'PSA 9', 'BGS 9.5'];
 
 export default function CardScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -25,7 +22,6 @@ export default function CardScreen() {
   const [card, setCard] = useState<Card | null>(null);
   const [copies, setCopies] = useState<MyCard[]>([]);
   const [error, setError] = useState('');
-  const [grade, setGrade] = useState<string | null>(null); // null: my first copy's grade, else Raw
 
   useFocusEffect(useCallback(() => {
     let live = true;
@@ -36,8 +32,6 @@ export default function CardScreen() {
   }, [id]));
 
   const art = useArtUrls([card?.art_path, ...copies.map((m) => m.photo_front_path)]);
-  const shownGrade = grade ?? copies[0]?.grade ?? 'Raw';
-  const gradeOptions = [...new Set([...copies.map((m) => m.grade), ...SALE_GRADES])].map((g) => ({ value: g, label: g }));
 
   return (
     <View style={s.screen}>
@@ -82,10 +76,7 @@ export default function CardScreen() {
             </View>
           )}
 
-          <View style={{ gap: space.sm }}>
-            <ChipRow options={gradeOptions} value={shownGrade} onChange={setGrade} />
-            <RecentSales cardId={card.id} grade={shownGrade} />
-          </View>
+          <CardMarket cardId={card.id} myGrade={copies[0]?.grade} />
 
           <Button title={copies.length ? 'Add another copy' : 'Add to collection'}
             onPress={() => router.push({ pathname: '/add-card', params: { cardId: card.id } })} />

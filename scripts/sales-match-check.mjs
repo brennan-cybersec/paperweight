@@ -4,12 +4,12 @@
 // Nothing is saved (The Card API's free plan allows no stored copies).
 //
 // Usage: node scripts/sales-match-check.mjs [grade] [player ...]
-//   grade defaults to Raw. Reads CARD_API_KEY from supabase/functions/.env and the card list from
+//   grade defaults to Raw; Graded prints price by grade for graded sales (the app also does a Raw lookup). Reads CARD_API_KEY from supabase/functions/.env and the card list from
 //   Supabase through the CLI. Uses up to 15 sales rows a card from the free plan's 2,000 a day.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-import { keepSale, searchParams } from '../supabase/functions/card-sales/query.ts';
+import { gradeLabel, keepSale, searchParams } from '../supabase/functions/card-sales/query.ts';
 
 const [grade = 'Raw', ...players] = process.argv.slice(2);
 const env = readFileSync(new URL('../supabase/functions/.env', import.meta.url), 'utf8');
@@ -25,7 +25,7 @@ if (players.length) cards = cards.filter((c) => players.some((p) => c.player.toL
 
 let found = 0;
 for (const c of cards) {
-  const params = searchParams(c, grade, 15);
+  const params = searchParams(c, grade, /^(any|graded)$/i.test(grade) ? 50 : 15);
   const res = await fetch(`https://www.thecardapi.com/api/v1/market/sales?${params}`, { headers: { 'x-market-api-key': key } });
   const body = await res.json().catch(() => ({}));
   const all = body.data ?? [];
@@ -34,7 +34,18 @@ for (const c of cards) {
   if (sales.length) found++;
   console.log(`\n${c.player} · ${c.year} ${c.set_name} #${c.card_number} · ${c.parallel}${c.print_run ? ` /${c.print_run}` : ''}`);
   console.log(`  search: ${params.get('q')}${c.print_run ? ` (print run ${c.print_run})` : ''}  →  ${res.ok ? `${total} found, ${sales.length} of the first ${all.length} kept` : `HTTP ${res.status} ${body.detail ?? body.error ?? ''}`}`);
-  for (const s of sales.slice(0, 3)) console.log(`    ${s.sale_date}  ${s.price == null ? 'hidden' : `$${s.price}`}  ${s.title}`);
+  if (/^(any|graded)$/i.test(grade)) {
+    const by = new Map();
+    for (const s of sales) { const g = gradeLabel(s); if (g) by.set(g, [...(by.get(g) ?? []), s]); }
+    for (const [g, list] of by) {
+      const p = list.map((s) => s.price).filter((x) => x != null).sort((a, b) => a - b);
+      const m = Math.floor(p.length / 2);
+      const typical = p.length < 3 ? null : p.length % 2 ? p[m] : (p[m - 1] + p[m]) / 2;
+      console.log(`    ${g.padEnd(8)} ${typical != null ? `typical $${typical}` : `prices ${p.map((x) => `$${x}`).join(', ') || '—'}`}  (${list.length} sales)`);
+    }
+  } else {
+    for (const s of sales.slice(0, 3)) console.log(`    ${s.sale_date}  ${s.price == null ? 'hidden' : `$${s.price}`}  ${s.title}`);
+  }
   await new Promise((r) => setTimeout(r, 600));
 }
 console.log(`\n${found} of ${cards.length} cards have ${grade} sales in the last 30 days.`);

@@ -1,12 +1,12 @@
-// Step 6: one card I own. My photos (front and back), grade, price paid, then its recent
-// completed sales for that grade in their own box. Laid out like the eBay item details page
+// Step 6: one card I own. My photos (front and back), grade, price paid, then its price by
+// grade and recent completed sales in their own box. Laid out like the eBay item details page
 // in my Mobbin collection ("portfolio version of individual card statistics").
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { RecentSales } from '@/components/collection/recent-sales';
+import { CardMarket } from '@/components/collection/card-market';
 import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
 import { cardLine } from '@/components/ui/card-row';
@@ -101,7 +101,7 @@ export default function MyCardScreen() {
           </View>
           {!!mine.notes && <Text style={type.callout}>{mine.notes}</Text>}
 
-          <RecentSales cardId={mine.card_id} grade={mine.grade} />
+          <CardMarket cardId={mine.card_id} myGrade={mine.grade} />
 
           <Button title="Remove from collection" kind="secondary" onPress={remove} busy={removing} />
         </ScrollView>

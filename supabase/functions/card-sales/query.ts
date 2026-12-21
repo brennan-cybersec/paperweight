@@ -50,10 +50,14 @@ export function query(c: CardForQuery, grade = 'Raw') {
 }
 
 const isRaw = (grade: string) => !grade.trim() || /^raw$/i.test(grade.trim());
+const isAny = (grade: string) => /^any$/i.test(grade.trim()); // every grade in one lookup (price by grade)
+const isGraded = (grade: string) => /^graded$/i.test(grade.trim()); // every graded sale
 
 /** "Raw" → ungraded; "PSA 10" → grader PSA, grade 10. */
 export function gradeFilter(grade: string): Record<string, string> {
   const g = grade.trim();
+  if (isAny(g)) return {};
+  if (isGraded(g)) return { graded: 'true' };
   if (isRaw(g)) return { graded: 'false' };
   const m = g.match(/^([A-Za-z]+)\s*([\d.]+)/);
   return m ? { grader: m[1].toUpperCase(), grade: m[2] } : { graded: 'true' };
@@ -72,4 +76,14 @@ export function keepSale(c: CardForQuery, sale: { title: string; print_run?: num
   if (!/^base\b/i.test(c.parallel.trim())) return true;
   if (sale.print_run) return false;
   return !/(^|[\s#])(\d{1,3})?\s?\/\s?\d{1,4}\b/.test(sale.title); // "/75", "#/50", "16/25"; not "2026/27"
+}
+
+const SLAB_TITLE = /\b(psa|bgs|sgc|cgc|beckett|graded|gem\s*mt|gem\s*mint)\b/i;
+
+/** The grade a sale counts toward: "PSA 10", "BGS 9.5", or "Raw" for an ungraded card.
+ *  A sale with no grade but slab words in its title is left out (null): its grade is unknown. */
+export function gradeLabel(sale: { title: string; grader?: string | null; grade?: string | null }) {
+  if (sale.grader && sale.grade) return `${sale.grader.toUpperCase()} ${sale.grade}`;
+  if (sale.grader || sale.grade || SLAB_TITLE.test(sale.title)) return null;
+  return 'Raw';
 }
