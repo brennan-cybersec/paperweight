@@ -67,7 +67,8 @@ Updated by Claude Code at the end of every step, after I OK it.
     * `read-card` is back on replay mode. The live window had 7 reads for $0.007.
   * Plan change (Dec 21): new step 7, Card photos and 3D view (crop raw cards and slabs, glare fixed from a second real photo, 3D card view). Steps 7 to 10 move to 8 to 11.
   * Plan change (Dec 21): step 7's 3D view is built from the app's own views instead of three.js on expo-gl, and the glare fill only happens when the two photos match around the glare.
-* **Last updated:** December 21, 2026
+  * Plan change (Dec 22): step 7's 3D card turns in place at the top of the card page instead of opening full screen.
+* **Last updated:** December 22, 2026
 
 ---
 
@@ -222,7 +223,7 @@ Do not create tables with other names for the same things.
 7. **Card photos and 3D view**
    * **Crop:** find raw cards and slabs by their own shape (a raw card is 2.5 × 3.5 in, a slab is taller), so no fingers or background stay in. If the corners are off, I drag them into place on the confirm screen. Photos are saved at 1200 px on the long side instead of 600, to keep detail for zooming and 3D. That's about 0.5 MB per card for front and back, or about 2,000 cards in the 1 GB free storage.
    * **Glare:** the camera spots glare (blown-out white areas) and asks me to tilt and take a second photo. The two photos are lined up by the card's corners, and each glare spot is filled from the other photo, only if the two photos match around the glare; if they don't, nothing is filled and I'm asked to snap again or use the photo as is. Every pixel comes from a real photo of my card. No AI painting. With no glare, one photo is enough.
-   * **3D view:** tapping the card photo opens it full screen as a 3D object made from my front and back photos. I drag to turn it from front to edge to back, it keeps spinning a little after I let go, and a soft shine moves as it turns. A raw card is thin and a slab has a clear plastic edge (see `design/refs/card-view/`). It's built from the app's own views turned in 3D (three.js on expo-gl was tried and showed nothing on iOS). A card with no back photo shows a plain back.
+   * **3D view:** the card photo at the top of the card page is a 3D object made from my front and back photos, and I drag across it to turn it in place, from front to edge to back; it keeps spinning a little after I let go, and a soft shine moves as it turns. A raw card is thin and a slab has a clear plastic edge (see `design/refs/card-view/`). It's built from the app's own views turned in 3D (three.js on expo-gl was tried and showed nothing on iOS). A card with no back photo shows a plain back.
    *Done when:* on my phone, a glossy slab shot under a lamp saves with no glare spots and nothing changed on the card; my slab and raw test cards crop to their edges; and I can turn my Dart slab front to edge to back.
 
 8. **Portfolio dashboard**
