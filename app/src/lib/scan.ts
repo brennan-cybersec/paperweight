@@ -3,6 +3,7 @@
 // is marked confirmed. Photos go to card-art/scans/<my user id>/.
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
+import type { CroppedCard } from '../../modules/card-crop';
 import { type Card, supabase } from './supabase';
 
 export type Sport = 'basketball' | 'football';
@@ -22,8 +23,12 @@ export type CardRead = {
 
 export type ReadResult = { read: CardRead; scanId: string | null; model: string; replay: boolean; costUsd: number };
 
-/** One side of the card after cropping on the phone. */
-export type Side = { artUri: string; artBase64: string; readBase64: string; found: boolean; replayNumber?: string };
+/** One side of the card after cropping on the phone (see modules/card-crop). */
+export type Side = CroppedCard & {
+  photoUri: string;       // the photo it was cropped from, kept until saved (to adjust corners)
+  secondUri?: string;     // a second photo whose pixels filled the glare
+  replayNumber?: string;
+};
 
 async function functionError(e: unknown) {
   if (e instanceof FunctionsHttpError) {

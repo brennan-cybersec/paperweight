@@ -1,10 +1,13 @@
-// Step 6: a card from the card database (opened from Home or search). Shows the copies I own,
+// Step 6: a card from the card database (opened from Home or search). The card in 3D at the top
+// (step 7: my own copy's photos when I have one, a slab if it's graded), the copies I own,
 // its price by grade and recent completed sales, and "Add to collection".
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Card3D } from '@/components/card-3d';
 import { CardMarket } from '@/components/collection/card-market';
 import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
@@ -18,7 +21,7 @@ import { color, radius, space, type } from '@/theme';
 export default function CardScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [card, setCard] = useState<Card | null>(null);
   const [copies, setCopies] = useState<MyCard[]>([]);
   const [error, setError] = useState('');
@@ -32,6 +35,7 @@ export default function CardScreen() {
   }, [id]));
 
   const art = useArtUrls([card?.art_path, ...copies.map((m) => m.photo_front_path)]);
+  const mine = copies.find((m) => m.photo_front_path);
 
   return (
     <View style={s.screen}>
@@ -47,9 +51,8 @@ export default function CardScreen() {
         error ? <Text style={[s.error, { padding: space.lg }]}>{error}</Text> : <ActivityIndicator style={{ marginTop: space.xl }} />
       ) : (
         <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + space.xl }]}>
-          <View style={{ alignItems: 'center' }}>
-            <CardArt uri={art(card.art_path)} path={card.art_path} width={width * 0.5} />
-          </View>
+          <Card3D front={mine?.photo_front_path ?? card.art_path} back={mine?.photo_back_path}
+            slab={!!mine && mine.grade !== 'Raw'} height={Math.min(width * 1.05, height * 0.46)} />
           <View style={{ gap: 2 }}>
             <View style={s.nameRow}>
               <Text style={type.title}>{card.player}</Text>

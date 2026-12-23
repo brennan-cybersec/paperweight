@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { type Corners, cropCard, mergeGlare } from '../../../modules/card-crop';
+import { CornerEditor } from '@/components/scan/corner-editor';
 import { Button } from '@/components/ui/button';
 import { CardRow } from '@/components/ui/card-row';
 import { Chip } from '@/components/ui/chip';
@@ -20,7 +22,7 @@ import { CARD_RATIO, color, radius, space, type } from '@/theme';
 
 type Choice = { kind: 'card'; card: Card } | { kind: 'text'; value: string };
 
-export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetake }: {
+export function ConfirmCard({ read, sport, scanId, front: frontIn, back: backIn, onSaved, onRetake }: {
   read: CardRead;
   sport: Sport;
   scanId: string | null;
@@ -31,6 +33,30 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
 }) {
   const insets = useSafeAreaInsets();
   const readParallel = splitRookie(read.parallel);
+
+  // the two photos, cropped again if I adjust their corners
+  const [front, setFront] = useState(frontIn);
+  const [back, setBack] = useState(backIn);
+  const [adjusting, setAdjusting] = useState<'front' | 'back' | null>(null);
+  const [recropping, setRecropping] = useState(false);
+  const editing = adjusting === 'front' ? front : adjusting === 'back' ? back : null;
+
+  async function recrop(corners: Corners) {
+    if (!editing || !adjusting) return;
+    setRecropping(true);
+    try {
+      const next = editing.secondUri
+        ? await mergeGlare(editing.photoUri, editing.secondUri, corners)
+        : await cropCard(editing.photoUri, corners);
+      const side: Side = { ...editing, ...next };
+      if (adjusting === 'front') setFront(side); else setBack(side);
+      setAdjusting(null);
+    } catch (e) {
+      Alert.alert("Couldn't crop it again", e instanceof Error ? e.message : String(e));
+    } finally {
+      setRecropping(false);
+    }
+  }
 
   const [fields, setFields] = useState<Fields>({
     sport, player: read.player, year: read.year, set: read.set, cardNumber: read.card_number,
@@ -142,11 +168,22 @@ export function ConfirmCard({ read, sport, scanId, front, back, onSaved, onRetak
 
       <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <View style={s.photos}>
-          {[front, back].map((side, i) => (
-            <Image key={i} source={{ uri: side.artUri }} style={s.photo} contentFit="contain"
-              accessibilityLabel={i === 0 ? 'Front photo' : 'Back photo'} />
+          {([['front', front], ['back', back]] as const).map(([name, side]) => (
+            <View key={name} style={{ alignItems: 'center', gap: space.xs }}>
+              <Image source={{ uri: side.artUri }} style={s.photo} contentFit="contain"
+                accessibilityLabel={name === 'front' ? 'Front photo' : 'Back photo'} />
+              <Pressable onPress={() => setAdjusting(name)} hitSlop={8} accessibilityRole="button"
+                accessibilityLabel={`Adjust the ${name} corners`}>
+                <Text style={s.adjust}>Adjust corners</Text>
+              </Pressable>
+            </View>
           ))}
         </View>
+        {editing && (
+          <CornerEditor visible label={adjusting!} photoUri={editing.photoUri} photoWidth={editing.photoWidth}
+            photoHeight={editing.photoHeight} corners={editing.corners} busy={recropping}
+            onDone={recrop} onCancel={() => setAdjusting(null)} />
+        )}
 
         <View style={s.notes}>
           {!match && !matchError ? <ActivityIndicator /> : (
@@ -254,4 +291,5 @@ const s = StyleSheet.create({
   searchLink: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.md, marginTop: space.sm },
   footer: { paddingHorizontal: space.lg, paddingTop: space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, gap: space.sm, backgroundColor: color.bg },
   error: { color: color.danger, fontSize: 14 },
+  adjust: { fontSize: 13, fontWeight: '700', color: color.text, textDecorationLine: 'underline' },
 });

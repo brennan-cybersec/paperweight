@@ -1,6 +1,7 @@
 // Step 5: the scan screen, laid out like design/refs/scan/ and restyled to match the app.
 // Snap the front, then the back (or pick photos from the library). Each photo is cropped to
 // the card on the phone, then Haiku reads both sides in one call. Then I confirm and save.
+// Step 7: a photo with glare asks for one more at a slight tilt; the glare is filled from it.
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
@@ -11,7 +12,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { cropCard } from '../../modules/card-crop';
+import { type CroppedCard, cropCard, mergeGlare } from '../../modules/card-crop';
 import { Confetti } from '@/components/scan/confetti';
 import { ConfirmCard } from '@/components/scan/confirm-card';
 import { Button } from '@/components/ui/button';
@@ -38,46 +39,83 @@ export default function ScanCardScreen() {
   const [result, setResult] = useState<ReadResult | null>(null);
   const [error, setError] = useState('');
   const [savedScan, setSavedScan] = useState<(Saved & { serial: string }) | null>(null);
+  // a photo with glare, waiting for a second photo to fill it from
+  const [glare, setGlare] = useState<{ first: CroppedCard; firstUri: string } | null>(null);
+  const [notice, setNotice] = useState('');
   const saved = savedScan?.card ?? null;
   const savedArt = useArtUrls([saved?.art_path]);
 
   function restart() {
-    setFront(null); setBack(null); setResult(null); setError(''); setSavedScan(null); setStage('front');
+    setFront(null); setBack(null); setResult(null); setError(''); setSavedScan(null); setGlare(null); setNotice(''); setStage('front');
   }
 
-  // a photo of the current side: crop it to the card, then move on
+  // a photo of the current side: crop it to the card (and fill any glare), then move on
   async function takeSide(uri: string, fileName?: string | null) {
     setBusy(true);
     setError('');
+    setNotice('');
     try {
+      if (glare) {
+        // the second photo: fill the first one's glare from it
+        const merged = await mergeGlare(glare.firstUri, uri, glare.first.corners);
+        if (__DEV__) console.log(`glare: ${merged.detail}`);
+        if (merged.linedUp === false) {
+          // filling would have pasted the wrong part of the card: keep waiting for a better second photo
+          setNotice("Those two photos didn't line up. Snap it again from about the same spot, or use it as is.");
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+          return;
+        }
+        setGlare(null);
+        if (merged.hasGlare) setNotice('Some glare was in both photos, so a little is left.');
+        await accept({ ...merged, photoUri: glare.firstUri, secondUri: uri });
+        return;
+      }
       const crop = await cropCard(uri);
-      if (__DEV__) console.log(`card crop: ${crop.found ? 'card found' : 'no card, middle of photo'} (${crop.detail})`);
+      if (__DEV__) console.log(`card crop: ${crop.found ? `${crop.kind} found` : 'no card, middle of photo'}, glare ${(crop.glare * 100).toFixed(2)}% (${crop.detail})`);
       // dev mode: a test photo from the library (card07.jpg) replays its saved answer
       const replayNumber = fileName?.match(/^card(\d{2})(?:_back)?\.jpe?g$/i)?.[1];
-      const side: Side = { ...crop, replayNumber };
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      if (stage === 'front') {
-        setFront(side);
-        setStage('back');
-      } else if (stage === 'back' && front) {
-        setBack(side);
-        setStage('reading');
-        try {
-          const r = await readCard(front, side);
-          setResult(r);
-          setStage('result');
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        } catch (e) {
-          setError(e instanceof Error ? e.message : String(e));
-          setStage('back');
-          setBack(null);
-        }
+      if (crop.hasGlare && !replayNumber) {
+        setGlare({ first: crop, firstUri: uri });
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        return;
       }
+      await accept({ ...crop, photoUri: uri, replayNumber });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
+  }
+
+  // a finished side: on to the back, or read both
+  async function accept(side: Side) {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    if (stage === 'front') {
+      setFront(side);
+      setStage('back');
+    } else if (stage === 'back' && front) {
+      setBack(side);
+      setStage('reading');
+      try {
+        const r = await readCard(front, side);
+        setResult(r);
+        setStage('result');
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+        setStage('back');
+        setBack(null);
+      }
+    }
+  }
+
+  async function useWithGlare() {
+    if (!glare) return;
+    const g = glare;
+    setGlare(null);
+    setNotice('');
+    setBusy(true);
+    try { await accept({ ...g.first, photoUri: g.firstUri }); } finally { setBusy(false); }
   }
 
   async function snap() {
@@ -134,7 +172,9 @@ export default function ScanCardScreen() {
 
   const frameW = width * 0.64; // leaves room for the camera options on the right
   const side = stage === 'front' ? 'front' : 'back';
-  const hint = busy ? 'Finding the card…'
+  const hint = busy ? (glare ? 'Filling the glare…' : 'Finding the card…')
+    : glare ? notice || 'Glare on the card. Tilt it a little and snap it again.'
+    : notice ? notice
     : stage === 'front' ? 'Snap the front of your card'
     : stage === 'back' ? 'Now flip it and snap the back'
     : stage === 'reading' ? 'Reading your card…'
@@ -209,7 +249,11 @@ export default function ScanCardScreen() {
                 {error ? <Text style={s.error} numberOfLines={3}>{error}</Text>
                   : <Text style={type.callout}>{hint}</Text>}
               </View>
-              {(busy || stage === 'reading') && <ActivityIndicator />}
+              {(busy || stage === 'reading') ? <ActivityIndicator /> : glare && (
+                <Pressable onPress={useWithGlare} style={s.useAsIs} accessibilityRole="button">
+                  <Text style={s.useAsIsText}>Use as is</Text>
+                </Pressable>
+              )}
             </View>
           )}
         </View>
@@ -284,6 +328,8 @@ const s = StyleSheet.create({
   slotActive: { borderWidth: 2, borderColor: color.ink },
   slotText: { fontSize: 10, fontWeight: '700', color: color.textMuted },
   error: { color: color.danger, fontSize: 14 },
+  useAsIs: { backgroundColor: color.tile, borderRadius: radius.pill, paddingHorizontal: 12, height: 32, justifyContent: 'center' },
+  useAsIsText: { fontSize: 13, fontWeight: '700', color: color.text },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.md },
   round: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   roundLight: { backgroundColor: '#FFFFFF' },
