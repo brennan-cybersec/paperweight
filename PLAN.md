@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 7, Card photos and 3D view
-* **Next step:** 8
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art
+* **Current step:** 8, Portfolio dashboard
+* **Next step:** 9
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art, 7 Card photos and 3D view
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -68,6 +68,7 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Plan change (Dec 21): new step 7, Card photos and 3D view (crop raw cards and slabs, glare fixed from a second real photo, 3D card view). Steps 7 to 10 move to 8 to 11.
   * Plan change (Dec 21): step 7's 3D view is built from the app's own views instead of three.js on expo-gl, and the glare fill only happens when the two photos match around the glare.
   * Plan change (Dec 22): step 7's 3D card turns in place at the top of the card page instead of opening full screen.
+  * Step 7 (Dec 22): Glare, crop and the 3D card passed on my phone. Glare is only filled when both photos match around it. The 3D card turns in place on My card and the card page.
 * **Last updated:** December 22, 2026
 
 ---
