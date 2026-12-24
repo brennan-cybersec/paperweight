@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 8, Portfolio dashboard
-* **Next step:** 9
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art, 7 Card photos and 3D view
+* **Current step:** 9, Listing check
+* **Next step:** 10
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art, 7 Card photos and 3D view, 8 Portfolio dashboard
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -69,7 +69,10 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Plan change (Dec 21): step 7's 3D view is built from the app's own views instead of three.js on expo-gl, and the glare fill only happens when the two photos match around the glare.
   * Plan change (Dec 22): step 7's 3D card turns in place at the top of the card page instead of opening full screen.
   * Step 7 (Dec 22): Glare, crop and the 3D card passed on my phone. Glare is only filled when both photos match around it. The 3D card turns in place on My card and the card page.
-* **Last updated:** December 22, 2026
+  * Step 8 (Dec 24): The Collection tab shows total value, gain, a weekly chart and top movers. A weekly price is the middle sale of the last 90 days, with at least 3 sales. `price-snapshots` saves it every Sunday and when I open the tab; individual sales are never stored. Phone check passed with 4 cards, 3 of them priced.
+  * Plan change (Dec 24): prices come from The Card API's Builder trial, which ends about Jan 3. Then it's Plus ($19 a month) or values typed in by hand; the free plan can't store prices.
+  * Plan change (Dec 24): no good buy verdict in step 9, because eBay's terms forbid using its content to suggest prices.
+* **Last updated:** December 24, 2026
 
 ---
 
@@ -110,7 +113,7 @@ Answer these before the step that needs them. Suggested answers are in brackets.
 * `followed_players`: players I shop. Their cards get added to `cards` as I scan them. Example: Mikel Brown Jr.
 * `my_cards`: cards I own, with grade, price paid and my photo
 * `binders`: groups I make from `my_cards`
-* `price_snapshots`: the weekly price per card and grade (waits for a price source that allows storing; see step 8)
+* `price_snapshots`: the weekly typical sale price per card and grade
 * `scans`: each scan, which model read it (Haiku, or Opus when Haiku was highly unsure) and the result
 * `api_calls`: every paid API call (Claude API), with its tokens and cost, to stay inside the budget
 * **Collection**: all of `my_cards`
@@ -147,7 +150,7 @@ Do not create tables with other names for the same things.
 1. **Paste the eBay link** into the app. This is the first version; sharing straight from the eBay app comes later, because it needs an iOS share extension.
 2. **Browse API `getItem`**: title, photos, current bid
 3. **Match the title** against my card database
-4. **Value next to the bid**: the value and a good buy verdict
+4. **Value and bid in separate boxes**: no verdict; I judge
 
 ## Pack check
 
@@ -228,11 +231,11 @@ Do not create tables with other names for the same things.
    *Done when:* on my phone, a glossy slab shot under a lamp saves with no glare spots and nothing changed on the card; my slab and raw test cards crop to their edges; and I can turn my Dart slab front to edge to back.
 
 8. **Portfolio dashboard**
-   Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Price history needs a source that allows storing: The Card API Plus ($19 a month) or another; decide at the start of this step.
+   Total value, gain and top movers from `my_cards`, charted from `price_snapshots`. Weekly prices come from The Card API, which allows storing on a paid plan or the trial.
    *Done when:* the chart shows real price history.
 
 9. **Listing check**
-   First version: paste an eBay listing link; the Browse API reads it, its title is matched to `cards`, and the value shows next to the current bid. Sharing straight from the eBay app needs an iOS share extension, so it comes after.
+   First version: paste an eBay listing link; the Browse API reads it, its title is matched to `cards`, and the value shows in its own box, apart from the current bid, with no verdict. Sharing straight from the eBay app needs an iOS share extension, so it comes after.
    Watchlist: follow players in `followed_players`, and their cards in `cards` show on the Watchlist tab.
    *Done when:* it works on a live auction.
 
@@ -263,9 +266,9 @@ Do not create tables with other names for the same things.
 | Claude API scans (Haiku, Opus when Haiku is highly unsure) | under $1 |
 | Apple Developer ($99 a year) | $0 for now (free Apple ID); about $8.25 later |
 | Supabase free plan | $0 |
-| The Card API (completed sales, free plan) | $0 (Plus is $19 if price history is wanted) |
+| The Card API (completed sales) | $0 during the trial, then $19 for Plus to keep price history |
 | eBay Browse API | $0 |
-| **Total** | **about $1 now, about $10 with Apple Developer** |
+| **Total** | **about $1 now, about $20 with Plus, about $28 with Plus and Apple Developer** |
 
 SportsCardsPro's API (sold prices) is $49 a month, so it's out for now. A monthly limit in the Claude Console (for example $5) means scanning can never go over.
 
