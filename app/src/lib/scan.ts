@@ -4,6 +4,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import type { CroppedCard } from '../../modules/card-crop';
+import { type Hit, hitFromNumber, joinHit, splitHit } from './hit';
 import { type Card, supabase } from './supabase';
 
 export type Sport = 'basketball' | 'football';
@@ -93,6 +94,20 @@ export async function matchCard(f: Fields) {
   const cards = data.filter((c) => sameName(c.player, f.player) && sameNumber(c.card_number, f.cardNumber));
   return { cards, newSet: data.length === 0 };
 }
+
+/** Signed, patch, relic or plain: what was read, else what the card number suggests ("A-MBJ"), else
+ *  what the cards I already have with this number are. Only a first guess: I confirm it. */
+export function guessHit(parallel: string, cardNumber: string, existing: Card[]): { hit: Hit | null; fromNumber: boolean } {
+  const read = splitHit(parallel).hit;
+  if (read) return { hit: read, fromNumber: false };
+  const kinds = new Set(existing.map((c) => splitHit(c.parallel).hit));
+  if (kinds.size === 1) return { hit: [...kinds][0], fromNumber: false };
+  const hit = hitFromNumber(cardNumber);
+  return { hit, fromNumber: hit != null };
+}
+
+/** The parallel to save: the color or name, plus the kind of hit. Words I typed myself win. */
+export const withHit = (parallel: string, hit: Hit | null) => joinHit(parallel, splitHit(parallel).hit ?? hit);
 
 /** Of the parallels already in `cards`, the one that best fits what was read (or none). */
 export function bestParallel(read: string, existing: Card[]) {

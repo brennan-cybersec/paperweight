@@ -5,7 +5,9 @@ import { Alert, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, 
 
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { addCard, type Fields, matchCard } from '@/lib/scan';
+import { HitChips } from '@/components/ui/hit-chips';
+import { type Hit, hitFromNumber, splitHit } from '@/lib/hit';
+import { addCard, type Fields, matchCard, withHit } from '@/lib/scan';
 import type { Card } from '@/lib/supabase';
 import { color, radius, space, type } from '@/theme';
 
@@ -20,6 +22,8 @@ export function NewCard({ visible, onSaved, onCancel }: { visible: boolean; onSa
 function Form({ onSaved, onCancel }: { onSaved: (c: Card) => void; onCancel: () => void }) {
   const [f, setF] = useState<Fields>({ sport: 'basketball', player: '', year: '', set: '', cardNumber: '' });
   const [parallel, setParallel] = useState('');
+  const [hitPick, setHitPick] = useState<Hit | null | undefined>(undefined); // guessed until I pick
+  const hit = splitHit(parallel).hit ?? (hitPick === undefined ? hitFromNumber(f.cardNumber) : hitPick);
   const [run, setRun] = useState('');
   const [rookie, setRookie] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -35,7 +39,7 @@ function Form({ onSaved, onCancel }: { onSaved: (c: Card) => void; onCancel: () 
     setError('');
     const store = async () => {
       try {
-        onSaved(await addCard(f, { parallel, printRun: copies ? Number(copies) : null, rookie, artPath: null }));
+        onSaved(await addCard(f, { parallel: withHit(parallel, hit), printRun: copies ? Number(copies) : null, rookie, artPath: null }));
       } catch (e) {
         setError(e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e));
         setSaving(false);
@@ -76,6 +80,8 @@ function Form({ onSaved, onCancel }: { onSaved: (c: Card) => void; onCancel: () 
           <Field label="Parallel" value={parallel} onChangeText={setParallel} placeholder="Base" autoCapitalize="words" />
           <Field label="Numbered to" value={run} onChangeText={setRun} placeholder="50, if numbered" keyboardType="numbers-and-punctuation" />
         </View>
+        <Text style={s.label}>Autograph or patch?</Text>
+        <HitChips value={hit} onChange={setHitPick} />
         <View style={[s.chips, { marginTop: space.lg }]}>
           <Chip label="Rookie (RC)" selected={rookie} onPress={() => setRookie((r) => !r)} />
         </View>

@@ -1,6 +1,7 @@
 // Reading an eBay link and matching the listing to `cards`. No network or database here, so
 // scripts/listing-check.mjs can test it.
-import { type CardForQuery, NOT_ONE_CARD, PARALLEL_WORDS, parallelWords, simple } from '../card-sales/query.ts';
+import { type Hit, splitHit } from '../card-sales/hit.ts';
+import { sameHit, titleHit, type CardForQuery, NOT_ONE_CARD, PARALLEL_WORDS, parallelWords, simple } from '../card-sales/query.ts';
 
 const EBAY_HOST = /^([a-z0-9-]+\.)*ebay\.(com|us|to|ca|co\.uk|com\.au|de|fr|it|es)$/;
 export const isEbayHost = (host: string) => EBAY_HOST.test(host.toLowerCase());
@@ -73,6 +74,13 @@ function printRun(title: string) {
   return m ? Number(m[1]) : null;
 }
 
+/** Signed, patch or plain, from the title and eBay's item specifics. */
+function listingHit(item: EbayItem, setName: string) {
+  const signed = /^yes$/i.test(aspect(item, 'autographed')) ? ' autograph' : '';
+  return titleHit(`${item.title} ${aspect(item, 'parallel/variety')} ${aspect(item, 'features')}${signed}`, setName);
+}
+const HIT_IS: Record<Hit, string> = { auto: 'this is an autograph', 'patch auto': 'this is a patch autograph', relic: 'this is a relic, not signed' };
+
 export type Match<C> = { card: C; exact: boolean; differences: string[] };
 
 /**
@@ -81,7 +89,7 @@ export type Match<C> = { card: C; exact: boolean; differences: string[] };
  * passed off as my #93. A card of another player is left out.
  */
 export function matchListing<C extends CardForQuery>(item: EbayItem, cards: C[]): Match<C>[] {
-  const title = ` ${simple(item.title)} `;
+  const title = ` ${simple(item.title).replace(/\bote\b/g, 'overtime elite')} `;
   const player = name(aspect(item, 'player/athlete', 'player'));
   const nums = numbers(item);
   const yrs = years(item);
@@ -110,14 +118,18 @@ export function matchListing<C extends CardForQuery>(item: EbayItem, cards: C[])
     if (!missingSet.length) score += 2;
     else differences.push(`set: this is ${card.set_name}`);
 
-    const base = /^base\b/i.test(card.parallel.trim());
+    const mineHit = splitHit(card.parallel);
+    if (sameHit(card, listingHit(item, card.set_name))) score += 2;
+    else differences.push(`type: ${mineHit.hit ? HIT_IS[mineHit.hit] : 'this one has no autograph or patch'}`);
+
+    const base = /^base\b/i.test(mineHit.core);
     const wanted = parallelWords(card.parallel);
     if (base) {
       const extra = PARALLEL_WORDS.filter((w) => has(parallelText, w) && !setWords.includes(w));
-      if (extra.length) differences.push('parallel: this is the base card');
+      if (extra.length) differences.push('parallel: this is the base version');
       else score += 2;
     } else if (wanted.every((w) => has(parallelText, w))) score += 2;
-    else differences.push(`parallel: this is ${card.parallel}`);
+    else differences.push(`parallel: this is ${mineHit.core}`);
 
     if ((run ?? null) !== (card.print_run ?? null)) {
       differences.push(card.print_run ? `print run: this is /${card.print_run}` : 'print run: this one isn’t numbered');
