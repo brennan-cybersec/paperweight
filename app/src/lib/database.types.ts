@@ -265,9 +265,9 @@ export type Database = {
           fetched_at: string
           grade: string
           id: string
-          listing_count: number
-          median_asking: number | null
+          sale_count: number
           source: string
+          typical_price: number | null
           week: string
         }
         ComputedFields: never
@@ -276,9 +276,9 @@ export type Database = {
           fetched_at?: string
           grade?: string
           id?: string
-          listing_count?: number
-          median_asking?: number | null
+          sale_count?: number
           source?: string
+          typical_price?: number | null
           week: string
         }
         Update: {
@@ -286,9 +286,9 @@ export type Database = {
           fetched_at?: string
           grade?: string
           id?: string
-          listing_count?: number
-          median_asking?: number | null
+          sale_count?: number
           source?: string
+          typical_price?: number | null
           week?: string
         }
         Relationships: [
@@ -354,7 +354,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_job_secret: { Args: { given: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
