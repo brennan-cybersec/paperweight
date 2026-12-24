@@ -8,6 +8,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Card3D } from '@/components/card-3d';
+import { FollowButton } from '@/components/watchlist/follow-button';
 import { CardMarket } from '@/components/collection/card-market';
 import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
@@ -44,7 +45,7 @@ export default function CardScreen() {
           <Icon name="chevron.left" size={17} weight="semibold" />
         </Pressable>
         <Text style={type.headline}>Card</Text>
-        <View style={{ width: 36 }} />
+        {card ? <FollowButton card={card} /> : <View style={{ width: 36 }} />}
       </View>
 
       {!card ? (

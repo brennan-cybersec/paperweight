@@ -6,9 +6,9 @@ export type CardForQuery = {
 };
 
 // words that mean a listing is something other than one copy of the card
-const NOT_ONE_CARD = ['lot', 'lots', 'break', 'pick', 'choose', 'reprint', 'custom', 'digital'];
+export const NOT_ONE_CARD = ['lot', 'lots', 'break', 'pick', 'choose', 'reprint', 'custom', 'digital'];
 // parallel words: excluded when the card is the base version. (No "green" or "golden": Packers, Warriors.)
-const PARALLEL_WORDS = ['refractor', 'xfractor', 'prizm', 'shimmer', 'holo', 'gold', 'silver', 'auto', 'autograph', 'patch',
+export const PARALLEL_WORDS = ['refractor', 'xfractor', 'prizm', 'shimmer', 'holo', 'gold', 'silver', 'auto', 'autograph', 'patch',
   'relic', 'memorabilia', 'jersey', 'mojo', 'wave', 'storm', 'pink', 'yellow', 'shock', 'mirror', 'variation', 'ssp', 'sp',
   'blackout', 'black', 'orange', 'purple', 'blue', 'red', 'teal', 'sandglitter', 'glitter', 'sparkle', 'wood', 'rainbow',
   'foil', 'sapphire', 'speckle', 'steel', 'metal', 'chrome', 'flash', 'parallel', 'diamante', 'border', 'victory',
@@ -19,7 +19,7 @@ const SLAB_WORDS = ['graded', 'gem', 'psa', 'bgs', 'sgc', 'cgc'];
 const LOOSE_WORDS = new Set(['base', 'insert', 'parallel', 'concourse', 'premier', 'level', 'die', 'cut', '1st', 'bowman',
   'of', 'the', 'rookie', 'rc', 'favorites', 'variation', 'sp', 'ssp']);
 
-const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+export const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** The words of a parallel that a seller would put in the title: "Concourse Pink Shock" → pink, shock. */

@@ -110,6 +110,29 @@ function bytes(base64: string) {
   return out;
 }
 
+/** Add a card to `cards`, or return the one already there (same card, same parallel). */
+export async function addCard(f: Fields, more: { parallel: string; printRun: number | null; rookie: boolean; artPath: string | null }): Promise<Card> {
+  const row = {
+    sport: f.sport,
+    player: f.player.trim(),
+    year: f.year.trim(),
+    set_name: f.set.trim(),
+    card_number: f.cardNumber.trim(),
+    parallel: more.parallel.trim() || 'Base',
+    print_run: more.printRun,
+    is_rookie: more.rookie,
+    art_path: more.artPath,
+  };
+  const { data, error } = await supabase.from('cards').insert(row).select().single();
+  if (error?.code === '23505') {
+    const again = await matchCard(f);
+    const hit = again.cards.find((c) => sameParallel(c.parallel, row.parallel));
+    if (hit) return hit;
+  }
+  if (error) throw error;
+  return data;
+}
+
 export type SaveInput = {
   scanId: string | null;
   fields: Fields;
@@ -148,29 +171,7 @@ export async function saveScan(s: SaveInput): Promise<Saved> {
       card = data;
     }
   } else {
-    const row = {
-      sport: s.fields.sport,
-      player: s.fields.player.trim(),
-      year: s.fields.year.trim(),
-      set_name: s.fields.set.trim(),
-      card_number: s.fields.cardNumber.trim(),
-      parallel: s.parallel.trim() || 'Base',
-      print_run: printRun(s.serial),
-      is_rookie: s.rookie,
-      art_path: frontPath,
-    };
-    const { data, error } = await supabase.from('cards').insert(row).select().single();
-    if (error?.code === '23505') {
-      // already there (same card, same parallel): use that one
-      const again = await matchCard(s.fields);
-      const hit = again.cards.find((c) => sameParallel(c.parallel, row.parallel));
-      if (!hit) throw error;
-      card = hit;
-    } else if (error) {
-      throw error;
-    } else {
-      card = data;
-    }
+    card = await addCard(s.fields, { parallel: s.parallel, printRun: printRun(s.serial), rookie: s.rookie, artPath: frontPath });
   }
 
   // 3. the scan: confirmed, linked to the card and its photos
