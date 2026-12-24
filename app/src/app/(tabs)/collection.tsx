@@ -1,4 +1,4 @@
-// Step 6: Collection, every card I own (`my_cards`). Laid out like the Whatnot categories grid
+// Collection: the portfolio (step 8) on top, then every card I own (`my_cards`, step 6). Laid out like the Whatnot categories grid
 // in my Mobbin collection ("view of all of collections"): sort chips, then three gray tiles a row,
 // each with the player, my photo of the card, and its grade and price paid.
 import { router, useFocusEffect } from 'expo-router';
@@ -6,6 +6,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PortfolioSummary } from '@/components/collection/portfolio';
 import { Button } from '@/components/ui/button';
 import { CardArt } from '@/components/ui/card-art';
 import { ChipRow } from '@/components/ui/chip';
@@ -66,6 +67,7 @@ export default function CollectionScreen() {
       ) : (
         <ScrollView contentContainerStyle={s.body}
           refreshControl={<RefreshControl refreshing={false} onRefresh={load} />}>
+          <PortfolioSummary mine={mine} />
           <Text style={[type.callout, s.summary]}>
             {mine.length === 1 ? '1 card' : `${mine.length} cards`}{totalPaid > 0 ? ` · ${money(totalPaid)} paid` : ''}
           </Text>
@@ -94,7 +96,7 @@ export default function CollectionScreen() {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
   body: { paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: space.xxl, gap: space.md },
-  summary: { marginTop: 0 },
+  summary: { marginTop: space.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   player: { fontSize: 13, fontWeight: '700', color: color.text },
   set: { fontSize: 11, color: color.textSecondary },
