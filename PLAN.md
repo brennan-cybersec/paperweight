@@ -12,9 +12,9 @@ A personal iPhone app for my basketball and football cards: scan a card, see wha
 
 Updated by Claude Code at the end of every step, after I OK it.
 
-* **Current step:** 9, Listing check
-* **Next step:** 10
-* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art, 7 Card photos and 3D view, 8 Portfolio dashboard
+* **Current step:** 10, Binders
+* **Next step:** 11
+* **Steps done:** 0, 1 Foundation, 2 Scanner test, 3 App and database, 4 Design system, 5 Scan a card, 6 Collection with real art, 7 Card photos and 3D view, 8 Portfolio dashboard, 9 Listing check
 * **Step results and decisions made along the way:**
   * Step 1: Node 26 LTS pinned in `.nvmrc`. Supabase CLI 3.x uses `supabase/config.jsonc`, not `config.toml`.
   * Step 1: Supabase project `paperweight` (us-east-1) linked; backend secrets set in Supabase.
@@ -72,6 +72,10 @@ Updated by Claude Code at the end of every step, after I OK it.
   * Step 8 (Dec 24): The Collection tab shows total value, gain, a weekly chart and top movers. A weekly price is the middle sale of the last 90 days, with at least 3 sales. `price-snapshots` saves it every Sunday and when I open the tab; individual sales are never stored. Phone check passed with 4 cards, 3 of them priced.
   * Plan change (Dec 24): prices come from The Card API's Builder trial, which ends about Jan 3. Then it's Plus ($19 a month) or values typed in by hand; the free plan can't store prices.
   * Plan change (Dec 24): no good buy verdict in step 9, because eBay's terms forbid using its content to suggest prices.
+  * Step 9 (Dec 24): Pasting an eBay link shows the live bid and my card's value in separate boxes, with no verdict. The Watchlist follows players. Phone check passed.
+  * Step 9 (Dec 24): Autographs, patch autographs and relics are separate cards, named in the parallel ("Autograph", "Gold Refractor Patch Autograph", "Relic"). I confirm the type on each scan, and prices and listings only match the same type.
+  * Step 9 (Dec 24): Scanner test round 4 taught Haiku those names: still 25 of 26 right, and Mikel Brown now reads as an autograph. Two cards slipped once in 5 reads. No patch autograph or relic has been tested. `read-card` is live.
+  * Plan change (Dec 24): set progress uses a set size I type in, because `cards` never holds a full set.
 * **Last updated:** December 24, 2026
 
 ---
@@ -240,7 +244,7 @@ Do not create tables with other names for the same things.
    *Done when:* it works on a live auction.
 
 10. **Binders**
-   Make binders and sort `my_cards` into them; show set progress where `cards` has the full set.
+   Make binders and sort `my_cards` into them, one binder per copy; show set progress (different cards I own out of the set size I type in).
    *Done when:* my cards are sorted my way.
 
 11. **Pack check**
