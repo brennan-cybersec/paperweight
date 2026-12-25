@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_23",
+  "model": "claude-haiku-5-5",
+  "ms": 3854,
+  "savedAt": "2026-12-24T23:41:46.497Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 798
+  },
+  "cost_usd": 0.001034,
+  "read": {
+    "player": "Jeremiyah Love",
+    "year": "2025",
+    "set": "Bowman Chrome",
+    "card_number": "ROY-14",
+    "parallel": "Rookie of the Year Favorites RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The copyright line reads 2025 and the card is a football rookie with no stats, so the year is 2025. The insert name is read from the front banner, and the variant could be a refractor or other parallel that is not visible in these photos.",
+    "alternatives": [
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Rookie of the Year Favorites Refractor RC"
+      },
+      {
+        "player": "Jeremiyah Love",
+        "year": "2025",
+        "set": "Bowman Chrome",
+        "card_number": "ROY-14",
+        "parallel": "Rookie of the Year Favorites Gold Refractor RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_02_r1",
+  "model": "claude-haiku-5-5",
+  "ms": 3451,
+  "savedAt": "2026-12-24T23:42:21.666Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 651
+  },
+  "cost_usd": 0.000939,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer or other special parallel (unverified)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Year comes from the 25-26 stats row and the 2026 copyright. The exact product and parallel are unclear: the front has a rainbow shimmer foil pattern, and the Topps logo is faint, so I can't name the product or the parallel with confidence.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Shimmer"
+      }
+    ]
+  }
+}

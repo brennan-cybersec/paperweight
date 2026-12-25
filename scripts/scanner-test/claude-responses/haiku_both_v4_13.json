@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_13",
+  "model": "claude-haiku-5-5",
+  "ms": 3649,
+  "savedAt": "2026-12-24T23:41:10.965Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 603
+  },
+  "cost_usd": 0.000936,
+  "read": {
+    "player": "Paul George",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "32",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number 32 and player are clear from the back, and the year follows from the 25-26 stats row and the 2026 copyright. Whether this is the flagship Topps base set or a different Topps product is not confirmed by a product name on the card, and no parallel marker is visible, so Base is an assumption.",
+    "alternatives": [
+      {
+        "player": "Paul George",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "32",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

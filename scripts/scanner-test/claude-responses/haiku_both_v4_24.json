@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_24",
+  "model": "claude-haiku-5-5",
+  "ms": 3203,
+  "savedAt": "2026-12-24T23:41:49.705Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 574
+  },
+  "cost_usd": 0.000922,
+  "read": {
+    "player": "Fernando Mendoza",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "101",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card looks like a base Bowman rookie, but the photo can't rule out a Bowman Chrome or other parallel finish. Year 2026 comes from the last stats row (2025) and the 2026 copyright line.",
+    "alternatives": [
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "101",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Fernando Mendoza",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "101",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

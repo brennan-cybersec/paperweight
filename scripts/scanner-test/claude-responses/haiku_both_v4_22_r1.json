@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_22_r1",
+  "model": "claude-haiku-5-5",
+  "ms": 4303,
+  "savedAt": "2026-12-24T23:43:11.660Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 807
+  },
+  "cost_usd": 0.001038,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card is clearly Sonny Styles' Bowman Chrome rookie with number BCV-183, but the photo doesn't settle whether it is the base version or a refractor-style parallel, and the year relies on the back's 2025 stats row and 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Gold Refractor RC"
+      }
+    ]
+  }
+}

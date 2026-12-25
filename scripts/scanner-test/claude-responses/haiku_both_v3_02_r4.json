@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_02_r4",
+  "model": "claude-haiku-5-5",
+  "ms": 4462,
+  "savedAt": "2026-12-24T23:42:33.745Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 767
+  },
+  "cost_usd": 0.000997,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer/prizm-style parallel (name unclear)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number 139 and player are clear, and the 25-26 stats row and 2026 copyright point to the 2026-27 season. The exact product (flagship Topps vs. Topps Chrome or another Topps line) and the parallel name are not printed, and the red tab at bottom left may indicate a relic or patch version, which I cannot confirm.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Relic"
+      }
+    ]
+  }
+}

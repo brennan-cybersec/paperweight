@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_04",
+  "model": "claude-haiku-5-5",
+  "ms": 4093,
+  "savedAt": "2026-12-24T23:40:47.510Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 744
+  },
+  "cost_usd": 0.001007,
+  "read": {
+    "player": "Darryn Peterson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "257",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The set is read as base Topps from the matte front and the 2026 copyright, but a Topps Chrome or other parallel with the same design could not be fully ruled out from these photos.",
+    "alternatives": [
+      {
+        "player": "Darryn Peterson",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "257",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

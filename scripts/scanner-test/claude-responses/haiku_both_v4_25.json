@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_25",
+  "model": "claude-haiku-5-5",
+  "ms": 4162,
+  "savedAt": "2026-12-24T23:41:53.872Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 805
+  },
+  "cost_usd": 0.001037,
+  "read": {
+    "player": "Patrick Mahomes II",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "HS-2",
+    "parallel": "Hobby Stars insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The back reads HOBBY STARS with number HS-2, but the front's 'Mahomes' Magic Cards' subtitle could be the insert name instead. A parallel or refractor version of this insert may also exist and is not visible in the photos.",
+    "alternatives": [
+      {
+        "player": "Patrick Mahomes II",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "HS-2",
+        "parallel": "Hobby Stars Refractor"
+      },
+      {
+        "player": "Patrick Mahomes II",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "HS-2",
+        "parallel": "Magic Cards insert"
+      }
+    ]
+  }
+}

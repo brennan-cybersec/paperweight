@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_02_r2",
+  "model": "claude-haiku-5-5",
+  "ms": 3955,
+  "savedAt": "2026-12-24T23:42:25.624Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 771
+  },
+  "cost_usd": 0.000999,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The rainbow-streaked foil front looks like a shimmer-style parallel, but I can't confirm the parallel name or whether this is Topps flagship versus Topps Chrome. The red strip at the bottom left may be a relic swatch, which would change the parallel. The year comes from the 25-26 stats row and the 2026 copyright, so it should be right.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Shimmer"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Relic"
+      }
+    ]
+  }
+}

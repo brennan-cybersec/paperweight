@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v4_06",
+  "model": "claude-haiku-5-5",
+  "ms": 1939,
+  "savedAt": "2026-12-24T23:40:52.464Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 290
+  },
+  "cost_usd": 0.00078,
+  "read": {
+    "player": "Jalen Johnson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "53",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

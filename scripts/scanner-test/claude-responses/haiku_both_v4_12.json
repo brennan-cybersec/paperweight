@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_12",
+  "model": "claude-haiku-5-5",
+  "ms": 3043,
+  "savedAt": "2026-12-24T23:41:07.312Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 534
+  },
+  "cost_usd": 0.000902,
+  "read": {
+    "player": "Hugo González",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "150",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "Set and parallel: the card looks like standard Topps base stock with no chrome finish, but I can't rule out a chrome or insert version. No RC logo is visible. Year is inferred from the 25-26 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Hugo González",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "150",
+        "parallel": "Base"
+      },
+      {
+        "player": "Hugo González",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "150",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

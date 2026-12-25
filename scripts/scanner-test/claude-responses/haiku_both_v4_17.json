@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_17",
+  "model": "claude-haiku-5-5",
+  "ms": 3133,
+  "savedAt": "2026-12-24T23:41:24.877Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 570
+  },
+  "cost_usd": 0.00092,
+  "read": {
+    "player": "Hannes Steinbach",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "269",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front and back show a standard Topps NBA design with the RC logo, but I can't rule out a parallel or a Topps Chrome version from these photos. The year comes from the last stats row (25-26) plus the 2026 copyright line.",
+    "alternatives": [
+      {
+        "player": "Hannes Steinbach",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "269",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Hannes Steinbach",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "269",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

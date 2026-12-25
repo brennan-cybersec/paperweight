@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v4_05",
+  "model": "claude-haiku-5-5",
+  "ms": 3005,
+  "savedAt": "2026-12-24T23:40:50.520Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 440
+  },
+  "cost_usd": 0.000855,
+  "read": {
+    "player": "Rui Hachimura",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "61",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

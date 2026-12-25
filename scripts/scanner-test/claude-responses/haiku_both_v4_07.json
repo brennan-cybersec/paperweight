@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v4_07",
+  "model": "claude-haiku-5-5",
+  "ms": 2459,
+  "savedAt": "2026-12-24T23:40:54.927Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 360
+  },
+  "cost_usd": 0.000815,
+  "read": {
+    "player": "Miles Bridges",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "45",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

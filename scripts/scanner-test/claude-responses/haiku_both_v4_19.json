@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_19",
+  "model": "claude-haiku-5-5",
+  "ms": 3259,
+  "savedAt": "2026-12-24T23:41:31.612Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 577
+  },
+  "cost_usd": 0.000923,
+  "read": {
+    "player": "Tre Richardson",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCP-175",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photo shows no visible refractor or foil finish, so Base seems right, but parallels of this set look similar in photos and I can't rule one out. The year comes from the 2025 stats row (so 2026) and the © 2026 line.",
+    "alternatives": [
+      {
+        "player": "Tre Richardson",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCP-175",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v4_22_r2",
+  "model": "claude-haiku-5-5",
+  "ms": 4342,
+  "savedAt": "2026-12-24T23:43:16.005Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 873
+  },
+  "cost_usd": 0.001071,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows the Bowman Chrome logo and RC shield, and the back shows BCV-183 with a 2026 copyright and a 2025 college stats row, so the year is 2026. The product name and parallel are less certain: the BCV prefix could belong to a Bowman Chrome subset or variation, and the card looks like a base chrome card but a refractor or other parallel can't be ruled out from these photos.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Gold Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCV-183",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

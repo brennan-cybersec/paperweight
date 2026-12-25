@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_15",
+  "model": "claude-haiku-5-5",
+  "ms": 3220,
+  "savedAt": "2026-12-24T23:41:18.063Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 497
+  },
+  "cost_usd": 0.000883,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "NL-35",
+    "parallel": "No Limit insert RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The exact Topps basketball product is not printed on the card, so the set could be a different Topps release. The back has a 2026 copyright and no stats table, so the year is taken from the copyright line.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "NL-35",
+        "parallel": "No Limit insert RC"
+      }
+    ]
+  }
+}

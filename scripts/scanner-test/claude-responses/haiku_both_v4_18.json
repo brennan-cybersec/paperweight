@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_18",
+  "model": "claude-haiku-5-5",
+  "ms": 3466,
+  "savedAt": "2026-12-24T23:41:28.348Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 675
+  },
+  "cost_usd": 0.000972,
+  "read": {
+    "player": "Trevon Brazile",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "290",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card shows only the Topps logo and the NBA RC logo, not a specific product name, so the set is assumed to be Topps flagship. The year comes from the last stats row (25-26) plus the 2026 copyright. The card could be a different Topps basketball product or a parallel.",
+    "alternatives": [
+      {
+        "player": "Trevon Brazile",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "290",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Trevon Brazile",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "290",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

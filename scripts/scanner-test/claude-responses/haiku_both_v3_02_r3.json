@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_02_r3",
+  "model": "claude-haiku-5-5",
+  "ms": 3653,
+  "savedAt": "2026-12-24T23:42:29.280Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 696
+  },
+  "cost_usd": 0.000962,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front has a rainbow shimmer foil finish, and I can't confirm which parallel it is from the photo. The base version or another foil parallel of the same card are both possible. The year comes from the back's last stats row (25-26) and the 2026 copyright, so it is 2026-27.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Silver Foil"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Gold"
+      }
+    ]
+  }
+}

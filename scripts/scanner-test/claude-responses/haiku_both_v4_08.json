@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v4_08",
+  "model": "claude-haiku-5-5",
+  "ms": 2408,
+  "savedAt": "2026-12-24T23:40:57.340Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 374
+  },
+  "cost_usd": 0.000822,
+  "read": {
+    "player": "Bennedict Mathurin",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "197",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

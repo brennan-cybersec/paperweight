@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_02_r2",
+  "model": "claude-haiku-5-5",
+  "ms": 4397,
+  "savedAt": "2026-12-24T23:42:41.974Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 770
+  },
+  "cost_usd": 0.00102,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer Foil",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The parallel is a guess from the rainbow shimmer foil pattern on the front and is not named on the card. The bottom red tab may hold a relic swatch, which would make it a Relic, but the back does not say so. Card 139 with the 25-26 stats row and the 2026 copyright point to the 2026-27 season.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      }
+    ]
+  }
+}
