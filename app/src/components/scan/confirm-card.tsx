@@ -10,11 +10,13 @@ import { CornerEditor } from '@/components/scan/corner-editor';
 import { Button } from '@/components/ui/button';
 import { CardRow } from '@/components/ui/card-row';
 import { Chip } from '@/components/ui/chip';
+import { HitChips } from '@/components/ui/hit-chips';
 import { Icon } from '@/components/ui/icon';
 import { SearchBar } from '@/components/ui/search-bar';
 import { useArtUrls } from '@/lib/card-art';
+import { type Hit, splitHit } from '@/lib/hit';
 import {
-  bestParallel, type CardRead, type Fields, matchCard, type Saved, sameParallel, saveScan, type Side, splitRookie, type Sport,
+  bestParallel, type CardRead, type Fields, guessHit, matchCard, type Saved, sameParallel, saveScan, type Side, splitRookie, type Sport, withHit,
 } from '@/lib/scan';
 import { searchCards } from '@/lib/search';
 import type { Card } from '@/lib/supabase';
@@ -82,28 +84,34 @@ export function ConfirmCard({ read, sport, scanId, front: frontIn, back: backIn,
     return () => { live = false; clearTimeout(t); };
   }, [fields]);
 
+  // autograph, patch autograph, relic or none of them: guessed until I pick
+  const [hitPick, setHitPick] = useState<Hit | null | undefined>(undefined);
+  const guess = guessHit(readParallel.parallel, fields.cardNumber, match?.cards ?? []);
+  const hit = hitPick === undefined ? guess.hit : hitPick;
+  const readCore = splitHit(readParallel.parallel).core;
+  const sameKind = useMemo(() => (match?.cards ?? []).filter((c) => splitHit(c.parallel).hit === hit), [match, hit]);
+
   // until I pick, preselect the parallel that best fits the read
   const auto: Choice = useMemo(() => {
-    const best = match ? bestParallel(read.parallel, match.cards) : null;
-    return best ? { kind: 'card', card: best } : { kind: 'text', value: readParallel.parallel };
-  }, [match, read.parallel, readParallel.parallel]);
+    const best = bestParallel(withHit(readCore, hit), sameKind);
+    return best ? { kind: 'card', card: best } : { kind: 'text', value: readCore };
+  }, [sameKind, readCore, hit]);
   const picked = touched && choice ? choice : auto;
 
   // the chips: parallels already in `cards` for this card, plus what Haiku read
   const options = useMemo(() => {
-    const cards = match?.cards ?? [];
-    const list: Choice[] = cards.map((card) => ({ kind: 'card', card }));
-    const known = cards.some((c) => sameParallel(c.parallel, readParallel.parallel)); // same words in any order
-    if (!known) list.push({ kind: 'text', value: readParallel.parallel });
-    if (!cards.some((c) => c.parallel === 'Base') && readParallel.parallel !== 'Base') list.push({ kind: 'text', value: 'Base' });
+    const list: Choice[] = sameKind.map((card) => ({ kind: 'card', card }));
+    const known = (p: string) => sameKind.some((c) => sameParallel(c.parallel, withHit(p, hit))); // same words in any order
+    if (!known(readCore)) list.push({ kind: 'text', value: readCore });
+    if (readCore !== 'Base' && !known('Base')) list.push({ kind: 'text', value: 'Base' });
     return list;
-  }, [match, readParallel.parallel]);
+  }, [sameKind, readCore, hit]);
 
-  const parallelText = picked.kind === 'card' ? picked.card.parallel : picked.value;
+  const parallelText = picked.kind === 'card' ? picked.card.parallel : withHit(picked.value, hit);
   const existing = picked.kind === 'card' ? picked.card
-    : match?.cards.find((c) => sameParallel(c.parallel, picked.value)) ?? null;
+    : match?.cards.find((c) => sameParallel(c.parallel, parallelText)) ?? null;
   const isRookie = existing ? existing.is_rookie : rookie;
-  const matched = (match?.cards.length ?? 0) > 0;
+  const matched = sameKind.length > 0;
   const missing = !fields.player.trim() || !fields.year.trim() || !fields.set.trim();
 
   // "Search my cards instead"
@@ -123,6 +131,7 @@ export function ConfirmCard({ read, sport, scanId, front: frontIn, back: backIn,
   function pickCard(c: Card) {
     setFields({ sport, player: c.player, year: c.year, set: c.set_name, cardNumber: c.card_number });
     setChoice({ kind: 'card', card: c });
+    setHitPick(splitHit(c.parallel).hit);
     setTouched(true);
     setOther(false);
     setSearching(false);
@@ -207,10 +216,18 @@ export function ConfirmCard({ read, sport, scanId, front: frontIn, back: backIn,
         </View>
         <Field label="Set" value={fields.set} onChange={set('set')} />
 
+        <Text style={s.label}>Autograph or patch?</Text>
+        <HitChips value={hit} onChange={(h) => { setHitPick(h); setTouched(false); setChoice(null); setOther(false); }} />
+        {guess.fromNumber && hitPick === undefined && (
+          <View style={{ marginTop: space.sm }}>
+            <Note icon="signature" tint={color.accent} bold text={`Card numbers like ${fields.cardNumber.trim()} are usually signed. Check the card.`} />
+          </View>
+        )}
+
         <Text style={s.label}>Parallel</Text>
         <View style={s.chips}>
           {options.map((o) => {
-            const label = o.kind === 'card' ? o.card.parallel : o.value;
+            const label = o.kind === 'card' ? o.card.parallel : withHit(o.value, hit);
             const on = !other && (picked.kind === 'card' && o.kind === 'card' ? picked.card.id === o.card.id
               : parallelText.toLowerCase() === label.toLowerCase());
             return <Chip key={o.kind === 'card' ? o.card.id : `t-${label}`} label={label} selected={on}

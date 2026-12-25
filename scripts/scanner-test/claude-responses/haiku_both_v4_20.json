@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_20",
+  "model": "claude-haiku-5-5",
+  "ms": 3592,
+  "savedAt": "2026-12-24T23:41:35.209Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 676
+  },
+  "cost_usd": 0.000973,
+  "read": {
+    "player": "Justin Herbert",
+    "year": "2026",
+    "set": "Bowman",
+    "card_number": "60",
+    "parallel": "Yellow",
+    "serial_number": "151/275",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card shows a Bowman football logo, yellow parallel and /275 serial, and the back has a 2025 stats row and a 2026 copyright, so the year is 2026. I can't confirm from the photos whether it is base Bowman or Bowman Chrome, or the exact parallel name. No RC logo is visible.",
+    "alternatives": [
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "60",
+        "parallel": "Yellow"
+      },
+      {
+        "player": "Justin Herbert",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "60",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

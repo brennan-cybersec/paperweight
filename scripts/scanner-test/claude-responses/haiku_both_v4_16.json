@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_16",
+  "model": "claude-haiku-5-5",
+  "ms": 3672,
+  "savedAt": "2026-12-24T23:41:21.740Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 686
+  },
+  "cost_usd": 0.000978,
+  "read": {
+    "player": "Carter Bryant",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "DR-39",
+    "parallel": "Drivers insert",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The product line is not printed. The back shows only Topps and a 2026 copyright, so the specific Topps set (such as Topps Chrome or Topps Series 1) is unknown. The card appears to be a Drivers insert, but no parallel or color variant is visible.",
+    "alternatives": [
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "DR-39",
+        "parallel": "Drivers insert"
+      },
+      {
+        "player": "Carter Bryant",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "DR-39",
+        "parallel": "Refractor Drivers insert"
+      }
+    ]
+  }
+}

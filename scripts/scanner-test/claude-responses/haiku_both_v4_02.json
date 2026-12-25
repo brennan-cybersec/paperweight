@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v4_02",
+  "model": "claude-haiku-5-5",
+  "ms": 4824,
+  "savedAt": "2026-12-24T23:40:39.978Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 881
+  },
+  "cost_usd": 0.001075,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The shimmer-foil parallel name is a guess since none is printed, and the RC logo is not visible. The red strip at bottom left could be a relic swatch or just design; the back does not mention memorabilia. The year is inferred from the 25-26 stats row, and the copyright line also reads 2026.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Relic"
+      }
+    ]
+  }
+}

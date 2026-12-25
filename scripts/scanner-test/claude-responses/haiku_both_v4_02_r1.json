@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v4_02_r1",
+  "model": "claude-haiku-5-5",
+  "ms": 3826,
+  "savedAt": "2026-12-24T23:42:37.575Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 738
+  },
+  "cost_usd": 0.001004,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The set name and parallel are uncertain. The back shows Topps branding, card 139, and a 2025-26 stats row, so the year is 2026-27. The rainbow shimmer pattern on the front suggests a parallel, but I can't confirm its name. The red strip at the bottom left might be a relic, but the back doesn't say so, so I left it out. No rookie logo is visible.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Holo Foil"
+      }
+    ]
+  }
+}

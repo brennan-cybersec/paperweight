@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v4_02_r3",
+  "model": "claude-haiku-5-5",
+  "ms": 4151,
+  "savedAt": "2026-12-24T23:42:46.128Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 784
+  },
+  "cost_usd": 0.001027,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card number 139 and the player are clear from the back, and the year follows from the 25-26 stats row and the 2026 copyright. The set and parallel are uncertain: the front has a rainbow shimmer foil finish and a red swatch at the bottom that may be a relic, but the product name and parallel are not printed clearly, and the back does not mention a relic or autograph.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Relic"
+      }
+    ]
+  }
+}

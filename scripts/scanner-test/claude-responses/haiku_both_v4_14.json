@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_14",
+  "model": "claude-haiku-5-5",
+  "ms": 3868,
+  "savedAt": "2026-12-24T23:41:14.838Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 619
+  },
+  "cost_usd": 0.000944,
+  "read": {
+    "player": "Derrick Jones Jr.",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "55",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is inferred from the back: the last stats row is 25-26 and the copyright reads 2026, so the card is 2026-27. The exact product line (base Topps flagship vs. another Topps basketball set) is not printed clearly, and the parallel could be a non-base version with a finish that is hard to see in the photo.",
+    "alternatives": [
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "55",
+        "parallel": "Base"
+      },
+      {
+        "player": "Derrick Jones Jr.",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "55",
+        "parallel": "Gold"
+      }
+    ]
+  }
+}

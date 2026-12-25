@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_02_r4",
+  "model": "claude-haiku-5-5",
+  "ms": 4706,
+  "savedAt": "2026-12-24T23:42:50.836Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 893
+  },
+  "cost_usd": 0.001081,
+  "read": {
+    "player": "Matas Buzelis",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "139",
+    "parallel": "Shimmer foil parallel (name not confirmed)",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year comes from the 25-26 stats row, so the card is 2026-27, and the 2026 copyright agrees. The parallel is a rainbow shimmer foil, but I can't read its name, and the back looks like a base design. The red strip at the bottom left of the front may be a patch, but the back doesn't say the card holds memorabilia, so I did not add Relic. No serial number is visible.",
+    "alternatives": [
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps",
+        "card_number": "139",
+        "parallel": "Base"
+      },
+      {
+        "player": "Matas Buzelis",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "139",
+        "parallel": "Refractor"
+      }
+    ]
+  }
+}

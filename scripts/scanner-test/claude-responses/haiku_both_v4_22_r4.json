@@ -1,0 +1,25 @@
+{
+  "label": "haiku_both_v4_22_r4",
+  "model": "claude-haiku-5-5",
+  "ms": 3371,
+  "savedAt": "2026-12-24T23:43:23.353Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 591
+  },
+  "cost_usd": 0.00093,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "sure",
+    "unsure_about": "",
+    "alternatives": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v3_22_r3",
+  "model": "claude-haiku-5-5",
+  "ms": 4400,
+  "savedAt": "2026-12-24T23:43:03.415Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 816
+  },
+  "cost_usd": 0.001022,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front shows no visible serial number or refractor pattern, so Base is a guess. The product line is uncertain: the BCV prefix and the 2025 college stats line could point to a University or Draft variant instead of pro Bowman Chrome. The year follows the 2026 copyright and the stats rule, which is reasonably solid.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCU-183",
+        "parallel": "Base RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      }
+    ]
+  }
+}

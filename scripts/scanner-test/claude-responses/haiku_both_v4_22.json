@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_22",
+  "model": "claude-haiku-5-5",
+  "ms": 3891,
+  "savedAt": "2026-12-24T23:41:42.639Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 749
+  },
+  "cost_usd": 0.001009,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome University",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The front reads only 'Bowman Chrome' and the back's college stats suggest the University product, so the set name may be off. The parallel could be a refractor or other variant rather than base, since the chrome finish is hard to judge from the photo.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome University",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

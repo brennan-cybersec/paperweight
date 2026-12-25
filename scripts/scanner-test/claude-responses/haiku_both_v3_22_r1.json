@@ -1,0 +1,47 @@
+{
+  "label": "haiku_both_v3_22_r1",
+  "model": "claude-haiku-5-5",
+  "ms": 4356,
+  "savedAt": "2026-12-24T23:42:55.196Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6138,
+    "output_tokens": 888
+  },
+  "cost_usd": 0.001058,
+  "read": {
+    "player": "Sonny Styles",
+    "year": "2026",
+    "set": "Bowman Chrome",
+    "card_number": "BCV-183",
+    "parallel": "Base RC",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The year is from the 2025 college stats row and the 2026 copyright, so it should be 2026. The product name is read from the front logo only, and the parallel is a guess from the chrome finish. Photos show no serial number or refractor-style parallel marking, but the exact parallel can't be confirmed from photos.",
+    "alternatives": [
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman Chrome",
+        "card_number": "BCV-183",
+        "parallel": "Gold Refractor RC"
+      },
+      {
+        "player": "Sonny Styles",
+        "year": "2026",
+        "set": "Bowman",
+        "card_number": "BCV-183",
+        "parallel": "Base RC"
+      }
+    ]
+  }
+}

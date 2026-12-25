@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_signed01",
+  "model": "claude-haiku-5-5",
+  "ms": 4112,
+  "savedAt": "2026-12-24T23:42:01.090Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 3866,
+    "output_tokens": 887
+  },
+  "cost_usd": 0.00083,
+  "read": {
+    "player": "Mikel Brown Jr.",
+    "year": "2023",
+    "set": "Topps Chrome Overtime Elite",
+    "card_number": "A-MBJ",
+    "parallel": "Autograph RC",
+    "serial_number": "",
+    "grade": "PSA 10",
+    "confidence": "unsure",
+    "unsure_about": "The slab label and back confirm the player, set, and autograph, but the card's parallel is not named. The chrome finish could be a refractor or other parallel, and the card number appears as #AMBJ on the label and A-MBJ on the back.",
+    "alternatives": [
+      {
+        "player": "Mikel Brown Jr.",
+        "year": "2023",
+        "set": "Topps Chrome Overtime Elite",
+        "card_number": "A-MBJ",
+        "parallel": "Refractor Autograph RC"
+      },
+      {
+        "player": "Mikel Brown Jr.",
+        "year": "2023",
+        "set": "Topps Chrome Overtime Elite",
+        "card_number": "A-MBJ",
+        "parallel": "Gold Refractor Autograph RC"
+      }
+    ]
+  }
+}

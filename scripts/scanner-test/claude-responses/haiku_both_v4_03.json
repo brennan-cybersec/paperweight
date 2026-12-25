@@ -1,0 +1,33 @@
+{
+  "label": "haiku_both_v4_03",
+  "model": "claude-haiku-5-5",
+  "ms": 3429,
+  "savedAt": "2026-12-24T23:40:43.411Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 578
+  },
+  "cost_usd": 0.000924,
+  "read": {
+    "player": "Duncan Robinson",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "188",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The photos show no parallel finish or serial number, so it is probably a base card, but a parallel with a similar design could look the same here. The year follows the 25-26 stats row and the 2026 copyright.",
+    "alternatives": [
+      {
+        "player": "Duncan Robinson",
+        "year": "2026-27",
+        "set": "Topps Chrome",
+        "card_number": "188",
+        "parallel": "Base"
+      }
+    ]
+  }
+}

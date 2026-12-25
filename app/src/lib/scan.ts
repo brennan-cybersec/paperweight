@@ -4,6 +4,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import type { CroppedCard } from '../../modules/card-crop';
+import { type Hit, hitFromNumber, joinHit, splitHit } from './hit';
 import { type Card, supabase } from './supabase';
 
 export type Sport = 'basketball' | 'football';
@@ -94,6 +95,20 @@ export async function matchCard(f: Fields) {
   return { cards, newSet: data.length === 0 };
 }
 
+/** Signed, patch, relic or plain: what was read, else what the card number suggests ("A-MBJ"), else
+ *  what the cards I already have with this number are. Only a first guess: I confirm it. */
+export function guessHit(parallel: string, cardNumber: string, existing: Card[]): { hit: Hit | null; fromNumber: boolean } {
+  const read = splitHit(parallel).hit;
+  if (read) return { hit: read, fromNumber: false };
+  const kinds = new Set(existing.map((c) => splitHit(c.parallel).hit));
+  if (kinds.size === 1) return { hit: [...kinds][0], fromNumber: false };
+  const hit = hitFromNumber(cardNumber);
+  return { hit, fromNumber: hit != null };
+}
+
+/** The parallel to save: the color or name, plus the kind of hit. Words I typed myself win. */
+export const withHit = (parallel: string, hit: Hit | null) => joinHit(parallel, splitHit(parallel).hit ?? hit);
+
 /** Of the parallels already in `cards`, the one that best fits what was read (or none). */
 export function bestParallel(read: string, existing: Card[]) {
   if (existing.length === 1) return existing[0];
@@ -108,6 +123,29 @@ function bytes(base64: string) {
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
+}
+
+/** Add a card to `cards`, or return the one already there (same card, same parallel). */
+export async function addCard(f: Fields, more: { parallel: string; printRun: number | null; rookie: boolean; artPath: string | null }): Promise<Card> {
+  const row = {
+    sport: f.sport,
+    player: f.player.trim(),
+    year: f.year.trim(),
+    set_name: f.set.trim(),
+    card_number: f.cardNumber.trim(),
+    parallel: more.parallel.trim() || 'Base',
+    print_run: more.printRun,
+    is_rookie: more.rookie,
+    art_path: more.artPath,
+  };
+  const { data, error } = await supabase.from('cards').insert(row).select().single();
+  if (error?.code === '23505') {
+    const again = await matchCard(f);
+    const hit = again.cards.find((c) => sameParallel(c.parallel, row.parallel));
+    if (hit) return hit;
+  }
+  if (error) throw error;
+  return data;
 }
 
 export type SaveInput = {
@@ -148,29 +186,7 @@ export async function saveScan(s: SaveInput): Promise<Saved> {
       card = data;
     }
   } else {
-    const row = {
-      sport: s.fields.sport,
-      player: s.fields.player.trim(),
-      year: s.fields.year.trim(),
-      set_name: s.fields.set.trim(),
-      card_number: s.fields.cardNumber.trim(),
-      parallel: s.parallel.trim() || 'Base',
-      print_run: printRun(s.serial),
-      is_rookie: s.rookie,
-      art_path: frontPath,
-    };
-    const { data, error } = await supabase.from('cards').insert(row).select().single();
-    if (error?.code === '23505') {
-      // already there (same card, same parallel): use that one
-      const again = await matchCard(s.fields);
-      const hit = again.cards.find((c) => sameParallel(c.parallel, row.parallel));
-      if (!hit) throw error;
-      card = hit;
-    } else if (error) {
-      throw error;
-    } else {
-      card = data;
-    }
+    card = await addCard(s.fields, { parallel: s.parallel, printRun: printRun(s.serial), rookie: s.rookie, artPath: frontPath });
   }
 
   // 3. the scan: confirmed, linked to the card and its photos

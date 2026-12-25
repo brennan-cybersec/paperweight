@@ -25,7 +25,8 @@ function priceText(g: GradePrice) {
   return '—';
 }
 
-export function CardMarket({ cardId, myGrade }: { cardId: string; myGrade?: string }) {
+/** myGrade: my copy's grade, tagged "Yours". firstGrade: a grade to open on and list first (listing check). */
+export function CardMarket({ cardId, myGrade, firstGrade }: { cardId: string; myGrade?: string; firstGrade?: string }) {
   const [state, setState] = useState<{ cardId: string; result?: SalesResult; error?: string } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -47,12 +48,15 @@ export function CardMarket({ cardId, myGrade }: { cardId: string; myGrade?: stri
 
   const current = state?.cardId === cardId ? state : null;
   const grades = current?.result ? priceByGrade(current.result.sales) : [];
-  // my copy's grade always gets a row, even with no sales
-  if (current?.result && myGrade && !grades.some((g) => g.grade === myGrade)) {
-    grades.push({ grade: myGrade, sales: [], priced: [], typical: null });
+  // my copy's grade, and the grade I'm checking, always get a row, even with no sales
+  for (const want of [myGrade, firstGrade]) {
+    if (current?.result && want && !grades.some((g) => g.grade === want)) {
+      grades.push({ grade: want, sales: [], priced: [], typical: null });
+    }
   }
+  if (firstGrade) grades.sort((a, b) => Number(b.grade === firstGrade) - Number(a.grade === firstGrade));
   const since = current?.result?.sales.reduce<string | null>((d, x) => (!d || x.sale_date < d ? x.sale_date : d), null);
-  const shown = picked ?? myGrade ?? grades[0]?.grade ?? 'Raw';
+  const shown = picked ?? firstGrade ?? myGrade ?? grades[0]?.grade ?? 'Raw';
   const selected = grades.find((g) => g.grade === shown);
 
   return (
@@ -71,7 +75,7 @@ export function CardMarket({ cardId, myGrade }: { cardId: string; myGrade?: stri
         <ActivityIndicator style={{ marginVertical: space.lg }} />
       ) : current.error ? (
         <Text style={s.message}>{current.error}</Text>
-      ) : grades.length === 0 ? (
+      ) : grades.every((g) => !g.sales.length) && !myGrade && !firstGrade ? (
         <Text style={s.message}>No recent completed sales of this card.</Text>
       ) : (
         <>

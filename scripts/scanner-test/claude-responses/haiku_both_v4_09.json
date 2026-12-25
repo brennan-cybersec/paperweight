@@ -1,0 +1,40 @@
+{
+  "label": "haiku_both_v4_09",
+  "model": "claude-haiku-5-5",
+  "ms": 2998,
+  "savedAt": "2026-12-24T23:41:00.342Z",
+  "stop_reason": "end_turn",
+  "error": "",
+  "usage": {
+    "input_tokens": 6347,
+    "output_tokens": 515
+  },
+  "cost_usd": 0.000892,
+  "read": {
+    "player": "Jusuf Nurkić",
+    "year": "2026-27",
+    "set": "Topps",
+    "card_number": "194",
+    "parallel": "Base",
+    "serial_number": "",
+    "grade": "Raw",
+    "confidence": "unsure",
+    "unsure_about": "The card shows only the Topps brand, not a product name or series, so the exact set is uncertain. The year comes from the last stats row (25-26) and the 2026 copyright line. Front and back show no serial number, autograph, relic, or rookie logo.",
+    "alternatives": [
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2026-27",
+        "set": "Topps Series 1",
+        "card_number": "194",
+        "parallel": "Base"
+      },
+      {
+        "player": "Jusuf Nurkić",
+        "year": "2026-27",
+        "set": "Topps Series 2",
+        "card_number": "194",
+        "parallel": "Base"
+      }
+    ]
+  }
+}
